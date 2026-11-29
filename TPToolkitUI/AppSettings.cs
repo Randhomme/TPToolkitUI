@@ -1,5 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.IO;
+﻿using System.IO;
 using System.Xml.Serialization;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Tools;
@@ -12,16 +11,16 @@ namespace TPToolkitUI
 {
     public class AppSettings
     {
-        public static ObservableCollection<WorldObjectType> Asteroids { get; } = [];
-        public static ObservableCollection<WorldObjectType> Bullets { get; } = [];
-        public static ObservableCollection<WorldObjectType> Guns { get; } = [];
-        public static ObservableCollection<string> Effects { get; } = [];
-        public static ObservableCollection<string> HudEntries { get; } = [];
-        public static ObservableCollection<string> Meshes { get; } = [];
-        public static ObservableCollection<MsbScene> MeshScenes { get; } = [];
-        public static ObservableCollection<string> SoundDialogues { get; } = [];
-        public static ObservableCollection<string> SoundEffects { get; } = [];
-        public static ObservableCollection<TPGameHeaderStrings> TPGameHeaderStrings { get; } = [];
+        public static IList<WorldObjectType> Asteroids { get; } = [];
+        public static IList<WorldObjectType> Bullets { get; } = [];
+        public static IList<WorldObjectType> Guns { get; } = [];
+        public static IList<string> Effects { get; } = [];
+        public static IList<string> HudEntries { get; } = [];
+        public static IList<string> Meshes { get; } = [];
+        public static IList<MsbScene> MeshScenes { get; } = [];
+        public static IList<string> SoundDialogues { get; } = [];
+        public static IList<string> SoundEffects { get; } = [];
+        public static IList<TPGameHeaderStrings> TPGameHeaderStrings { get; } = [];
 
         private readonly string filename = "TPToolkitUI.xml";
         public string TPGameDirectory { get; set; } = string.Empty;
