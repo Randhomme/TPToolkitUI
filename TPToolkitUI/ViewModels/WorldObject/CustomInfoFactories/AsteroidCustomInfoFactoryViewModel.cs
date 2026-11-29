@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitUI.CustomAttributes;
@@ -117,8 +118,48 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.ReportSpotting, value, Model, (m, b) => m.ReportSpotting = b);
         }
 
+        public IEnumerable<WorldObjectType> Asteroids { get; private set; } = AppSettings.Asteroids;
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+
         public AsteroidCustomInfoFactoryViewModel(AsteroidCustomInfoFactory model) : base(model)
         {
+        }
+
+        public void RefreshAvailableWorldObjects()
+        {
+            RefreshAvailableAsteroids();
+        }
+
+        private void RefreshAvailableAsteroids()
+        {
+            var worldObjectToCreateUponDeath0 = WorldObjectToCreateUponDeath0;
+            var worldObjectToCreateUponDeath1 = WorldObjectToCreateUponDeath1;
+            var worldObjectToCreateUponDeath2 = WorldObjectToCreateUponDeath2;
+            var worldObjectToCreateUponDeath3 = WorldObjectToCreateUponDeath3;
+            var worldObjectToCreateUponDeath4 = WorldObjectToCreateUponDeath4;
+            var worldObjectToCreateUponDeath5 = WorldObjectToCreateUponDeath5;
+            var worldObjectToCreateUponDeath6 = WorldObjectToCreateUponDeath6;
+            var worldObjectToCreateUponDeath7 = WorldObjectToCreateUponDeath7;
+            var worldObjectToCreateUponDeath8 = WorldObjectToCreateUponDeath8;
+            var worldObjectToCreateUponDeath9 = WorldObjectToCreateUponDeath9;
+            CollectionViewSource.GetDefaultView(Asteroids).Refresh();
+            WorldObjectToCreateUponDeath0 = HasWorldObjectToCreateUponDeath0 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath0?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath1 = HasWorldObjectToCreateUponDeath1 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath1?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath2 = HasWorldObjectToCreateUponDeath2 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath2?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath3 = HasWorldObjectToCreateUponDeath3 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath3?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath4 = HasWorldObjectToCreateUponDeath4 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath4?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath5 = HasWorldObjectToCreateUponDeath5 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath5?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath6 = HasWorldObjectToCreateUponDeath6 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath6?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath7 = HasWorldObjectToCreateUponDeath7 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath7?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath8 = HasWorldObjectToCreateUponDeath8 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath8?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            WorldObjectToCreateUponDeath9 = HasWorldObjectToCreateUponDeath8 ? Asteroids.FirstOrDefault((wot) => wot.Type.Equals(worldObjectToCreateUponDeath9?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            var explosionEffect = ExplosionEffect;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            ExplosionEffect = Effects.FirstOrDefault((s) => s.Equals(explosionEffect, StringComparison.OrdinalIgnoreCase)) ?? Effects.FirstOrDefault();
         }
 
         partial void OnHasWorldObjectToCreateUponDeath0Changed(bool value)
@@ -126,7 +167,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath0 == null)
-                    WorldObjectToCreateUponDeath0 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath0 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath0 = null;
@@ -137,7 +178,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath1 == null)
-                    WorldObjectToCreateUponDeath1 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath1 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath1 = null;
@@ -147,7 +188,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath2 == null)
-                    WorldObjectToCreateUponDeath2 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath2 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath2 = null;
@@ -157,7 +198,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath3 == null)
-                    WorldObjectToCreateUponDeath3 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath3 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath3 = null;
@@ -167,7 +208,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath4 == null)
-                    WorldObjectToCreateUponDeath4 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath4 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath4 = null;
@@ -177,7 +218,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath5 == null)
-                    WorldObjectToCreateUponDeath5 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath5 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath5 = null;
@@ -187,7 +228,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath6 == null)
-                    WorldObjectToCreateUponDeath6 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath6 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath6 = null;
@@ -197,7 +238,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath7 == null)
-                    WorldObjectToCreateUponDeath7 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath7 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath7 = null;
@@ -207,7 +248,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath8 == null)
-                    WorldObjectToCreateUponDeath8 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath8 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath8 = null;
@@ -217,7 +258,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (WorldObjectToCreateUponDeath9 == null)
-                    WorldObjectToCreateUponDeath9 = AppSettings.Asteroids.FirstOrDefault();
+                    WorldObjectToCreateUponDeath9 = Asteroids.FirstOrDefault();
             }
             else
                 WorldObjectToCreateUponDeath9 = null;

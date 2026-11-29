@@ -102,6 +102,68 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             shouldUpdatePropertiesViewModelFromUI = true;
         }
 
+        public void RefreshCollections()
+        {
+            switch (ModelPropertiesViewModel)
+            {
+                case DamageSectionViewModel damageSectionViewModel:
+                    damageSectionViewModel.RefreshAvailableEffects();
+                    damageSectionViewModel.RefreshAvailableMeshScenes();
+                    break;
+                case EnginePortPlacementViewModel enginePortPlacementViewModel:
+                    enginePortPlacementViewModel.RefreshAvailableEffects();
+                    break;
+                case GunPlacementViewModel gunPlacementViewModel:
+                    gunPlacementViewModel.RefreshAvailableWorldObjects();
+                    break;
+                case PlayEffectViewModel playEffectViewModel:
+                    playEffectViewModel.RefreshAvailableEffects();
+                    break;
+                case WakePlacementViewModel wakePlacementViewModel:
+                    wakePlacementViewModel.RefreshAvailableEffects();
+                    break;
+            }
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            switch (ModelPropertiesViewModel)
+            {
+                case DamageSectionViewModel damageSectionViewModel:
+                    damageSectionViewModel.RefreshAvailableEffects();
+                    break;
+                case EnginePortPlacementViewModel enginePortPlacementViewModel:
+                    enginePortPlacementViewModel.RefreshAvailableEffects();
+                    break;
+                case PlayEffectViewModel playEffectViewModel:
+                    playEffectViewModel.RefreshAvailableEffects();
+                    break;
+                case WakePlacementViewModel wakePlacementViewModel:
+                    wakePlacementViewModel.RefreshAvailableEffects();
+                    break;
+            }
+        }
+
+        public void RefreshAvailableMeshScenes()
+        {
+            switch (ModelPropertiesViewModel)
+            {
+                case DamageSectionViewModel damageSectionViewModel:
+                    damageSectionViewModel.RefreshAvailableMeshScenes();
+                    break;
+            }
+        }
+
+        public void RefreshAvailableWorldObjects()
+        {
+            switch (ModelPropertiesViewModel)
+            {
+                case GunPlacementViewModel gunPlacementViewModel:
+                    gunPlacementViewModel.RefreshAvailableWorldObjects();
+                    break;
+            }
+        }
+
         partial void OnMeshSubAttributeTypeChanged(Enums.MeshSubAttribute value)
         {
             if (shouldUpdatePropertiesViewModelFromUI)

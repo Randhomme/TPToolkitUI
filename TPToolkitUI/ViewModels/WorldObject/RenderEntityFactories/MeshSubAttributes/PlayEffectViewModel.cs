@@ -1,4 +1,5 @@
-﻿using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
+﻿using System.Windows.Data;
+using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes
 {
@@ -8,6 +9,15 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         {
             get => Model.EffectName;
             set => SetAndValidateProperty(Model.EffectName, value, Model, (m, s) => m.EffectName = s);
+        }
+
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+
+        public void RefreshAvailableEffects()
+        {
+            var effectName = EffectName;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            EffectName = Effects.FirstOrDefault((s) => s.Equals(effectName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty;
         }
     }
 }

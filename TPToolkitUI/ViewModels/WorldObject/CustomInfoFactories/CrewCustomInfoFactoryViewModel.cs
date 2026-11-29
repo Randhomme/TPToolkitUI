@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.Enums;
-using TPToolkitLib.Tools;
 using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
@@ -135,16 +135,34 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.Species, value, Model, (m, s) => m.Species = s);
         }
 
-        public IEnumerable<KeyValuePair<string, string>> AvailableCrewNameStringIDS { get => SelectedCrewNameStringIDGameHeader.Strings; }
+        public IEnumerable<TPGameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
+        public IEnumerable<string> HudEntries { get => AppSettings.HudEntries; }
+        public IEnumerable<KeyValuePair<string, string>> AvailableCrewNameStringIDS { get => SelectedCrewNameStringIDGameHeader?.Strings ?? []; }
 
         public CrewCustomInfoFactoryViewModel(CrewCustomInfoFactory model) : base(model)
         {
-            SelectedCrewNameStringIDGameHeader = AppSettings.TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(model.CrewNameStringID));
+            SelectedCrewNameStringIDGameHeader = TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(model.CrewNameStringID));
+        }
+
+        public void RefreshAvailableHudEntries()
+        {
+            var talkingHeadTexture = TalkingHeadTexture;
+            CollectionViewSource.GetDefaultView(HudEntries).Refresh();
+            TalkingHeadTexture = HudEntries.FirstOrDefault((s) => s.Equals(talkingHeadTexture, StringComparison.OrdinalIgnoreCase)) ?? HudEntries.FirstOrDefault();
+        }
+
+        public void RefreshAvailableTPGameHeaderStrings()
+        {
+            var crewNameStringID = CrewNameStringID;
+            CollectionViewSource.GetDefaultView(TPGameHeaderStrings).Refresh();
+            SelectedCrewNameStringIDGameHeader = TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(crewNameStringID)) ?? TPGameHeaderStrings.FirstOrDefault();
+            OnPropertyChanged(nameof(AvailableCrewNameStringIDS));
+            CrewNameStringID = SelectedCrewNameStringIDGameHeader.Strings.Keys.FirstOrDefault((s) => s.Equals(crewNameStringID, StringComparison.OrdinalIgnoreCase)) ?? SelectedCrewNameStringIDGameHeader.Strings.Keys.FirstOrDefault();
         }
 
         partial void OnSelectedCrewNameStringIDGameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
         {
-            if (oldValue != null)
+            if (oldValue != null && newValue != null)
             {
                 OnPropertyChanged(nameof(AvailableCrewNameStringIDS));
                 CrewNameStringID = newValue.Strings.Keys.FirstOrDefault();

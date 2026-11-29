@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Windows.Data;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories;
 using TPToolkitUI.CustomAttributes;
@@ -23,13 +24,16 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 
         public MsbScene MeshScene
         {
-            get => Model.MeshScene ?? MsbScene.None;
+            get => Model.MeshScene;
             set
             {
                 SetAndValidateProperty(Model.MeshScene, value, Model, (m, ms) => m.MeshScene = ms);
-                for (int i = 0; i < MeshAttributes.Count; i++)
+                if (value != null)
                 {
-                    MeshAttributes[i].RefreshMeshScene(value);
+                    for (int i = 0; i < MeshAttributes.Count; i++)
+                    {
+                        MeshAttributes[i].RefreshMeshScene(value);
+                    }
                 }
             }
         }
@@ -43,12 +47,47 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             set => SetAndValidateProperty(Model.RotationSpeed.ToString(), value, Model, (m, s) => m.RotationSpeed = float.Parse(s));
         }
 
-        
+        public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
 
         public RenderEntityFactoryViewModel(RenderEntityFactory model) : base(model)
         {
             MeshAttributes = new(model.MeshAttributes.Select((meshAttribute) => new MeshAttributeViewModel(meshAttribute, MeshScene)));
             MeshAttributes.CollectionChanged += MeshAttributes_CollectionChanged;
+        }
+
+        public void RefreshCollections()
+        {
+            for (int i = 0; i < MeshAttributes.Count; i++)
+            {
+                MeshAttributes[i].RefreshCollections();
+            }
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            for (int i = 0; i < MeshAttributes.Count; i++)
+            {
+                MeshAttributes[i].RefreshAvailableEffects();
+            }
+        }
+
+        public void RefreshAvailableMeshScenes()
+        {
+            var meshScene = MeshScene;
+            CollectionViewSource.GetDefaultView(MeshScenes).Refresh();
+            MeshScene = MeshScenes.FirstOrDefault((msbScene)=>msbScene.Name.Equals(meshScene.Name, StringComparison.OrdinalIgnoreCase)) ?? MsbScene.None;
+            for (int i = 0; i < MeshAttributes.Count; i++)
+            {
+                MeshAttributes[i].RefreshAvailableMeshScenes();
+            }
+        }
+
+        public void RefreshAvailableWorldObjects()
+        {
+            for (int i = 0; i < MeshAttributes.Count; i++)
+            {
+                MeshAttributes[i].RefreshAvailableWorldObjects();
+            }
         }
 
         [RelayCommand]

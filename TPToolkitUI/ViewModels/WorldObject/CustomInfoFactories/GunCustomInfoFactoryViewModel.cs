@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.Enums;
 using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject;
@@ -190,7 +191,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         [ObservableProperty]
         public partial TPGameHeaderStrings SelectedGunNameStringIDGameHeader { get; set; }
 
-        public IEnumerable<KeyValuePair<string, string>> AvailableGunNameStringIDS { get => SelectedGunNameStringIDGameHeader.Strings; }
+        public IEnumerable<KeyValuePair<string, string>> AvailableGunNameStringIDS { get => SelectedGunNameStringIDGameHeader?.Strings ?? []; }
 
         public string GunNameStringID
         {
@@ -236,9 +237,54 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.SoundVolume.ToString(), value, Model, (m, s) => m.SoundVolume = float.Parse(s));
         }
 
+        public IEnumerable<WorldObjectType> Bullets { get => AppSettings.Bullets; }
+        public IEnumerable<string> SoundEffects { get => AppSettings.SoundEffects; }
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+        public IEnumerable<string> HudEntries { get => AppSettings.HudEntries; }
+        public IEnumerable<TPGameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
+
         public GunCustomInfoFactoryViewModel(GunCustomInfoFactory model) : base(model)
         {
-            SelectedGunNameStringIDGameHeader = AppSettings.TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(model.GunNameStringID));
+            SelectedGunNameStringIDGameHeader = TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(model.GunNameStringID));
+        }
+
+        public void RefreshAvailableBullets()
+        {
+            var bulletTypeName_Primary = BulletTypeName_Primary;
+            var bulletTypeName_Secondary = BulletTypeName_Secondary;
+            CollectionViewSource.GetDefaultView(Bullets).Refresh();
+            BulletTypeName_Primary = HasBulletTypeName_Primary ? Bullets.FirstOrDefault((wot) => wot.Type.Equals(bulletTypeName_Primary?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+            BulletTypeName_Secondary = HasBulletTypeName_Secondary ? Bullets.FirstOrDefault((wot) => wot.Type.Equals(bulletTypeName_Secondary?.Type, StringComparison.OrdinalIgnoreCase)) : null;
+        }
+
+        public void RefreshAvailableSoundEffects()
+        {
+            var soundName = SoundName;
+            CollectionViewSource.GetDefaultView(SoundEffects).Refresh();
+            SoundName = HasSoundName ? SoundEffects.FirstOrDefault((s) => s.Equals(soundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            var muzzleFlashEffect = MuzzleFlashEffect;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            MuzzleFlashEffect = Effects.FirstOrDefault((s) => s.Equals(muzzleFlashEffect, StringComparison.OrdinalIgnoreCase)) ?? Effects.FirstOrDefault();
+        }
+
+        public void RefreshAvailableHudEntries()
+        {
+            var weaponBarIconTexture = WeaponBarIconTexture;
+            CollectionViewSource.GetDefaultView(HudEntries).Refresh();
+            WeaponBarIconTexture = HudEntries.FirstOrDefault((s) => s.Equals(weaponBarIconTexture, StringComparison.OrdinalIgnoreCase)) ?? HudEntries.FirstOrDefault();
+        }
+
+        public void RefreshAvailableTPGameHeaderStrings()
+        {
+            var gunNameStringID = GunNameStringID;
+            CollectionViewSource.GetDefaultView(TPGameHeaderStrings).Refresh();
+            SelectedGunNameStringIDGameHeader = TPGameHeaderStrings.FirstOrDefault((tpghs) => tpghs.Strings.ContainsKey(gunNameStringID)) ?? TPGameHeaderStrings.FirstOrDefault();
+            OnPropertyChanged(nameof(AvailableGunNameStringIDS));
+            GunNameStringID = SelectedGunNameStringIDGameHeader.Strings.Keys.FirstOrDefault((s) => s.Equals(gunNameStringID, StringComparison.OrdinalIgnoreCase)) ?? SelectedGunNameStringIDGameHeader.Strings.Keys.FirstOrDefault();
         }
 
         partial void OnHasBulletTypeName_PrimaryChanged(bool value)
@@ -246,7 +292,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (BulletTypeName_Primary == null)
-                    BulletTypeName_Primary = AppSettings.Bullets.FirstOrDefault();
+                    BulletTypeName_Primary = Bullets.FirstOrDefault();
             }
             else
                 BulletTypeName_Primary = null;
@@ -257,7 +303,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (BulletTypeName_Secondary == null)
-                    BulletTypeName_Secondary = AppSettings.Bullets.FirstOrDefault();
+                    BulletTypeName_Secondary = Bullets.FirstOrDefault();
             }
             else
                 BulletTypeName_Secondary = null;
@@ -268,7 +314,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(SoundName))
-                    SoundName = AppSettings.SoundEffects.FirstOrDefault();
+                    SoundName = SoundEffects.FirstOrDefault();
             }
             else
                 SoundName = string.Empty;
@@ -276,7 +322,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
 
         partial void OnSelectedGunNameStringIDGameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
         {
-            if (oldValue != null)
+            if (oldValue != null && newValue != null)
             {
                 OnPropertyChanged(nameof(AvailableGunNameStringIDS));
                 GunNameStringID = newValue.Strings.Keys.FirstOrDefault();

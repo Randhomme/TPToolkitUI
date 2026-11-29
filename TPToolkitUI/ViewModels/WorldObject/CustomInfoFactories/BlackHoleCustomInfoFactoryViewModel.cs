@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitUI.CustomAttributes;
 
@@ -42,8 +43,25 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.AmbientSoundName, value, Model, (m, s) => m.AmbientSoundName = s);
         }
 
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+        public IEnumerable<string> SoundDialogues { get => AppSettings.SoundDialogues; }
+
         public BlackHoleCustomInfoFactoryViewModel(BlackHoleCustomInfoFactory model) : base(model)
         {
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            var vortexEffectName = VortexEffectName;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            VortexEffectName = Effects.FirstOrDefault((s) => s.Equals(vortexEffectName, StringComparison.OrdinalIgnoreCase)) ?? Effects.FirstOrDefault();
+        }
+
+        public void RefreshAvailableSoundDialogues()
+        {
+            var ambientSoundName = AmbientSoundName;
+            CollectionViewSource.GetDefaultView(SoundDialogues).Refresh();
+            AmbientSoundName = HasAmbientSoundName ? SoundDialogues.FirstOrDefault((s) => s.Equals(ambientSoundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
         }
 
         partial void OnHasAmbientSoundNameChanged(bool value)
@@ -51,7 +69,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(AmbientSoundName))
-                    AmbientSoundName = AppSettings.SoundDialogues.FirstOrDefault();
+                    AmbientSoundName = SoundDialogues.FirstOrDefault();
             }
             else
                 AmbientSoundName = string.Empty;

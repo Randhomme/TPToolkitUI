@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitUI.CustomAttributes;
 using TPToolkitUI.Utils;
@@ -46,12 +47,21 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 
         public DestructFx Model { get; } = model;
 
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+
+        public void RefreshAvailableEffects()
+        {
+            var effect = Effect;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            Effect = HasEffect ? Effects.FirstOrDefault((s) => s.Equals(effect, StringComparison.OrdinalIgnoreCase)) ?? "none" : "none";
+        }
+
         partial void OnHasEffectChanged(bool value)
         {
             if (value)
             {
                 if (Effect.Equals("none"))
-                    Effect = AppSettings.Effects.FirstOrDefault();
+                    Effect = Effects.FirstOrDefault();
             }
             else
                 Effect = "none";

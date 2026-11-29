@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
@@ -406,6 +407,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.Lifetime.ToString(), value, Model, (m, s) => m.Lifetime = float.Parse(s));
         }
 
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+        public IEnumerable<string> SoundEffects { get => AppSettings.SoundEffects; }
+
         public DamagePotentialViewModel DamagePotentialViewModel { get; }
 
         public BulletCustomInfoFactoryViewModel(BulletCustomInfoFactory model) : base(model)
@@ -413,12 +417,100 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             DamagePotentialViewModel = new(model.DamagePotential);
         }
 
+        public void RefreshAvailableEffects()
+        {
+            var hitEffect = HitEffect;
+            var bulletEffect = BulletEffect;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            HitEffect = Effects.FirstOrDefault((s) => s.Equals(HitEffect, StringComparison.OrdinalIgnoreCase)) ?? Effects.FirstOrDefault();
+            BulletEffect = Effects.FirstOrDefault((s) => s.Equals(BulletEffect, StringComparison.OrdinalIgnoreCase)) ?? Effects.FirstOrDefault();
+        }
+
+        public void RefreshAvailableSoundEffects()
+        {
+            var ricochetSoundHullWood = RicochetSoundHullWood;
+            var impactSound0HullWood = ImpactSound0HullWood;
+            var impactSound1HullWood = ImpactSound1HullWood;
+            var impactSound2HullWood = ImpactSound2HullWood;
+            var impactSound3HullWood = ImpactSound3HullWood;
+            var impactSound4HullWood = ImpactSound4HullWood;
+            var ricochetSoundHullReInforcedWood = RicochetSoundHullReInforcedWood;
+            var impactSound0HullReInforcedWood = ImpactSound0HullReInforcedWood;
+            var impactSound1HullReInforcedWood = ImpactSound1HullReInforcedWood;
+            var impactSound2HullReInforcedWood = ImpactSound2HullReInforcedWood;
+            var impactSound3HullReInforcedWood = ImpactSound3HullReInforcedWood;
+            var impactSound4HullReInforcedWood = ImpactSound4HullReInforcedWood;
+            var ricochetSoundHullIron = RicochetSoundHullIron;
+            var impactSound0HullIron = ImpactSound0HullIron;
+            var impactSound1HullIron = ImpactSound1HullIron;
+            var impactSound2HullIron = ImpactSound2HullIron;
+            var impactSound3HullIron = ImpactSound3HullIron;
+            var impactSound4HullIron = ImpactSound4HullIron;
+            var ricochetSoundSailCloth = RicochetSoundSailCloth;
+            var impactSound0SailCloth = ImpactSound0SailCloth;
+            var impactSound1SailCloth = ImpactSound1SailCloth;
+            var impactSound2SailCloth = ImpactSound2SailCloth;
+            var impactSound3SailCloth = ImpactSound3SailCloth;
+            var impactSound4SailCloth = ImpactSound4SailCloth;
+            var ricochetSoundWallStone = RicochetSoundWallStone;
+            var impactSound0WallStone = ImpactSound0WallStone;
+            var impactSound1WallStone = ImpactSound1WallStone;
+            var impactSound2WallStone = ImpactSound2WallStone;
+            var impactSound3WallStone = ImpactSound3WallStone;
+            var impactSound4WallStone = ImpactSound4WallStone;
+            var ricochetSoundDragonScale = RicochetSoundDragonScale;
+            var impactSound0DragonScale = ImpactSound0DragonScale;
+            var impactSound1DragonScale = ImpactSound1DragonScale;
+            var impactSound2DragonScale = ImpactSound2DragonScale;
+            var impactSound3DragonScale = ImpactSound3DragonScale;
+            var impactSound4DragonScale = ImpactSound4DragonScale;
+            var travelSound = TravelSound;
+            CollectionViewSource.GetDefaultView(SoundEffects).Refresh();
+            RicochetSoundHullWood = HasRicochetSoundHullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundHullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0HullWood = HasImpactSound0HullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0HullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1HullWood = HasImpactSound1HullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1HullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2HullWood = HasImpactSound2HullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2HullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3HullWood = HasImpactSound3HullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3HullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4HullWood = HasImpactSound4HullWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4HullWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            RicochetSoundHullReInforcedWood = HasRicochetSoundHullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundHullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0HullReInforcedWood = HasImpactSound0HullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0HullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1HullReInforcedWood = HasImpactSound1HullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1HullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2HullReInforcedWood = HasImpactSound2HullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2HullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3HullReInforcedWood = HasImpactSound3HullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3HullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4HullReInforcedWood = HasImpactSound4HullReInforcedWood ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4HullReInforcedWood, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            RicochetSoundHullIron = HasRicochetSoundHullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundHullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0HullIron = HasImpactSound0HullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0HullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1HullIron = HasImpactSound1HullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1HullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2HullIron = HasImpactSound2HullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2HullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3HullIron = HasImpactSound3HullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3HullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4HullIron = HasImpactSound4HullIron ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4HullIron, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            RicochetSoundSailCloth = HasRicochetSoundSailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundSailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0SailCloth = HasImpactSound0SailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0SailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1SailCloth = HasImpactSound1SailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1SailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2SailCloth = HasImpactSound2SailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2SailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3SailCloth = HasImpactSound3SailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3SailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4SailCloth = HasImpactSound4SailCloth ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4SailCloth, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            RicochetSoundWallStone = HasRicochetSoundWallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundWallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0WallStone = HasImpactSound0WallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0WallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1WallStone = HasImpactSound1WallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1WallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2WallStone = HasImpactSound2WallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2WallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3WallStone = HasImpactSound3WallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3WallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4WallStone = HasImpactSound4WallStone ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4WallStone, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            RicochetSoundDragonScale = HasRicochetSoundDragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(ricochetSoundDragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound0DragonScale = HasImpactSound0DragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound0DragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound1DragonScale = HasImpactSound1DragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound1DragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound2DragonScale = HasImpactSound2DragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound2DragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound3DragonScale = HasImpactSound3DragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound3DragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            ImpactSound4DragonScale = HasImpactSound4DragonScale ? SoundEffects.FirstOrDefault((s) => s.Equals(impactSound4DragonScale, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            TravelSound = HasTravelSound ? SoundEffects.FirstOrDefault((s) => s.Equals(travelSound, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+        }
+
         partial void OnHasRicochetSoundHullWoodChanged(bool value)
         {
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundHullWood))
-                    RicochetSoundHullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundHullWood = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundHullWood = string.Empty;
@@ -429,7 +521,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0HullWood))
-                    ImpactSound0HullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0HullWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0HullWood = string.Empty;
@@ -440,7 +532,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1HullWood))
-                    ImpactSound1HullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1HullWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1HullWood = string.Empty;
@@ -451,7 +543,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2HullWood))
-                    ImpactSound2HullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2HullWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2HullWood = string.Empty;
@@ -462,7 +554,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3HullWood))
-                    ImpactSound3HullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3HullWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3HullWood = string.Empty;
@@ -473,7 +565,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4HullWood))
-                    ImpactSound4HullWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4HullWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4HullWood = string.Empty;
@@ -484,7 +576,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundHullReInforcedWood))
-                    RicochetSoundHullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundHullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundHullReInforcedWood = string.Empty;
@@ -495,7 +587,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0HullReInforcedWood))
-                    ImpactSound0HullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0HullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0HullReInforcedWood = string.Empty;
@@ -506,7 +598,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1HullReInforcedWood))
-                    ImpactSound1HullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1HullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1HullReInforcedWood = string.Empty;
@@ -517,7 +609,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2HullReInforcedWood))
-                    ImpactSound2HullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2HullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2HullReInforcedWood = string.Empty;
@@ -528,7 +620,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3HullReInforcedWood))
-                    ImpactSound3HullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3HullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3HullReInforcedWood = string.Empty;
@@ -539,7 +631,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4HullReInforcedWood))
-                    ImpactSound4HullReInforcedWood = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4HullReInforcedWood = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4HullReInforcedWood = string.Empty;
@@ -550,7 +642,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundHullIron))
-                    RicochetSoundHullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundHullIron = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundHullIron = string.Empty;
@@ -561,7 +653,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0HullIron))
-                    ImpactSound0HullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0HullIron = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0HullIron = string.Empty;
@@ -572,7 +664,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1HullIron))
-                    ImpactSound1HullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1HullIron = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1HullIron = string.Empty;
@@ -583,7 +675,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2HullIron))
-                    ImpactSound2HullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2HullIron = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2HullIron = string.Empty;
@@ -594,7 +686,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3HullIron))
-                    ImpactSound3HullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3HullIron = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3HullIron = string.Empty;
@@ -605,7 +697,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4HullIron))
-                    ImpactSound4HullIron = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4HullIron = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4HullIron = string.Empty;
@@ -616,7 +708,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundSailCloth))
-                    RicochetSoundSailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundSailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundSailCloth = string.Empty;
@@ -627,7 +719,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0SailCloth))
-                    ImpactSound0SailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0SailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0SailCloth = string.Empty;
@@ -638,7 +730,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1SailCloth))
-                    ImpactSound1SailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1SailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1SailCloth = string.Empty;
@@ -649,7 +741,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2SailCloth))
-                    ImpactSound2SailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2SailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2SailCloth = string.Empty;
@@ -660,7 +752,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3SailCloth))
-                    ImpactSound3SailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3SailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3SailCloth = string.Empty;
@@ -671,7 +763,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4SailCloth))
-                    ImpactSound4SailCloth = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4SailCloth = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4SailCloth = string.Empty;
@@ -682,7 +774,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundWallStone))
-                    RicochetSoundWallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundWallStone = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundWallStone = string.Empty;
@@ -693,7 +785,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0WallStone))
-                    ImpactSound0WallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0WallStone = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0WallStone = string.Empty;
@@ -704,7 +796,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1WallStone))
-                    ImpactSound1WallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1WallStone = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1WallStone = string.Empty;
@@ -715,7 +807,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2WallStone))
-                    ImpactSound2WallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2WallStone = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2WallStone = string.Empty;
@@ -726,7 +818,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3WallStone))
-                    ImpactSound3WallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3WallStone = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3WallStone = string.Empty;
@@ -737,7 +829,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4WallStone))
-                    ImpactSound4WallStone = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4WallStone = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4WallStone = string.Empty;
@@ -748,7 +840,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(RicochetSoundDragonScale))
-                    RicochetSoundDragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    RicochetSoundDragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 RicochetSoundDragonScale = string.Empty;
@@ -759,7 +851,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound0DragonScale))
-                    ImpactSound0DragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound0DragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound0DragonScale = string.Empty;
@@ -770,7 +862,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound1DragonScale))
-                    ImpactSound1DragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound1DragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound1DragonScale = string.Empty;
@@ -781,7 +873,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound2DragonScale))
-                    ImpactSound2DragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound2DragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound2DragonScale = string.Empty;
@@ -792,7 +884,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound3DragonScale))
-                    ImpactSound3DragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound3DragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound3DragonScale = string.Empty;
@@ -803,7 +895,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(ImpactSound4DragonScale))
-                    ImpactSound4DragonScale = AppSettings.SoundEffects.FirstOrDefault();
+                    ImpactSound4DragonScale = SoundEffects.FirstOrDefault();
             }
             else
                 ImpactSound4DragonScale = string.Empty;
@@ -814,7 +906,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(TravelSound))
-                    TravelSound = AppSettings.SoundEffects.FirstOrDefault();
+                    TravelSound = SoundEffects.FirstOrDefault();
             }
             else
                 TravelSound = string.Empty;

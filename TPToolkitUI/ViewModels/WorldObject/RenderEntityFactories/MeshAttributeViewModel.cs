@@ -33,6 +33,44 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             MeshSubAttributes.CollectionChanged += MeshSubAttributes_CollectionChanged;
         }
 
+        public void RefreshMeshScene(MsbScene newMeshScene)
+        {
+            RefreshAvailableMsbElements(newMeshScene);
+            RefreshMeshSubAttributesMeshScene(newMeshScene);
+        }
+
+        public void RefreshCollections()
+        {
+            for (int i = 0; i < MeshSubAttributes.Count; i++)
+            {
+                MeshSubAttributes[i].RefreshCollections();
+            }
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            for (int i = 0; i < MeshSubAttributes.Count; i++)
+            {
+                MeshSubAttributes[i].RefreshAvailableEffects();
+            }
+        }
+
+        public void RefreshAvailableMeshScenes()
+        {
+            for (int i = 0; i < MeshSubAttributes.Count; i++)
+            {
+                MeshSubAttributes[i].RefreshAvailableMeshScenes();
+            }
+        }
+
+        public void RefreshAvailableWorldObjects()
+        {
+            for (int i = 0; i < MeshSubAttributes.Count; i++)
+            {
+                MeshSubAttributes[i].RefreshAvailableWorldObjects();
+            }
+        }
+
         [RelayCommand]
         private void OnAddMeshSubAttribute()
         {
@@ -77,12 +115,6 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             }
         }
 
-        public void RefreshMeshScene(MsbScene newMeshScene)
-        {
-            RefreshAvailableMsbElements(newMeshScene);
-            RefreshMeshSubAttributes(newMeshScene);
-        }
-
         private void RefreshAvailableMsbElements(MsbScene newMeshScene)
         {
             this.meshScene = newMeshScene;
@@ -93,7 +125,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         }
         
         
-        private void RefreshMeshSubAttributes(MsbScene newMeshScene)
+        private void RefreshMeshSubAttributesMeshScene(MsbScene newMeshScene)
         {
             for (int i = 0; i < MeshSubAttributes.Count; i++)
             {

@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
@@ -123,6 +124,8 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.SoundDistance.ToString(), value, Model, (m, s) => m.SoundDistance = float.Parse(s));
         }
 
+        public IEnumerable<string> SoundEffects { get => AppSettings.SoundEffects; }
+
         public DragonCustomInfoFactoryViewModel(DragonCustomInfoFactory model) : base(model)
         {
             // These don't work, but let's set the correct values anyway to match vanilla world objects
@@ -132,12 +135,37 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 model.ReportType = GenericDialogSound.SPOTTER_DRAGONS;
         }
 
+        public void RefreshAvailableSoundEffects()
+        {
+            var sound_0 = Sound_0;
+            var sound_1 = Sound_1;
+            var sound_2 = Sound_2;
+            var sound_3 = Sound_3;
+            var sound_4 = Sound_4;
+            var sound_5 = Sound_5;
+            var sound_6 = Sound_6;
+            var sound_7 = Sound_7;
+            var sound_8 = Sound_8;
+            var sound_9 = Sound_9;
+            CollectionViewSource.GetDefaultView(SoundEffects).Refresh();
+            Sound_0 = HasSound_0 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_0, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_1 = HasSound_1 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_1, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_2 = HasSound_2 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_2, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_3 = HasSound_3 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_3, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_4 = HasSound_4 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_4, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_5 = HasSound_5 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_5, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_6 = HasSound_6 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_6, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_7 = HasSound_7 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_7, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_8 = HasSound_8 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_8, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            Sound_9 = HasSound_9 ? SoundEffects.FirstOrDefault((s) => s.Equals(sound_9, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+        }
+
         partial void OnHasSound_0Changed(bool value)
         {
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_0))
-                    Sound_0 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_0 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_0 = string.Empty;
@@ -147,7 +175,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_1))
-                    Sound_1 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_1 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_1 = string.Empty;
@@ -157,7 +185,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_2))
-                    Sound_2 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_2 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_2 = string.Empty;
@@ -167,7 +195,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_3))
-                    Sound_3 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_3 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_3 = string.Empty;
@@ -177,7 +205,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_4))
-                    Sound_4 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_4 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_4 = string.Empty;
@@ -187,7 +215,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_5))
-                    Sound_5 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_5 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_5 = string.Empty;
@@ -197,7 +225,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_6))
-                    Sound_6 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_6 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_6 = string.Empty;
@@ -207,7 +235,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_7))
-                    Sound_7 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_7 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_7 = string.Empty;
@@ -217,7 +245,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_8))
-                    Sound_8 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_8 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_8 = string.Empty;
@@ -227,7 +255,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(Sound_9))
-                    Sound_9 = AppSettings.SoundEffects.FirstOrDefault();
+                    Sound_9 = SoundEffects.FirstOrDefault();
             }
             else
                 Sound_9 = string.Empty;

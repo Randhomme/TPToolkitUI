@@ -52,6 +52,60 @@ namespace TPToolkitUI.ViewModels
             this.settings = settings;
         }
 
+        public void RefreshCollections()
+        {
+            switch (CustomInfoDefinitionViewModel)
+            {
+                case AsteroidCustomInfoFactoryViewModel asteroidCustomInfoFactoryViewModel:
+                    asteroidCustomInfoFactoryViewModel.RefreshAvailableWorldObjects();
+                    asteroidCustomInfoFactoryViewModel.RefreshAvailableEffects();
+                    break;
+                case BlackHoleCustomInfoFactoryViewModel blackHoleCustomInfoFactoryViewModel:
+                    blackHoleCustomInfoFactoryViewModel.RefreshAvailableEffects();
+                    blackHoleCustomInfoFactoryViewModel.RefreshAvailableSoundDialogues();
+                    break;
+                case BulletCustomInfoFactoryViewModel bulletCustomInfoFactoryViewModel:
+                    bulletCustomInfoFactoryViewModel.RefreshAvailableEffects();
+                    bulletCustomInfoFactoryViewModel.RefreshAvailableSoundEffects();
+                    break;
+                case CrewCustomInfoFactoryViewModel crewCustomInfoFactoryViewModel:
+                    crewCustomInfoFactoryViewModel.RefreshAvailableHudEntries();
+                    crewCustomInfoFactoryViewModel.RefreshAvailableTPGameHeaderStrings();
+                    break;
+                case DragonCustomInfoFactoryViewModel dragonCustomInfoFactoryViewModel:
+                    dragonCustomInfoFactoryViewModel.RefreshAvailableSoundEffects();
+                    break;
+                case GunCustomInfoFactoryViewModel gunCustomInfoFactoryViewModel:
+                    gunCustomInfoFactoryViewModel.RefreshAvailableBullets();
+                    gunCustomInfoFactoryViewModel.RefreshAvailableEffects();
+                    gunCustomInfoFactoryViewModel.RefreshAvailableHudEntries();
+                    gunCustomInfoFactoryViewModel.RefreshAvailableSoundEffects();
+                    gunCustomInfoFactoryViewModel.RefreshAvailableTPGameHeaderStrings();
+                    break;
+                case IslandCustomInfoFactoryViewModel islandCustomInfoFactoryViewModel:
+                    islandCustomInfoFactoryViewModel.RefreshAvailableSoundDialogues();
+                    break;
+                case NebulaCustomInfoFactoryViewModel nebulaCustomInfoFactoryViewModel:
+                    nebulaCustomInfoFactoryViewModel.RefreshAvailableSoundDialogues();
+                    break;
+                case ShipCustomInfoFactoryViewModel shipCustomInfoFactoryViewModel:
+                    shipCustomInfoFactoryViewModel.RefreshAvailableEffects();
+                    shipCustomInfoFactoryViewModel.RefreshAvailableHudEntries();
+                    shipCustomInfoFactoryViewModel.RefreshAvailableSoundEffects();
+                    shipCustomInfoFactoryViewModel.RefreshAvailableTPGameHeaderStrings();
+                    break;
+                case SpaceAnimalCustomInfoFactoryViewModel spaceAnimalCustomInfoFactoryViewModel:
+                    spaceAnimalCustomInfoFactoryViewModel.RefreshAvailableSoundEffects();
+                    break;
+            }
+            switch (RenderEntityDefinitionViewModel)
+            {
+                case RenderEntityFactoryViewModel renderEntityFactoryViewModel:
+                    renderEntityFactoryViewModel.RefreshCollections();
+                    break;
+            }
+        }
+
         partial void OnAiEntityFactoryChanged(AiEntityFactory value)
         {
             if (shouldUpdateViewModelsFromUI)

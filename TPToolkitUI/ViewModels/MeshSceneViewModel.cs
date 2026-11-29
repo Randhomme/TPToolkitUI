@@ -35,6 +35,14 @@ namespace TPToolkitUI.ViewModels
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
         }
 
+        public void RefreshCollections()
+        {
+            for (int i = 0; i < Meshes.Count; i++)
+            {
+                Meshes[i].RefreshAvailableMeshes();
+            }
+        }
+
         [RelayCommand]
         private void OnImportMeshScene()
         {
@@ -70,13 +78,13 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Nodes.Add(new(new(), Nodes, Meshes, Bones, Animations, msbElements) { Name = elementName });
+                Nodes.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
         private void OnAddMsbMesh()
         {
-            Meshes.Add(new(new(), Nodes, Meshes, Bones, Animations, msbElements) { Name = AppSettings.Meshes.FirstOrDefault() });
+            Meshes.Add(new(new(AppSettings.Meshes.FirstOrDefault()), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
@@ -84,7 +92,7 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Bones.Add(new(new(), Nodes, Meshes, Bones, Animations, msbElements) { Name = elementName });
+                Bones.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
@@ -92,7 +100,7 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Animations.Add(new(new(), Nodes, Meshes, Bones, Animations, msbElements) { Name = elementName });
+                Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         private void MsbElements_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)

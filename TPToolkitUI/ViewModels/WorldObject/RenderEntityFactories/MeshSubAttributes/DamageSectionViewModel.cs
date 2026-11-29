@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Windows.Data;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
@@ -82,6 +83,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 
         public ObservableCollection<DestructFxViewModel> DestructFxs { get; }
 
+        public IEnumerable<string> Effects { get => AppSettings.Effects; }
+        public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
+
         public DamageSectionViewModel(TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection model, MsbScene meshScene) : base(model)
         {
             foreach (Critical critical in (Critical[])Enum.GetValues(typeof(Critical)))
@@ -91,6 +95,24 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             RefreshAvailableAdjacentElements(meshScene, false);
             DestructFxs = new(model.DestructFxs.Select((dfx) => new DestructFxViewModel(dfx)));
             DestructFxs.CollectionChanged += DestructFxs_CollectionChanged;
+        }
+
+        public void RefreshAvailableEffects()
+        {
+            var debrisFx = DebrisFx;
+            CollectionViewSource.GetDefaultView(Effects).Refresh();
+            DebrisFx = HasDebrisMeshScene ? Effects.FirstOrDefault((s) => s.Equals(debrisFx, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            for (int i = 0; i < DestructFxs.Count; i++)
+            {
+                DestructFxs[i].RefreshAvailableEffects();
+            }
+        }
+
+        public void RefreshAvailableMeshScenes()
+        {
+            var debrisMsbScene = DebrisMsbScene;
+            CollectionViewSource.GetDefaultView(MeshScenes).Refresh();
+            DebrisMsbScene = HasDebrisMeshScene ? MeshScenes.FirstOrDefault((msbScene) => msbScene.Name.Equals(debrisMsbScene?.Name, StringComparison.OrdinalIgnoreCase)) : null;
         }
 
         [RelayCommand]
@@ -104,9 +126,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             if (value)
             {
                 if (DebrisMsbScene == null)
-                    DebrisMsbScene = AppSettings.MeshScenes.FirstOrDefault();
+                    DebrisMsbScene = MeshScenes.FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(DebrisFx))
-                    DebrisFx = AppSettings.Effects.FirstOrDefault();
+                    DebrisFx = Effects.FirstOrDefault();
             }
             else
             {

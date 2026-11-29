@@ -77,7 +77,7 @@ namespace TPToolkitUI.ViewModels
             else
             {
                 dialogService.StartAsyncWorkWithProgress(LoadTPGame, true, false);
-                AppSettings.RefreshCollections();
+                RefreshCollections();
             }
         }
 
@@ -93,7 +93,7 @@ namespace TPToolkitUI.ViewModels
             if (dialogService.OpenAppSettings(Settings) && !string.Equals(tpGameDirectoryBefore, Settings.TPGameDirectory))
             {
                 dialogService.StartAsyncWorkWithProgress(ReloadTPGame, true, true);
-                AppSettings.RefreshCollections();
+                RefreshCollections();
             }
         }
 
@@ -101,7 +101,7 @@ namespace TPToolkitUI.ViewModels
         private void OnReloadTPGame()
         {
             dialogService.StartAsyncWorkWithProgress(ReloadTPGame, true, true);
-            AppSettings.RefreshCollections();
+            RefreshCollections();
         }
 
         private void LoadTPGame(IProgress<string> progress, IProgress<string> progressLogs)
@@ -132,6 +132,13 @@ namespace TPToolkitUI.ViewModels
                 progressLogs.Report(ex.Message);
                 progress.Report("Fail to reload TPGame folder");
             }
+        }
+
+        private void RefreshCollections()
+        {
+            AppSettings.RefreshCollections();
+            MeshSceneViewModel.RefreshCollections();
+            WorldObjectViewModel.RefreshCollections();
         }
     }
 }

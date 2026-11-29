@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitUI.CustomAttributes;
 
@@ -65,6 +66,8 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.MeteorShowerSoundName, value, Model, (m, s) => m.MeteorShowerSoundName = s);
         }
 
+        public IEnumerable<string> SoundDialogues { get => AppSettings.SoundDialogues; }
+
         public NebulaCustomInfoFactoryViewModel(NebulaCustomInfoFactory model) : base(model)
         {
             LightningDamagePotentialViewModel = new(model.LightningDamagePotential);
@@ -72,12 +75,23 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             MeteorDamagePotentialViewModel = new(model.MeteorDamagePotential);
         }
 
+        public void RefreshAvailableSoundDialogues()
+        {
+            var meteorShowerSoundName = MeteorShowerSoundName;
+            var nebulaSoundName = NebulaSoundName;
+            var solarStormSoundName = SolarStormSoundName;
+            CollectionViewSource.GetDefaultView(SoundDialogues).Refresh();
+            MeteorShowerSoundName = HasMeteorShowerSoundName ? SoundDialogues.FirstOrDefault((s) => s.Equals(meteorShowerSoundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            NebulaSoundName = HasNebulaSoundName ? SoundDialogues.FirstOrDefault((s) => s.Equals(nebulaSoundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+            SolarStormSoundName = HasSolarStormSoundName ? SoundDialogues.FirstOrDefault((s) => s.Equals(solarStormSoundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
+        }
+
         partial void OnHasMeteorShowerSoundNameChanged(bool value)
         {
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(MeteorShowerSoundName))
-                    MeteorShowerSoundName = AppSettings.SoundDialogues.FirstOrDefault();
+                    MeteorShowerSoundName = SoundDialogues.FirstOrDefault();
             }
             else
                 MeteorShowerSoundName = string.Empty;
@@ -88,7 +102,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(NebulaSoundName))
-                    NebulaSoundName = AppSettings.SoundDialogues.FirstOrDefault();
+                    NebulaSoundName = SoundDialogues.FirstOrDefault();
             }
             else
                 NebulaSoundName = string.Empty;
@@ -99,7 +113,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             if (value)
             {
                 if (string.IsNullOrWhiteSpace(SolarStormSoundName))
-                    SolarStormSoundName = AppSettings.SoundDialogues.FirstOrDefault();
+                    SolarStormSoundName = SoundDialogues.FirstOrDefault();
             }
             else
                 SolarStormSoundName = string.Empty;

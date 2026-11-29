@@ -1,4 +1,5 @@
-﻿using TPToolkitLib.Enums;
+﻿using System.Windows.Data;
+using TPToolkitLib.Enums;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitUI.CustomAttributes;
 
@@ -271,8 +272,17 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.AnnounceSighting, value, Model, (m, b) => m.AnnounceSighting = b);
         }
 
+        public IEnumerable<string> SoundDialogues { get => AppSettings.SoundDialogues; }
+
         public IslandCustomInfoFactoryViewModel(IslandCustomInfoFactory model) : base(model)
         {
+        }
+
+        public void RefreshAvailableSoundDialogues()
+        {
+            var ambientSoundName = AmbientSoundName;
+            CollectionViewSource.GetDefaultView(SoundDialogues).Refresh();
+            AmbientSoundName = HasAmbientSound ? SoundDialogues.FirstOrDefault((s) => s.Equals(ambientSoundName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty : string.Empty;
         }
     }
 }

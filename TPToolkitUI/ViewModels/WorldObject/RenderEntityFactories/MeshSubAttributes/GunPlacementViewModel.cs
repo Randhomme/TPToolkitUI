@@ -1,4 +1,5 @@
-﻿using TPToolkitLib.WorldObject;
+﻿using System.Windows.Data;
+using TPToolkitLib.WorldObject;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
@@ -24,6 +25,20 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         {
             get => Model.Bank;
             set => SetAndValidateProperty(Model.Bank, value, Model, (m, b) => m.Bank = b);
+        }
+
+        public IEnumerable<WorldObjectType> Guns { get => AppSettings.Guns; }
+
+        public void RefreshAvailableWorldObjects()
+        {
+            RefreshAvailableGuns();
+        }
+
+        private void RefreshAvailableGuns()
+        {
+            var gun = Gun;
+            CollectionViewSource.GetDefaultView(Guns).Refresh();
+            Gun = Guns.FirstOrDefault((wot) => wot.Type.Equals(gun?.Type, StringComparison.OrdinalIgnoreCase)) ?? Guns.FirstOrDefault();
         }
     }
 }
