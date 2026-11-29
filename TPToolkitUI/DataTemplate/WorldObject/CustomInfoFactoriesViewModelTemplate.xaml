@@ -376,344 +376,354 @@
         </StackPanel>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm:IslandCustomInfoFactoryViewModel}">
-        <StackPanel>
-            <Label Margin="-5,0,0,-5" Content="Occlusion Polygon Point # 00"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 01"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 02"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 03"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 04"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 05"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 06"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 07"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 08"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 09"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-                <Grid Grid.Column="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
-                    <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                </Grid>
-            </Grid>
-            <Label Margin="-5,5,0,0" Content="Occlusion polygon point count"/>
-            <Slider Value="{Binding OcclusionPolygonPointCount}" Minimum="0" Maximum="9" TickFrequency="1" IsSnapToTickEnabled="True"/>
-            <Label Margin="-5,5,0,0" Content="Race"/>
-            <ComboBox ItemsSource="{localEnums:EnumBindingSource globalEnums:Race}" SelectedItem="{Binding Race}"/>
-            <Label Margin="-5,5,0,0" Content="Has ambient sound"/>
-            <CheckBox IsChecked="{Binding HasAmbientSound}" Content="{Binding HasAmbientSound}"/>
-            <StackPanel Visibility="{c:Binding HasAmbientSound}">
-                <Label Margin="-5,5,0,0" Content="Ambient sound max distance"/>
-                <TextBox Text="{Binding AmbientSoundMaxDistance, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-                <Label Margin="-5,5,0,0" Content="Ambient sound name"/>
-                <ComboBox ItemsSource="{Binding SoundDialogues}" SelectedItem="{Binding AmbientSoundName}"/>
-            </StackPanel>
-            <Label Margin="-5,5,0,0" Content="Core damage section max hit points"/>
-            <TextBox Text="{Binding CoreDamageSectionMaxHitPoints, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-            <Label Margin="-5,5,0,0" Content="Announce sighting"/>
-            <CheckBox IsChecked="{Binding AnnounceSighting}" Content="{Binding AnnounceSighting}"/>
-        </StackPanel>
+        <TabControl Margin="0,5,0,0">
+            <TabItem Header="Properties">
+                <StackPanel Margin="5">
+                    <StackPanel>
+                        <Label Margin="-5,0,0,0" Content="Race"/>
+                        <ComboBox ItemsSource="{localEnums:EnumBindingSource globalEnums:Race}" SelectedItem="{Binding Race}"/>
+                        <Label Margin="-5,5,0,0" Content="Has ambient sound"/>
+                        <CheckBox IsChecked="{Binding HasAmbientSound}" Content="{Binding HasAmbientSound}"/>
+                        <StackPanel Visibility="{c:Binding HasAmbientSound}">
+                            <Label Margin="-5,5,0,0" Content="Ambient sound max distance"/>
+                            <TextBox Text="{Binding AmbientSoundMaxDistance, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                            <Label Margin="-5,5,0,0" Content="Ambient sound name"/>
+                            <ComboBox ItemsSource="{Binding SoundDialogues}" SelectedItem="{Binding AmbientSoundName}"/>
+                        </StackPanel>
+                        <Label Margin="-5,5,0,0" Content="Core damage section max hit points"/>
+                        <TextBox Text="{Binding CoreDamageSectionMaxHitPoints, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        <Label Margin="-5,5,0,0" Content="Announce sighting"/>
+                        <CheckBox IsChecked="{Binding AnnounceSighting}" Content="{Binding AnnounceSighting}"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Occlusion polygon">
+                <StackPanel Margin="5">
+                    <Label Margin="-5,0,0,0" Content="Occlusion polygon point count"/>
+                    <Slider Value="{Binding OcclusionPolygonPointCount}" Minimum="0" Maximum="9" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 00"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint00Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 01"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint01Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 02"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint02Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 03"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint03Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 04"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint04Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 05"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint05Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 06"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint06Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 07"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint07Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 08"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint08Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                    <Label Margin="-5,5,0,-5" Content="Occlusion Polygon Point # 09"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="-5,0,0,0" Content="X"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09X, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Y"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09Y, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Margin="0,0,0,0" Content="Z"/>
+                            <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding OcclusionPolygonPoint09Z, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm:MineCustomInfoFactoryViewModel}">
         <ContentControl Template="{StaticResource BulletCustomInfoFactoryViewModelTemplate}"/>
