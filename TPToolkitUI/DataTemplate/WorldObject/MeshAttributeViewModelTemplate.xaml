@@ -5,7 +5,6 @@
                     xmlns:controls="clr-namespace:TPToolkitUI.Controls"
                     xmlns:globalEnums="clr-namespace:TPToolkitUI.Enums"
                     xmlns:enums="clr-namespace:TPToolkitLib.WorldObject.Enums;assembly=TPToolkitLib"
-                    xmlns:local="clr-namespace:TPToolkitUI"
                     xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate DataType="{x:Type vm:MeshAttributeViewModel}">
@@ -29,7 +28,7 @@
     <DataTemplate DataType="{x:Type damageSectionVm:DestructFxViewModel}">
         <StackPanel Margin="5">
             <CheckBox Content="Effect" IsChecked="{Binding HasEffect}"/>
-            <ComboBox Margin="0,5,0,0" Visibility="{c:Binding HasEffect}" ItemsSource="{x:Static local:AppSettings.Effects}" SelectedItem="{Binding Effect}"/>
+            <ComboBox Margin="0,5,0,0" Visibility="{c:Binding HasEffect}" ItemsSource="{Binding Effects}" SelectedItem="{Binding Effect}"/>
             <Label Margin="-5,5,0,0" Content="Time"/>
             <TextBox Text="{Binding Time, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
             <Label Margin="-5,5,0,0" Content="X"/>
@@ -96,9 +95,9 @@
                 <StackPanel Margin="5">
                     <CheckBox Content="Debris mesh scene" IsChecked="{Binding HasDebrisMeshScene}"/>
                     <StackPanel Visibility="{c:Binding HasDebrisMeshScene}">
-                        <ComboBox Margin="0,5,0,0" ItemsSource="{x:Static local:AppSettings.MeshScenes}" SelectedItem="{Binding DebrisMsbScene}"/>
+                        <ComboBox Margin="0,5,0,0" ItemsSource="{Binding MeshScenes}" SelectedItem="{Binding DebrisMsbScene}"/>
                         <Label Margin="-5,5,0,0" Content="Debris fx"/>
-                        <ComboBox ItemsSource="{x:Static local:AppSettings.Effects}" SelectedItem="{Binding DebrisFx}"/>
+                        <ComboBox ItemsSource="{Binding Effects}" SelectedItem="{Binding DebrisFx}"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
@@ -116,7 +115,7 @@
     <DataTemplate DataType="{x:Type vm2:EnginePortPlacementViewModel}">
         <StackPanel>
             <Label Content="Effect name"/>
-            <ComboBox Margin="0,5,0,0" ItemsSource="{x:Static local:AppSettings.Effects}" SelectedItem="{Binding EffectName}"/>
+            <ComboBox Margin="0,5,0,0" ItemsSource="{Binding Effects}" SelectedItem="{Binding EffectName}"/>
         </StackPanel>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:FlagAttachmentPointViewModel}"/>
@@ -125,7 +124,7 @@
     <DataTemplate DataType="{x:Type vm2:GunPlacementViewModel}">
         <StackPanel>
             <Label Margin="-5,0,0,0" Content="Gun"/>
-            <ComboBox ItemsSource="{x:Static local:AppSettings.Guns}" SelectedItem="{Binding Gun}"/>
+            <ComboBox ItemsSource="{Binding Guns}" SelectedItem="{Binding Gun}"/>
             <Label Margin="-5,5,0,0" Content="Max rotation"/>
             <TextBox Text="{Binding MaxRotation, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
             <Label Margin="-5,5,0,0" Content="Bank"/>
@@ -142,7 +141,7 @@
     <DataTemplate DataType="{x:Type vm2:PlayEffectViewModel}">
         <StackPanel>
             <Label Margin="-5,0,0,0" Content="Effect name"/>
-            <ComboBox ItemsSource="{x:Static local:AppSettings.Effects}" SelectedItem="{Binding EffectName}"/>
+            <ComboBox ItemsSource="{Binding Effects}" SelectedItem="{Binding EffectName}"/>
         </StackPanel>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:TorpedoHomingPointViewModel}"/>
@@ -152,7 +151,7 @@
     <DataTemplate DataType="{x:Type vm2:WakePlacementViewModel}">
         <StackPanel>
             <Label Margin="-5,0,0,0" Content="Effect name"/>
-            <ComboBox ItemsSource="{x:Static local:AppSettings.Effects}" SelectedItem="{Binding EffectName}"/>
+            <ComboBox ItemsSource="{Binding Effects}" SelectedItem="{Binding EffectName}"/>
         </StackPanel>
     </DataTemplate>
 </ResourceDictionary>
