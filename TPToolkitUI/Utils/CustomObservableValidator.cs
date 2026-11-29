@@ -9,9 +9,12 @@ namespace TPToolkitUI.Utils
     /// </summary>
     public class CustomObservableValidator : ObservableObject
     {
-        protected void ValidateProperty<T>(T value, [CallerMemberName] string? propertyName = null)
+        protected void ValidateProperty<T>(T oldValue, T newValue, [CallerMemberName] string? propertyName = null)
         {
-            Validator.ValidateProperty(value, new(this) { MemberName = propertyName });
+            if (!EqualityComparer<T>.Default.Equals(oldValue, newValue))
+            {
+                Validator.ValidateProperty(newValue, new(this) { MemberName = propertyName });
+            }
         }
 
         public virtual void ValidateAllProperties()
@@ -21,13 +24,13 @@ namespace TPToolkitUI.Utils
 
         protected void SetAndValidateProperty<T>(ref T field, T newValue, [CallerMemberName]string? propertyName = null)
         {
-            ValidateProperty(newValue, propertyName);
+            ValidateProperty(field, newValue, propertyName);
             SetProperty(ref field, newValue, propertyName);
         }
 
         protected void SetAndValidateProperty<TModel, T>(T oldValue, T newValue, TModel model, Action<TModel, T> callback, [CallerMemberName] string? propertyName = null) where TModel : class
         {
-            ValidateProperty(newValue, propertyName);
+            ValidateProperty(oldValue, newValue, propertyName);
             SetProperty(oldValue, newValue, model, callback, propertyName);
         }
     }
