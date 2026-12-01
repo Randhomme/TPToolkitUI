@@ -32,7 +32,7 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnXMDBTo13DFile()
         {
-            var mdbFilePaths = dialogService.BrowseFilesImport("Select your mesh files", "Mesh (.mdb)|*.mdb", ".mdb", settings.LastMDBImportDirectory);
+            var mdbFilePaths = dialogService.BrowseFilesImport("Select mesh files", "Mesh (.mdb)|*.mdb", ".mdb", settings.LastMDBImportDirectory);
             if (mdbFilePaths.Length > 0)
             {
                 var exportFilePath = dialogService.BrowseFileExport("Save the meshes to a 3D file", "GL Transmission Format Binary |*.glb|Object file |*.obj", ".glb", settings.Last3DFileExportDirectory);
@@ -58,7 +58,7 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnXMDBToX3DFile()
         {
-            var mdbFilePaths = dialogService.BrowseFilesImport("Select your mesh files", "Mesh (.mdb)|*.mdb", ".mdb", settings.LastMDBImportDirectory);
+            var mdbFilePaths = dialogService.BrowseFilesImport("Select mesh files", "Mesh (.mdb)|*.mdb", ".mdb", settings.LastMDBImportDirectory);
             if (mdbFilePaths.Length > 0)
             {
                 var exportFilePath = dialogService.BrowseDirectoryExport("Select a folder to export your 3D files", settings.Last3DFileExportDirectory);

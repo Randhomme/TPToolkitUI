@@ -46,7 +46,7 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnImportMeshScene()
         {
-            var msbFilePaths = dialogService.BrowseFilesImport("Select your mesh scene files", "Mesh scene (.msb)|*.msb", ".msb", settings.LastMSBImportDirectory);
+            var msbFilePaths = dialogService.BrowseFilesImport("Select a mesh scene files", "Mesh scene (.msb)|*.msb", ".msb", settings.LastMSBImportDirectory);
             if (msbFilePaths.Length > 0)
             {
                 settings.LastMSBImportDirectory = Path.GetDirectoryName(msbFilePaths[0]);
@@ -58,7 +58,7 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnExportMeshScene()
         {
-            var msbFilePath = dialogService.BrowseFileExport("Save your mesh scene file", "Mesh scene (.msb)|*.msb", ".msb", settings.LastMSBExportDirectory);
+            var msbFilePath = dialogService.BrowseFileExport("Save your mesh scene to a file", "Mesh scene (.msb)|*.msb", ".msb", settings.LastMSBExportDirectory);
             if (!string.IsNullOrWhiteSpace(msbFilePath))
             {
                 settings.LastMSBExportDirectory = Path.GetDirectoryName(msbFilePath);
