@@ -202,11 +202,22 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnImportWorldObject()
         {
-            var worldObjectFilePath = dialogService.BrowseFileImport("Select you world object file", "World object (.wot)|*wot", ".wot", settings.LastWorldObjectImportDirectory);
+            var worldObjectFilePath = dialogService.BrowseFileImport("Select your world object file", "World object (.wot)|*wot", ".wot", settings.LastWorldObjectImportDirectory);
             if (!string.IsNullOrWhiteSpace(worldObjectFilePath))
             {
                 settings.LastWorldObjectImportDirectory = Path.GetDirectoryName(worldObjectFilePath);
                 dialogService.StartAsyncWorkWithProgress((p, l) => ImportWorldObject(worldObjectFilePath, p, l), true, true);
+            }
+        }
+
+        [RelayCommand]
+        private void OnExportWorldObject()
+        {
+            var worldObjectFilePath = dialogService.BrowseFileExport("Save your world object to a file", "World object (.wot)|*wot", ".wot", settings.LastWorldObjectExportDirectory);
+            if (!string.IsNullOrWhiteSpace(worldObjectFilePath))
+            {
+                settings.LastWorldObjectExportDirectory = Path.GetDirectoryName(worldObjectFilePath);
+                dialogService.StartAsyncWorkWithProgress((p, l) => ExportWorldObject(worldObjectFilePath, p, l), true, true);
             }
         }
 
@@ -224,6 +235,36 @@ namespace TPToolkitUI.ViewModels
             {
                 logs.Report(ex.Message);
                 progress.Report("Fail to import world object");
+            }
+        }
+
+        private void ExportWorldObject(string worldObjectFilePath, IProgress<string> progress, IProgress<string> logs)
+        {
+            progress.Report("Exporting world object ...");
+            try
+            {
+                var wotType = Path.GetFileNameWithoutExtension(worldObjectFilePath);
+                var wot = new WorldObjectType
+                {
+                    Type = wotType,
+                    AiEntityDefinition = AiEntityDefinitionViewModel?.Model,
+                    CollisionDefinition = CollisionDefinitionViewModel?.Model,
+                    CustomInfoDefinition = CustomInfoDefinitionViewModel?.Model,
+                    PhysicsDefinition = PhysicsDefinitionViewModel?.Model,
+                    RenderEntityDefinition = RenderEntityDefinitionViewModel?.Model,
+                };
+                wot.AiEntityDefinition?.Type = wotType;
+                wot.CollisionDefinition?.Type = wotType;
+                wot.CustomInfoDefinition?.Type = wotType;
+                wot.PhysicsDefinition?.Type = wotType;
+                wot.RenderEntityDefinition?.Type = wotType;
+                WotTool.WorldObjectToWot(wot, worldObjectFilePath);
+                progress.Report("World object successfully exported !");
+            }
+            catch (Exception ex)
+            {
+                logs.Report(ex.Message);
+                progress.Report("Fail to export world object");
             }
         }
 

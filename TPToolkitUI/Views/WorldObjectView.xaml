@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Margin="5">
             <Button MinWidth="85" Margin="5" Content="Import" Command="{Binding ImportWorldObjectCommand}"/>
-            <Button MinWidth="85" Margin="5" Content="Export"/>
+            <Button MinWidth="85" Margin="5" Content="Export" Command="{Binding ExportWorldObjectCommand}"/>
         </StackPanel>
         <TabControl Grid.Row="1">
             <TabItem Header="AI entity">
