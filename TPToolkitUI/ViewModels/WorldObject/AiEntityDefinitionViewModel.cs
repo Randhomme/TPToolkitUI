@@ -3,16 +3,13 @@ using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject
 {
-    public class AiEntityDefinitionViewModel : CustomObservableValidator
+    public class AiEntityDefinitionViewModel(AiEntityDefinition model) : CustomObservableValidator
     {
+        public AiEntityDefinition Model { get; } = model;
     }
 
-    public class AiEntityDefinitionViewModel<T> : AiEntityDefinitionViewModel where T : AiEntityDefinition
+    public class AiEntityDefinitionViewModel<T>(T model) : AiEntityDefinitionViewModel(model) where T : AiEntityDefinition
     {
-        public T Model { get; }
-        public AiEntityDefinitionViewModel(T model)
-        {
-            Model = model;
-        }
+        public new T Model { get; } = model;
     }
 }

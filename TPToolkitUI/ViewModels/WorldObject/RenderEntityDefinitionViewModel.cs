@@ -3,16 +3,13 @@ using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject
 {
-    public class RenderEntityDefinitionViewModel : CustomObservableValidator
+    public class RenderEntityDefinitionViewModel(RenderEntityDefinition model) : CustomObservableValidator
     {
+        public RenderEntityDefinition Model { get; } = model;
     }
 
-    public class RenderEntityDefinitionViewModel<T> : RenderEntityDefinitionViewModel where T : RenderEntityDefinition
+    public class RenderEntityDefinitionViewModel<T>(T model) : RenderEntityDefinitionViewModel(model) where T : RenderEntityDefinition
     {
-        public T Model { get; }
-        public RenderEntityDefinitionViewModel(T model)
-        {
-            Model = model;
-        }
+        public new T Model { get; } = model;
     }
 }

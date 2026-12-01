@@ -3,16 +3,13 @@ using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject
 {
-    public class CollisionDefinitionViewModel : CustomObservableValidator
+    public class CollisionDefinitionViewModel(CollisionDefinition model) : CustomObservableValidator
     {
+        public CollisionDefinition Model { get; } = model;
     }
 
-    public class CollisionDefinitionViewModel<T> : CollisionDefinitionViewModel where T : CollisionDefinition
+    public class CollisionDefinitionViewModel<T>(T model) : CollisionDefinitionViewModel(model) where T : CollisionDefinition
     {
-        public T Model { get; }
-        public CollisionDefinitionViewModel(T model)
-        {
-            Model = model;
-        }
+        public new T Model { get; } = model;
     }
 }

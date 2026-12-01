@@ -3,16 +3,13 @@ using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject
 {
-    public class PhysicsDefinitionViewModel : CustomObservableValidator
+    public class PhysicsDefinitionViewModel(PhysicsDefinition model) : CustomObservableValidator
     {
+        public PhysicsDefinition Model { get; } = model;
     }
 
-    public class PhysicsDefinitionViewModel<T> : PhysicsDefinitionViewModel where T : PhysicsDefinition
+    public class PhysicsDefinitionViewModel<T>(T model) : PhysicsDefinitionViewModel(model) where T : PhysicsDefinition
     {
-        public T Model { get; }
-        public PhysicsDefinitionViewModel(T model)
-        {
-            Model = model;
-        }
+        public new T Model { get; } = model;
     }
 }
