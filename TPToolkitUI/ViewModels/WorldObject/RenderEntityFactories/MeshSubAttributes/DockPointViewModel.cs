@@ -15,15 +15,26 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             set => SetAndValidateProperty(Model.Animation, value, Model, (m, a) => m.Animation = a);
         }
 
-        public IList<MsbAnimation> AvailableAnimations { get; private set; } = availableAnimations;
+        public IList<MsbAnimation> Animations { get; private set; } = availableAnimations;
 
-        public void RefreshAvailableAnimations(IList<MsbAnimation> availableAnimations)
+        public void RefreshAvailableAnimations(IList<MsbAnimation> animations)
         {
-            AvailableAnimations = availableAnimations;
-            OnPropertyChanged(nameof(AvailableAnimations));
-            Animation = AvailableAnimations.FirstOrDefault((a) => a.Name.Equals(Animation?.Name));
+            Animations = animations;
+            OnPropertyChanged(nameof(Animations));
+            Animation = Animations.FirstOrDefault((a) => a.Name.Equals(Animation?.Name));
             if (Animation == null)
                 HasAnimation = false;
+        }
+
+        partial void OnHasAnimationChanging(bool value)
+        {
+            if (value)
+            {
+                if (Animation == null)
+                    Animation = Animations.FirstOrDefault();
+            }
+            else
+                Animation = null;
         }
     }
 }
