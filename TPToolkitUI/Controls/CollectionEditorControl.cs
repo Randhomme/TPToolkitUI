@@ -9,7 +9,6 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
-using static SharpGLTF.Scenes.LightBuilder;
 
 namespace TPToolkitUI.Controls
 {
@@ -29,7 +28,6 @@ namespace TPToolkitUI.Controls
         private Button? deleteSelectedButton;
         private Button? moveUpButton;
         private Button? moveDownButton;
-        //private readonly RelayCommand addCommand;
         private readonly RelayCommand<object> deleteCommand;
         private readonly RelayCommand deleteSelectedCommand;
         private readonly RelayCommand moveUpCommand;
@@ -40,7 +38,6 @@ namespace TPToolkitUI.Controls
         public CollectionEditorControl()
         {
             Columns = [];
-            //addCommand = new RelayCommand(AddNewItem, CanAddNewItem);
             deleteSelectedCommand = new RelayCommand(DeleteSelectedItems, CanDeleteSelectedItems);
             deleteCommand = new RelayCommand<object>(DeleteItem);
             moveUpCommand = new RelayCommand(() => MoveSelectedItems(-1), () => CanMoveSelectedItems(-1));
@@ -68,8 +65,7 @@ namespace TPToolkitUI.Controls
         private static readonly DependencyPropertyKey WrappersPropertyKey =
             DependencyProperty.RegisterReadOnly(nameof(Wrappers), typeof(ObservableCollection<ItemWrapper>), typeof(CollectionEditorControl), new PropertyMetadata(null));
 
-        internal static readonly DependencyProperty WrappersProperty =
-            WrappersPropertyKey.DependencyProperty;
+        internal static readonly DependencyProperty WrappersProperty = WrappersPropertyKey.DependencyProperty;
 
         public bool GridOnlyMode
         {
@@ -89,6 +85,15 @@ namespace TPToolkitUI.Controls
         public static readonly DependencyProperty ItemsSourceProperty =
             DependencyProperty.Register(nameof(ItemsSource), typeof(IEnumerable), typeof(CollectionEditorControl), new PropertyMetadata(null, OnItemsSourceChanged));
 
+        internal ItemWrapper? SelectedWrapper
+        {
+            get { return (ItemWrapper?)GetValue(SelectedWrapperProperty); }
+            set { SetValue(SelectedWrapperProperty, value); }
+        }
+
+        private static readonly DependencyProperty SelectedWrapperProperty =
+            DependencyProperty.Register(nameof(SelectedWrapper), typeof(ItemWrapper), typeof(CollectionEditorControl), new FrameworkPropertyMetadata(null, OnSelectedItemWrapperChanged) { BindsTwoWayByDefault = true, DefaultUpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
+
         public object? SelectedItem
         {
             get { return (object?)GetValue(SelectedItemProperty); }
@@ -98,14 +103,14 @@ namespace TPToolkitUI.Controls
         public static readonly DependencyProperty SelectedItemProperty =
             DependencyProperty.Register(nameof(SelectedItem), typeof(object), typeof(CollectionEditorControl), new FrameworkPropertyMetadata(null, OnSelectedItemChanged) { BindsTwoWayByDefault = true, DefaultUpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
 
-        //public Func<object>? Factory
-        //{
-        //    get { return (Func<object>)GetValue(FactoryProperty); }
-        //    set { SetValue(FactoryProperty, value); }
-        //}
+        public int SelectedIndex
+        {
+            get { return (int)GetValue(SelectedIndexProperty); }
+            set { SetValue(SelectedIndexProperty, value); }
+        }
 
-        //public static readonly DependencyProperty FactoryProperty =
-        //    DependencyProperty.Register(nameof(Factory), typeof(Func<object>), typeof(CollectionEditorControl), new PropertyMetadata(null, OnFactoryChanged));
+        public static readonly DependencyProperty SelectedIndexProperty =
+            DependencyProperty.Register(nameof(SelectedIndex), typeof(int), typeof(CollectionEditorControl), new FrameworkPropertyMetadata(-1) { BindsTwoWayByDefault = true, DefaultUpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
 
         public ObservableCollection<DataGridColumn> Columns
         {
@@ -175,13 +180,23 @@ namespace TPToolkitUI.Controls
             ((CollectionEditorControl)d).UpdateAddButton();
         }
 
-        private static void OnSelectedItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        private static void OnSelectedItemWrapperChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if(e.NewValue is ItemWrapper wrapper)
             {
                 var control = (CollectionEditorControl)d;
                 control.SelectedItem = wrapper.Item;
             }
+            else
+            {
+                var control = (CollectionEditorControl)d;
+                control.SelectedItem = null;
+            }
+        }
+
+        private static void OnSelectedItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            
         }
 
         private static void OnSelectedItemsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -293,8 +308,6 @@ namespace TPToolkitUI.Controls
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
-                    //foreach (var item in e.OldItems)
-                    //    RemoveWrapper(item);
                     RemoveWrapper(e.OldStartingIndex);
                     UpdateFromIndex(e.OldStartingIndex);
                     break;
