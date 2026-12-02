@@ -9,7 +9,7 @@ on:
       - 'v*'
 env:
   PROJECT_NAME: TPToolkitUI
-  SOLUTION_FILE: TPToolkitUI.sln
+  SOLUTION_FILE: TPToolkitUI.slnx
   TARGET_FRAMEWORK: net48
 
 jobs:
