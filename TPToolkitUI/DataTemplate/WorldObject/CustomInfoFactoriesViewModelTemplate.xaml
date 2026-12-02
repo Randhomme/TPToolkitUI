@@ -66,7 +66,7 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Damage">
-                <ContentControl Focusable="False" Content="{Binding DamagePotentialViewModel}"/>
+                <ContentControl Focusable="False" Margin="5" Content="{Binding DamagePotentialViewModel}"/>
             </TabItem>
             <TabItem Header="Sound">
                 <TabControl Margin="5">
@@ -749,13 +749,13 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Lightning damage">
-                <ContentControl Content="{Binding LightningDamagePotentialViewModel}" Focusable="False"/>
+                <ContentControl Margin="5" Content="{Binding LightningDamagePotentialViewModel}" Focusable="False"/>
             </TabItem>
             <TabItem Header="Meteor damage">
-                <ContentControl Content="{Binding MeteorDamagePotentialViewModel}" Focusable="False"/>
+                <ContentControl Margin="5" Content="{Binding MeteorDamagePotentialViewModel}" Focusable="False"/>
             </TabItem>
             <TabItem Header="Wind damage">
-                <ContentControl Content="{Binding WindDamagePotentialViewModel}" Focusable="False"/>
+                <ContentControl Margin="5" Content="{Binding WindDamagePotentialViewModel}" Focusable="False"/>
             </TabItem>
         </TabControl>
     </DataTemplate>

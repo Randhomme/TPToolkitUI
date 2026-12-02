@@ -3,7 +3,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate DataType="{x:Type vm:MsbKeyframeViewModel}">
         <ScrollViewer>
-            <StackPanel Margin="5">
+            <StackPanel>
                 <Label Margin="-5,0,0,0" Content="Time"/>
                 <TextBox Text="{Binding Time, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True, NotifyOnValidationError=True}"/>
                 <Label Margin="-5,5,0,0" Content="Value"/>

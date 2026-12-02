@@ -13,22 +13,22 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Channel 1">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel1}" AddCommand="{Binding AddChannel1KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel1}" AddCommand="{Binding AddChannel1KeyframeCommand}"/>
             </TabItem>
             <TabItem Header="Channel 2">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel2}" AddCommand="{Binding AddChannel2KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel2}" AddCommand="{Binding AddChannel2KeyframeCommand}"/>
             </TabItem>
             <TabItem Header="Channel 3">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel3}" AddCommand="{Binding AddChannel3KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel3}" AddCommand="{Binding AddChannel3KeyframeCommand}"/>
             </TabItem>
             <TabItem Header="Channel 4">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel4}" AddCommand="{Binding AddChannel4KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel4}" AddCommand="{Binding AddChannel4KeyframeCommand}"/>
             </TabItem>
             <TabItem Header="Channel 5">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel5}" AddCommand="{Binding AddChannel5KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel5}" AddCommand="{Binding AddChannel5KeyframeCommand}"/>
             </TabItem>
             <TabItem Header="Channel 6">
-                <controls:CollectionEditorControl ItemsSource="{Binding Channel6}" AddCommand="{Binding AddChannel6KeyframeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Channel6}" AddCommand="{Binding AddChannel6KeyframeCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>

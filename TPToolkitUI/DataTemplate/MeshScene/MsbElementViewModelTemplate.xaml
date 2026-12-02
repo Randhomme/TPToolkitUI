@@ -41,7 +41,7 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Attributes">
-                <controls:CollectionEditorControl ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>
@@ -63,12 +63,11 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Attributes">
-                <controls:CollectionEditorControl ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm:MsbBoneViewModel}">
-        
         <TabControl>
             <TabItem Header="Properties">
                 <ScrollViewer>
@@ -90,7 +89,7 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Attributes">
-                <controls:CollectionEditorControl ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding MsbAttributes}" AddCommand="{Binding AddMsbAttributeCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>
@@ -107,7 +106,7 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Motions">
-                <controls:CollectionEditorControl ItemsSource="{Binding MsbMotions}" AddCommand="{Binding AddMsbMotionCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding MsbMotions}" AddCommand="{Binding AddMsbMotionCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>

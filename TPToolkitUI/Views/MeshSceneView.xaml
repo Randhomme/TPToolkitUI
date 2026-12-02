@@ -19,16 +19,16 @@
         </StackPanel>
         <TabControl Grid.Row="1">
             <TabItem Header="Nodes">
-                <controls:CollectionEditorControl ItemsSource="{Binding Nodes}" AddCommand="{Binding AddMsbNodeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Nodes}" AddCommand="{Binding AddMsbNodeCommand}"/>
             </TabItem>
             <TabItem Header="Meshes">
-                <controls:CollectionEditorControl ItemsSource="{Binding Meshes}" AddCommand="{Binding AddMsbMeshCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Meshes}" AddCommand="{Binding AddMsbMeshCommand}"/>
             </TabItem>
             <TabItem Header="Bones">
-                <controls:CollectionEditorControl ItemsSource="{Binding Bones}" AddCommand="{Binding AddMsbBoneCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Bones}" AddCommand="{Binding AddMsbBoneCommand}"/>
             </TabItem>
             <TabItem Header="Animations">
-                <controls:CollectionEditorControl ItemsSource="{Binding Animations}" AddCommand="{Binding AddMsbAnimationCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Animations}" AddCommand="{Binding AddMsbAnimationCommand}"/>
             </TabItem>
         </TabControl>
     </Grid>

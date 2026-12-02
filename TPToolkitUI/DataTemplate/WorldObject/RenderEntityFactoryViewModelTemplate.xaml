@@ -19,7 +19,7 @@
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Mesh attributes">
-                <controls:CollectionEditorControl ItemsSource="{Binding MeshAttributes}" AddCommand="{Binding AddMeshAttributeCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding MeshAttributes}" AddCommand="{Binding AddMeshAttributeCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>

@@ -8,26 +8,34 @@
                     xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate DataType="{x:Type vm:MeshAttributeViewModel}">
-        <DockPanel Margin="5">
+        <DockPanel Margin="0">
             <Label DockPanel.Dock="Top" Margin="-5,0,0,0" Content="Mesh name"/>
             <ComboBox DockPanel.Dock="Top" ItemsSource="{Binding AvailableMsbElements}" SelectedItem="{Binding Mesh}"/>
-            <controls:CollectionEditorControl Margin="-2.5,5,0,0" DockPanel.Dock="Top" ItemsSource="{Binding MeshSubAttributes}" AddCommand="{Binding AddMeshSubAttributeCommand}"/>
+            <Grid Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="200"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="2*" MinWidth="200"/>
+                </Grid.ColumnDefinitions>
+                <controls:CollectionEditorControl GridOnlyMode="True" ItemsSource="{Binding MeshSubAttributes}" SelectedItem="{Binding SelectedMeshSubAttribute}" SelectedIndex="{Binding SelectedMeshSubAttributeIndex}" AddCommand="{Binding AddMeshSubAttributeCommand}"/>
+                <GridSplitter Grid.Column="1" Margin="5,0,0,0" Width="5" ShowsPreview="True" ResizeBehavior="PreviousAndNext"/>
+                <ScrollViewer Grid.Column="2" Visibility="{c:Binding 'SelectedMeshSubAttribute != null'}">
+                    <DockPanel Margin="5">
+                        <Label DockPanel.Dock="Top" Margin="-5,0,0,0" Content="Attribute name"/>
+                        <ComboBox DockPanel.Dock="Top" ItemsSource="{globalEnums:EnumBindingSource globalEnums:MeshSubAttribute}" SelectedItem="{Binding SelectedMeshSubAttributeType}"/>
+                        <Label DockPanel.Dock="Top" Margin="-5,5,0,0" Content="Descriptor name"/>
+                        <TextBox DockPanel.Dock="Top" Text="{Binding SelectedMeshSubAttribute.DescriptorName, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+                        <ContentControl Margin="0,5,0,0" DockPanel.Dock="Top" Content="{Binding SelectedMeshSubAttribute}"/>
+                    </DockPanel>
+                </ScrollViewer>
+            </Grid>
         </DockPanel>
-    </DataTemplate>
-    <DataTemplate DataType="{x:Type vm:MeshSubAttributeViewModel}">
-        <ScrollViewer>
-            <DockPanel Margin="5">
-                <Label DockPanel.Dock="Top" Margin="-5,0,0,0" Content="Attribute name"/>
-                <ComboBox DockPanel.Dock="Top" ItemsSource="{globalEnums:EnumBindingSource globalEnums:MeshSubAttribute}" SelectedItem="{Binding MeshSubAttributeType}"/>
-                <ContentControl DockPanel.Dock="Top" Margin="0,5,0,0" Content="{Binding ModelPropertiesViewModel}"/>
-            </DockPanel>
-        </ScrollViewer>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:BoardingEffectPointViewModel}"/>
     <DataTemplate DataType="{x:Type vm2:CloakingEffectPointViewModel}"/>
     <DataTemplate DataType="{x:Type damageSectionVm:DestructFxViewModel}">
-        <StackPanel Margin="5">
-            <CheckBox Content="Effect" IsChecked="{Binding HasEffect}"/>
+        <StackPanel>
+            <CheckBox Margin="0,5,0,0" Content="Effect" IsChecked="{Binding HasEffect}"/>
             <ComboBox Margin="0,5,0,0" Visibility="{c:Binding HasEffect}" ItemsSource="{Binding Effects}" SelectedItem="{Binding Effect}"/>
             <Label Margin="-5,5,0,0" Content="Time"/>
             <TextBox Text="{Binding Time, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
@@ -102,20 +110,20 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Destruct fx">
-                <controls:CollectionEditorControl ItemsSource="{Binding DestructFxs}" AddCommand="{Binding AddDestructFxCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding DestructFxs}" AddCommand="{Binding AddDestructFxCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:DockPointViewModel}">
         <StackPanel>
-            <CheckBox Content="Animation" IsChecked="{Binding HasAnimation}"/>
-            <ComboBox Margin="0,5,0,0" Visibility="{c:Binding HasAnimation}" ItemsSource="{Binding AvailableAnimations}" SelectedItem="{Binding Animation}"/>
+            <CheckBox Margin="0,5,0,0" Content="Animation" IsChecked="{Binding HasAnimation}"/>
+            <ComboBox Margin="0,5,0,0" Visibility="{c:Binding HasAnimation}" ItemsSource="{Binding Animations}" SelectedItem="{Binding Animation}"/>
         </StackPanel>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:EnginePortPlacementViewModel}">
         <StackPanel>
-            <Label Content="Effect name"/>
-            <ComboBox Margin="0,5,0,0" ItemsSource="{Binding Effects}" SelectedItem="{Binding EffectName}"/>
+            <Label Margin="-5,0,0,0" Content="Effect name"/>
+            <ComboBox ItemsSource="{Binding Effects}" SelectedItem="{Binding EffectName}"/>
         </StackPanel>
     </DataTemplate>
     <DataTemplate DataType="{x:Type vm2:FlagAttachmentPointViewModel}"/>

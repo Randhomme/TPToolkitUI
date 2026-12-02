@@ -4,7 +4,7 @@
                     xmlns:localEnums="clr-namespace:TPToolkitUI.Enums"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate DataType="{x:Type vm:MsbAttributeViewModel}">
-        <StackPanel Margin="5">
+        <StackPanel>
             <Label Margin="-5,0,0,0" Content="Attribute name"/>
             <ComboBox ItemsSource="{localEnums:EnumBindingSource enums:AttributeName}" SelectedItem="{Binding AttributeName}"/>
             <Label Margin="-5,5,0,0" Content="Descriptor name"/>
