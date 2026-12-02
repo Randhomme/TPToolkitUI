@@ -1,9 +1,9 @@
-﻿using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses;
-using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitUI.Utils;
 using TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes;
 
@@ -11,8 +11,16 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 {
     public partial class MeshAttributeViewModel : CustomObservableValidator
     {
+        private bool updateSelectedMeshSubAttributeOnTypeChanged = true;
         private MsbScene meshScene;
         public MeshAttribute Model { get; }
+
+        [ObservableProperty]
+        public partial MeshSubAttributeViewModel? SelectedMeshSubAttribute { get; set; }
+        [ObservableProperty]
+        public partial int SelectedMeshSubAttributeIndex { get; set; } = -1;
+        [ObservableProperty]
+        public partial Enums.MeshSubAttribute SelectedMeshSubAttributeType { get; set; }
 
         public MsbElement? Mesh
         {
@@ -29,7 +37,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             this.meshScene = meshScene;
             Model = model;
             Mesh ??= AvailableMsbElements.FirstOrDefault();
-            MeshSubAttributes = new(Model.MeshSubAttributes.Select((msa) => new MeshSubAttributeViewModel(msa, meshScene)));
+            MeshSubAttributes = new(Model.MeshSubAttributes.Select((msa) => MeshSubAttributeViewModel.GetNewMeshSubAttributeViewModel(msa, meshScene)));
             MeshSubAttributes.CollectionChanged += MeshSubAttributes_CollectionChanged;
         }
 
@@ -43,7 +51,25 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         {
             for (int i = 0; i < MeshSubAttributes.Count; i++)
             {
-                MeshSubAttributes[i].RefreshCollections();
+                switch (MeshSubAttributes[i])
+                {
+                    case DamageSectionViewModel damageSectionViewModel:
+                        damageSectionViewModel.RefreshAvailableEffects();
+                        damageSectionViewModel.RefreshAvailableMeshScenes();
+                        break;
+                    case EnginePortPlacementViewModel enginePortPlacementViewModel:
+                        enginePortPlacementViewModel.RefreshAvailableEffects();
+                        break;
+                    case GunPlacementViewModel gunPlacementViewModel:
+                        gunPlacementViewModel.RefreshAvailableWorldObjects();
+                        break;
+                    case PlayEffectViewModel playEffectViewModel:
+                        playEffectViewModel.RefreshAvailableEffects();
+                        break;
+                    case WakePlacementViewModel wakePlacementViewModel:
+                        wakePlacementViewModel.RefreshAvailableEffects();
+                        break;
+                }
             }
         }
 
@@ -51,7 +77,21 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         {
             for (int i = 0; i < MeshSubAttributes.Count; i++)
             {
-                MeshSubAttributes[i].RefreshAvailableEffects();
+                switch (MeshSubAttributes[i])
+                {
+                    case DamageSectionViewModel damageSectionViewModel:
+                        damageSectionViewModel.RefreshAvailableEffects();
+                        break;
+                    case EnginePortPlacementViewModel enginePortPlacementViewModel:
+                        enginePortPlacementViewModel.RefreshAvailableEffects();
+                        break;
+                    case PlayEffectViewModel playEffectViewModel:
+                        playEffectViewModel.RefreshAvailableEffects();
+                        break;
+                    case WakePlacementViewModel wakePlacementViewModel:
+                        wakePlacementViewModel.RefreshAvailableEffects();
+                        break;
+                }
             }
         }
 
@@ -59,7 +99,12 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         {
             for (int i = 0; i < MeshSubAttributes.Count; i++)
             {
-                MeshSubAttributes[i].RefreshAvailableMeshScenes();
+                switch (MeshSubAttributes[i])
+                {
+                    case DamageSectionViewModel damageSectionViewModel:
+                        damageSectionViewModel.RefreshAvailableMeshScenes();
+                        break;
+                }
             }
         }
 
@@ -67,14 +112,19 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         {
             for (int i = 0; i < MeshSubAttributes.Count; i++)
             {
-                MeshSubAttributes[i].RefreshAvailableWorldObjects();
+                switch (MeshSubAttributes[i])
+                {
+                    case GunPlacementViewModel gunPlacementViewModel:
+                        gunPlacementViewModel.RefreshAvailableWorldObjects();
+                        break;
+                }
             }
         }
 
         [RelayCommand]
         private void OnAddMeshSubAttribute()
         {
-            MeshSubAttributes.Add(new(new BoardingEffectPoint(), meshScene));
+            MeshSubAttributes.Add(new BoardingEffectPointViewModel(new()));
         }
 
         private void MeshSubAttributes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -131,11 +181,68 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             {
                 var meshSubAttribute = MeshSubAttributes[i];
                 // Refresh adjacent list for damage section attributes
-                if (meshSubAttribute.ModelPropertiesViewModel is DamageSectionViewModel damageSectionViewModel)
+                if (meshSubAttribute is DamageSectionViewModel damageSectionViewModel)
                     damageSectionViewModel.RefreshAvailableAdjacentElements(newMeshScene, true);
                 // Refresh animation list for dock point attributes
-                else if (meshSubAttribute.ModelPropertiesViewModel is DockPointViewModel dockPointViewModel)
+                else if (meshSubAttribute is DockPointViewModel dockPointViewModel)
                     dockPointViewModel.RefreshAvailableAnimations(newMeshScene.MsbAnimations);
+            }
+        }
+
+        partial void OnSelectedMeshSubAttributeChanged(MeshSubAttributeViewModel? value)
+        {
+            updateSelectedMeshSubAttributeOnTypeChanged = false;
+            SelectedMeshSubAttributeType = value switch
+            {
+                BoardingEffectPointViewModel => Enums.MeshSubAttribute.BoardingEffectPoint,
+                CloakingEffectPointViewModel => Enums.MeshSubAttribute.CloakingEffectPoint,
+                DamageSectionViewModel => Enums.MeshSubAttribute.DamageSection,
+                DockPointViewModel => Enums.MeshSubAttribute.DockPoint,
+                EnginePortPlacementViewModel => Enums.MeshSubAttribute.EnginePortPlacement,
+                FlagAttachmentPointViewModel => Enums.MeshSubAttribute.FlagAttachmentPoint,
+                FullyCloakedEffectPointViewModel => Enums.MeshSubAttribute.FullyCloakedEffectPoint,
+                GunMuzzlePlacementViewModel => Enums.MeshSubAttribute.GunMuzzlePlacement,
+                GunPlacementViewModel => Enums.MeshSubAttribute.GunPlacement,
+                GunVerticalPivotPlacementViewModel => Enums.MeshSubAttribute.GunVerticalPivotPlacement,
+                MeshHitPointsViewModel => Enums.MeshSubAttribute.MeshHitPoints,
+                PlayEffectViewModel => Enums.MeshSubAttribute.PlayEffect,
+                TorpedoHomingPointViewModel => Enums.MeshSubAttribute.TorpedoHomingPoint,
+                ToweePointViewModel => Enums.MeshSubAttribute.ToweePoint,
+                TowerPointViewModel => Enums.MeshSubAttribute.TowerPoint,
+                VolcanoSmokeViewModel => Enums.MeshSubAttribute.VolcanoSmoke,
+                WakePlacementViewModel => Enums.MeshSubAttribute.WakePlacement,
+                _ => Enums.MeshSubAttribute.BoardingEffectPoint,
+            };
+            updateSelectedMeshSubAttributeOnTypeChanged = true;
+        }
+
+        partial void OnSelectedMeshSubAttributeTypeChanged(Enums.MeshSubAttribute value)
+        {
+            if (updateSelectedMeshSubAttributeOnTypeChanged && SelectedMeshSubAttributeIndex > -1 && SelectedMeshSubAttributeIndex < MeshSubAttributes.Count)
+            {
+                var previousSelectedMeshSubAttributeIndex = SelectedMeshSubAttributeIndex;
+                MeshSubAttributes[SelectedMeshSubAttributeIndex] = value switch
+                {
+                    Enums.MeshSubAttribute.BoardingEffectPoint => new BoardingEffectPointViewModel(new()),
+                    Enums.MeshSubAttribute.CloakingEffectPoint => new CloakingEffectPointViewModel(new()),
+                    Enums.MeshSubAttribute.DamageSection => new DamageSectionViewModel(new(), meshScene),
+                    Enums.MeshSubAttribute.DockPoint => new DockPointViewModel(new(), meshScene.MsbAnimations),
+                    Enums.MeshSubAttribute.EnginePortPlacement => new EnginePortPlacementViewModel(new()),
+                    Enums.MeshSubAttribute.FlagAttachmentPoint => new FlagAttachmentPointViewModel(new()),
+                    Enums.MeshSubAttribute.FullyCloakedEffectPoint => new FullyCloakedEffectPointViewModel(new()),
+                    Enums.MeshSubAttribute.GunMuzzlePlacement => new GunMuzzlePlacementViewModel(new()),
+                    Enums.MeshSubAttribute.GunPlacement => new GunPlacementViewModel(new()),
+                    Enums.MeshSubAttribute.GunVerticalPivotPlacement => new GunVerticalPivotPlacementViewModel(new()),
+                    Enums.MeshSubAttribute.MeshHitPoints => new MeshHitPointsViewModel(new()),
+                    Enums.MeshSubAttribute.PlayEffect => new PlayEffectViewModel(new()),
+                    Enums.MeshSubAttribute.TorpedoHomingPoint => new TorpedoHomingPointViewModel(new()),
+                    Enums.MeshSubAttribute.ToweePoint => new ToweePointViewModel(new()),
+                    Enums.MeshSubAttribute.TowerPoint => new TowerPointViewModel(new()),
+                    Enums.MeshSubAttribute.VolcanoSmoke => new VolcanoSmokeViewModel(new()),
+                    Enums.MeshSubAttribute.WakePlacement => new WakePlacementViewModel(new()),
+                    _ => new BoardingEffectPointViewModel(new()),
+                };
+                SelectedMeshSubAttributeIndex = previousSelectedMeshSubAttributeIndex;
             }
         }
 
