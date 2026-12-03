@@ -193,7 +193,7 @@ namespace TPToolkitUI.ViewModels
             {
                 RenderEntityDefinitionViewModel = value switch
                 {
-                    RenderEntityFactory.RenderEntityFactory => new RenderEntityFactoryViewModel(new(worldObjectTypeString)),
+                    RenderEntityFactory.RenderEntityFactory => new RenderEntityFactoryViewModel(dialogService, new(worldObjectTypeString)),
                     _ => null,
                 };
             }
@@ -817,7 +817,7 @@ namespace TPToolkitUI.ViewModels
             switch (worldObjectType.RenderEntityDefinition)
             {
                 case TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactory renderEntityFactory:
-                    RenderEntityDefinitionViewModel = new RenderEntityFactoryViewModel(renderEntityFactory);
+                    RenderEntityDefinitionViewModel = new RenderEntityFactoryViewModel(dialogService, renderEntityFactory);
                     RenderEntityFactory = RenderEntityFactory.RenderEntityFactory;
                     break;
                 default:
