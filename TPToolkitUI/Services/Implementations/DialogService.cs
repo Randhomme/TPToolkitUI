@@ -114,6 +114,11 @@ namespace TPToolkitUI.Services.Implementations
             return new AppSettingsDialog(owner, new(settings)).ShowDialog() == true;
         }
 
+        public bool OpenAboutWindow()
+        {
+            return new AboutWindow(owner).ShowDialog() == true;
+        }
+
         public void DisplayWarning(string title, string message)
         {
             MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
