@@ -73,6 +73,12 @@ namespace TPToolkitUI.Services
         public bool OpenAppSettings(AppSettings settings);
 
         /// <summary>
+        /// Open the about window.
+        /// </summary>
+        /// <returns>The dialog result.</returns>
+        public bool OpenAboutWindow();
+
+        /// <summary>
         /// Display a titled warning.
         /// </summary>
         /// <param name="title">The title of the warning.</param>
