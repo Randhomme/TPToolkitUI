@@ -104,6 +104,12 @@ namespace TPToolkitUI.ViewModels
             RefreshCollections();
         }
 
+        [RelayCommand]
+        private void OnOpenAboutWindow()
+        {
+            dialogService.OpenAboutWindow();
+        }
+
         private void LoadTPGame(IProgress<string> progress, IProgress<string> progressLogs)
         {
             progress.Report("Loading TPGame folder ...");
