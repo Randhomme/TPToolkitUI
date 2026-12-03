@@ -13,6 +13,7 @@
                         <CheckBox IsChecked="{Binding Visible}" Content="{Binding Visible}"/>
                         <Label Margin="-5,5,0,0" Content="Mesh scene name"/>
                         <ComboBox ItemsSource="{Binding MeshScenes}" SelectedItem="{Binding MeshScene}"/>
+                        <Button Margin="0,5,0,0" Content="Generate mesh attributes" Command="{Binding GenerateMeshAttributesFromMeshSceneCommand}"/>
                         <Label Margin="-5,5,0,0" Content="Rotation speed"/>
                         <TextBox Text="{Binding RotationSpeed, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
                     </StackPanel>
