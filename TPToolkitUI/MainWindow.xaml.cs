@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-using System.Globalization;
-using System.Net.Http;
+﻿using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using TPToolkitUI.ViewModels;
@@ -22,12 +20,6 @@ namespace TPToolkitUI
             var version = Assembly.GetExecutingAssembly().GetName().Version;
             Title = $"{Title} v{version.Major}.{version.Minor}.{version.Build}";
         }
-
-        #region Util methods
-
-        
-
-        #endregion
 
         #region Window events
 
