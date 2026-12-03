@@ -3,13 +3,18 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Windows.Data;
 using TPToolkitLib.MeshScene.Classes;
+using TPToolkitLib.MeshScene.Enums;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories;
+using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses;
+using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitUI.CustomAttributes;
-
+using TPToolkitUI.Services;
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 {
     public partial class RenderEntityFactoryViewModel : RenderEntityDefinitionViewModel<RenderEntityFactory>
     {
+        private readonly IDialogService dialogService;
+
         public bool Distant
         {
             get => Model.Distant;
@@ -49,8 +54,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 
         public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
 
-        public RenderEntityFactoryViewModel(RenderEntityFactory model) : base(model)
+        public RenderEntityFactoryViewModel(IDialogService dialogService, RenderEntityFactory model) : base(model)
         {
+            this.dialogService = dialogService;
             MeshAttributes = new(model.MeshAttributes.Select((meshAttribute) => new MeshAttributeViewModel(meshAttribute, MeshScene)));
             MeshAttributes.CollectionChanged += MeshAttributes_CollectionChanged;
         }
@@ -94,6 +100,70 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         private void OnAddMeshAttribute()
         {
             MeshAttributes.Add(new(new(string.Empty), MeshScene));
+        }
+
+        [RelayCommand]
+        private void OnGenerateMeshAttributesFromMeshScene()
+        {
+            if (dialogService.DisplayWarningWithConfirm("Continue ?", "The current mesh attributes will be cleared.\nContinue ?"))
+            {
+                MeshAttributes.Clear();
+                for (int i = 0; i < MeshScene.MsbNodes.Count; i++)
+                {
+                    var node = MeshScene.MsbNodes[i];
+                    if (node.MsbAttributes.Count > 0)
+                    {
+                        var meshAttribute = new MeshAttribute(node.Name) { Mesh = node };
+                        for (int j = 0; j < node.MsbAttributes.Count; j++)
+                        {
+                            var msbAttribute = node.MsbAttributes[j];
+                            meshAttribute.MeshSubAttributes.Add(GetMeshSubAttributeFromMsbAttribute(msbAttribute));
+                        }
+                        MeshAttributes.Add(new(meshAttribute, MeshScene));
+                    }
+                }
+                for (int i = 0; i < MeshScene.MsbMeshes.Count; i++)
+                {
+                    var mesh = MeshScene.MsbMeshes[i];
+                    if (mesh.MsbAttributes.Count > 0)
+                    {
+                        var meshAttribute = new MeshAttribute(mesh.Name) { Mesh = mesh };
+                        for (int j = 0; j < mesh.MsbAttributes.Count; j++)
+                        {
+                            var msbAttribute = mesh.MsbAttributes[j];
+                            meshAttribute.MeshSubAttributes.Add(GetMeshSubAttributeFromMsbAttribute(msbAttribute));
+                        }
+                        MeshAttributes.Add(new(meshAttribute, MeshScene));
+                    }
+                }
+            }
+        }
+
+        private MeshSubAttribute GetMeshSubAttributeFromMsbAttribute(MsbAttribute msbAttribute)
+        {
+            MeshSubAttribute meshSubAttribute = msbAttribute.AttributeName switch
+            {
+                AttributeName.BoardingEffectPoint => new BoardingEffectPoint(),
+                AttributeName.CloakingEffectPoint => new CloakingEffectPoint(),
+                AttributeName.DamageSection => new DamageSection(),
+                AttributeName.DockPoint => new DockPoint(),
+                AttributeName.EnginePortPlacement => new EnginePortPlacement(),
+                AttributeName.FlagAttachmentPoint => new FlagAttachmentPoint(),
+                AttributeName.FullyCloakedEffectPoint => new FullyCloakedEffectPoint(),
+                AttributeName.GunMuzzlePlacement => new GunMuzzlePlacement(),
+                AttributeName.GunPlacement => new GunPlacement(),
+                AttributeName.GunVerticalPivotPlacement => new GunVerticalPivotPlacement(),
+                AttributeName.MeshHitPoints => new MeshHitPoints(),
+                AttributeName.PlayEffect => new PlayEffect(),
+                AttributeName.TorpedoHomingPoint => new TorpedoHomingPoint(),
+                AttributeName.ToweePoint => new ToweePoint(),
+                AttributeName.TowerPoint => new TowerPoint(),
+                AttributeName.VolcanoSmoke => new VolcanoSmoke(),
+                AttributeName.WakePlacement => new WakePlacement(),
+                _ => new BoardingEffectPoint(),
+            };
+            meshSubAttribute.DescriptorName = msbAttribute.DescriptorName;
+            return meshSubAttribute;
         }
 
         private void MeshAttributes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
