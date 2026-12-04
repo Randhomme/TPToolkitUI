@@ -23,7 +23,7 @@
             </StackPanel>
             <DataGrid x:Name="PART_DataGrid" Grid.Column="1" AutoGenerateColumns="False" HeadersVisibility="All" CanUserResizeRows="False" CanUserAddRows="False" CanUserDeleteRows="False" RowHeaderWidth="25" MinRowHeight="25" MinColumnWidth="25" ItemsSource="{TemplateBinding Wrappers}" SelectedItem="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedWrapper, Mode=TwoWay}" SelectedIndex="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedIndex, Mode=TwoWay}" SelectionMode="Extended" SelectionUnit="FullRow">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Objects" Width="*">
+                    <DataGridTemplateColumn Header="Objects" Width="*" SortMemberPath="Display">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Margin="4,0,0,0" Text="{Binding Display}" VerticalAlignment="Center"/>
@@ -68,7 +68,7 @@
                 </StackPanel>
                 <DataGrid x:Name="PART_DataGrid" Grid.Column="1" AutoGenerateColumns="False" HeadersVisibility="All" CanUserResizeRows="False" CanUserAddRows="False" CanUserDeleteRows="False" RowHeaderWidth="25" MinRowHeight="25" MinColumnWidth="25" ItemsSource="{TemplateBinding Wrappers}" SelectedItem="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedWrapper, Mode=TwoWay}" SelectedIndex="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedIndex, Mode=TwoWay}" SelectionMode="Extended" SelectionUnit="FullRow">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Objects" Width="*">
+                        <DataGridTemplateColumn Header="Objects" Width="*" SortMemberPath="Display">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Margin="4,0,0,0" Text="{Binding Display}" VerticalAlignment="Center"/>

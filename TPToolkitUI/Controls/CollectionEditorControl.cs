@@ -33,7 +33,7 @@ namespace TPToolkitUI.Controls
         private readonly RelayCommand moveUpCommand;
         private readonly RelayCommand moveDownCommand;
         private readonly DataGridColumn deleteButtonColumn;
-        private bool isUpdatingSelection, wrappersReady, pendingSelectionApply;
+        private bool isUpdatingSelection, wrappersReady, pendingSelectionApply, isSortingItems;
 
         public CollectionEditorControl()
         {
@@ -50,6 +50,7 @@ namespace TPToolkitUI.Controls
             buttonFactory.SetBinding(Button.CommandParameterProperty, new Binding("Item"));
             deleteButtonColumn = new DataGridTemplateColumn()
             {
+                CanUserSort = false,
                 CellTemplate = new DataTemplate()
                 {
                     VisualTree = buttonFactory,
@@ -294,6 +295,9 @@ namespace TPToolkitUI.Controls
 
         private void OnItemsSourceCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
+            if (isSortingItems)
+                return;
+
             switch (e.Action)
             {
                 case NotifyCollectionChangedAction.Add:
@@ -394,6 +398,7 @@ namespace TPToolkitUI.Controls
                 dataGrid.PreviewMouseDown -= OnDataGridPreviewMouseDown;
                 dataGrid.SelectionChanged -= DataGrid_SelectionChanged;
                 dataGrid.LoadingRow -= DataGrid_LoadingRow;
+                dataGrid.Sorting -= OnDataGridSorting;
                 dataGrid.Columns.Clear();
                 dataGrid.SelectedItems.Clear();
                 dataGrid.CommandBindings.Clear();
@@ -411,6 +416,7 @@ namespace TPToolkitUI.Controls
                 dataGrid.PreviewMouseDown += OnDataGridPreviewMouseDown;
                 dataGrid.SelectionChanged += DataGrid_SelectionChanged;
                 dataGrid.LoadingRow += DataGrid_LoadingRow;
+                dataGrid.Sorting += OnDataGridSorting;
                 if (pendingSelectionApply)
                     ApplySelectedItemsToDataGridSelectionIfPossible();
                 if (Columns.Count > 0)
@@ -466,6 +472,80 @@ namespace TPToolkitUI.Controls
         private void DataGrid_LoadingRow(object sender, DataGridRowEventArgs e)
         {
             e.Row.Header = e.Row.GetIndex() + 1;
+        }
+
+        private void OnDataGridSorting(object sender, DataGridSortingEventArgs e)
+        {
+            var editableList = EditableList;
+            var sortPropertyPath = GetSortPropertyPath(e.Column);
+            if (editableList == null || editableList.IsReadOnly || Wrappers == null || string.IsNullOrWhiteSpace(sortPropertyPath))
+                return;
+
+            var direction = e.Column.SortDirection == ListSortDirection.Ascending
+                ? ListSortDirection.Descending
+                : ListSortDirection.Ascending;
+            var sortedView = new ListCollectionView(Wrappers);
+            sortedView.SortDescriptions.Add(new SortDescription(sortPropertyPath, direction));
+            sortedView.Refresh();
+            var sortedWrappers = sortedView.Cast<ItemWrapper>().ToList();
+            if (sortedWrappers.Count != editableList.Count)
+                return;
+
+            e.Handled = true;
+            if (dataGrid != null)
+                foreach (var column in dataGrid.Columns)
+                    if (!ReferenceEquals(column, e.Column))
+                        column.SortDirection = null;
+            e.Column.SortDirection = direction;
+            isSortingItems = true;
+            try
+            {
+                var moveMethod = editableList.GetType().GetMethod("Move", [typeof(int), typeof(int)]);
+                if (moveMethod != null)
+                {
+                    for (var i = 0; i < sortedWrappers.Count; i++)
+                    {
+                        var currentIndex = Wrappers.IndexOf(sortedWrappers[i]);
+                        if (currentIndex != i)
+                        {
+                            moveMethod.Invoke(editableList, [currentIndex, i]);
+                            Wrappers.Move(currentIndex, i);
+                        }
+                    }
+                }
+                else
+                {
+                    for (var i = 0; i < sortedWrappers.Count; i++)
+                        editableList[i] = sortedWrappers[i].Item;
+
+                    for (var i = 0; i < sortedWrappers.Count; i++)
+                    {
+                        var currentIndex = Wrappers.IndexOf(sortedWrappers[i]);
+                        if (currentIndex != i)
+                            Wrappers.Move(currentIndex, i);
+                    }
+                }
+            }
+            finally
+            {
+                isSortingItems = false;
+            }
+
+            UpdateFromIndex(0);
+            moveUpCommand.NotifyCanExecuteChanged();
+            moveDownCommand.NotifyCanExecuteChanged();
+        }
+
+        private static string GetSortPropertyPath(DataGridColumn column)
+        {
+            var path = column.SortMemberPath;
+            if (string.IsNullOrWhiteSpace(path) && column is DataGridBoundColumn boundColumn && boundColumn.Binding is Binding binding)
+                path = binding.Path?.Path ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(path) || path == nameof(ItemWrapper.Display) || path == nameof(ItemWrapper.Item) || path.StartsWith(nameof(ItemWrapper.Item) + ".", StringComparison.Ordinal))
+                return path;
+
+            return $"{nameof(ItemWrapper.Item)}.{path}";
         }
 
         private void UpdateFromIndex(int startIndex, int stopIndex = -1)
