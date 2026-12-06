@@ -3,7 +3,6 @@ using System.Xml.Serialization;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Strings;
 using TPToolkitLib.Tools;
-using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitUI.Enums;
@@ -34,6 +33,10 @@ namespace TPToolkitUI
         public string Last3DFileExportDirectory { get; set; } = string.Empty;
         public string LastWorldObjectImportDirectory { get; set; } = string.Empty;
         public string LastWorldObjectExportDirectory { get; set; } = string.Empty;
+        public string LastTranslationImportDirectory { get; set; } = string.Empty;
+        public string LastTranslationExportDirectory { get; set; } = string.Empty;
+        public string LastGameHeadersImportDirectory { get; set; } = string.Empty;
+        public string LastGameHeadersExportDirectory { get; set; } = string.Empty;
         public File3DFormat Prefered3DFileFormat { get; set; } = File3DFormat.glb;
         public void Load()
         {
@@ -53,6 +56,10 @@ namespace TPToolkitUI
                     Last3DFileExportDirectory = newSettings.Last3DFileExportDirectory;
                     LastWorldObjectImportDirectory = newSettings.LastWorldObjectImportDirectory;
                     LastWorldObjectExportDirectory = newSettings.LastWorldObjectExportDirectory;
+                    LastTranslationImportDirectory = newSettings.LastTranslationImportDirectory;
+                    LastTranslationExportDirectory = newSettings.LastTranslationExportDirectory;
+                    LastGameHeadersImportDirectory = newSettings.LastGameHeadersImportDirectory;
+                    LastGameHeadersExportDirectory = newSettings.LastGameHeadersExportDirectory;
                     Prefered3DFileFormat = newSettings.Prefered3DFileFormat;
                 }
             }
