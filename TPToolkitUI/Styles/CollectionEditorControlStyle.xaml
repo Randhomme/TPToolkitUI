@@ -7,8 +7,8 @@
                 <ColumnDefinition x:Name="Button_Column" Width="Auto"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                <Button x:Name="PART_AddButton" Width="25">
+            <StackPanel Grid.Column="0" Margin="0,-5,5,0">
+                <Button x:Name="PART_AddButton" Margin="0,5,0,0" Width="25">
                     <Image Source="/Images/Plus.png"/>
                 </Button>
                 <Button x:Name="PART_DeleteSelectedButton" Margin="0,5,0,0" Width="25">
@@ -52,8 +52,8 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                    <Button x:Name="PART_AddButton" Width="25">
+                <StackPanel Grid.Column="0" Margin="0,-5,5,0">
+                    <Button x:Name="PART_AddButton" Margin="0,5,0,0" Width="25">
                         <Image Source="/Images/Plus.png"/>
                     </Button>
                     <Button x:Name="PART_DeleteSelectedButton" Margin="0,5,0,0" Width="25">
