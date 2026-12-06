@@ -1,8 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Diagnostics;
 using System.Net.Http;
-using System.Reflection;
 using TPToolkitLib.Tools;
 using TPToolkitUI.Services;
 using TPToolkitUI.Services.Implementations;
@@ -16,6 +14,7 @@ namespace TPToolkitUI.ViewModels
         public MeshViewModel MeshViewModel { get; }
         public MeshSceneViewModel MeshSceneViewModel { get; }
         public WorldObjectViewModel WorldObjectViewModel { get; }
+        public StringsViewModel StringsViewModel { get; }
 
         public MainViewModel()
         {
@@ -23,6 +22,7 @@ namespace TPToolkitUI.ViewModels
             MeshViewModel = new(dialogService, Settings);
             MeshSceneViewModel = new(dialogService, Settings);
             WorldObjectViewModel = new(dialogService, Settings);
+            StringsViewModel = new(dialogService, Settings);
         }
 
         public async void DisplayNewUpdateAsync()
