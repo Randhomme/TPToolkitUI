@@ -37,6 +37,9 @@
             <TabItem Header="World object">
                 <views:WorldObjectView DataContext="{Binding WorldObjectViewModel}"/>
             </TabItem>
+            <TabItem Header="Strings">
+                <views:StringsView DataContext="{Binding StringsViewModel}"/>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
