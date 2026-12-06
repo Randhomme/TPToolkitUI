@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Data;
 using TPToolkitLib.Enums;
+using TPToolkitLib.Strings;
 using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
@@ -31,9 +32,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         }
 
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedDisplayableShipnameStringIDGameHeader { get; set; }
+        public partial GameHeaderStrings SelectedDisplayableShipnameStringIDGameHeader { get; set; }
 
-        public IEnumerable<KeyValuePair<string, string>> AvailableDisplayableShipnameStringIDS { get => SelectedDisplayableShipnameStringIDGameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableDisplayableShipnameStringIDS { get => SelectedDisplayableShipnameStringIDGameHeader?.Strings ?? []; }
 
         public string DisplayableShipnameStringID
         {
@@ -139,42 +140,42 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         }
 
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID00GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID00GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID01GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID01GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID02GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID02GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID03GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID03GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID04GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID04GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID05GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID05GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID06GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID06GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID07GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID07GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID08GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID08GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID09GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID09GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID10GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID10GameHeader { get; set; }
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedAvailableUniqueShipNameID11GameHeader { get; set; }
+        public partial GameHeaderStrings SelectedAvailableUniqueShipNameID11GameHeader { get; set; }
 
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS00 { get => SelectedAvailableUniqueShipNameID00GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS01 { get => SelectedAvailableUniqueShipNameID01GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS02 { get => SelectedAvailableUniqueShipNameID02GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS03 { get => SelectedAvailableUniqueShipNameID03GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS04 { get => SelectedAvailableUniqueShipNameID04GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS05 { get => SelectedAvailableUniqueShipNameID05GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS06 { get => SelectedAvailableUniqueShipNameID06GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS07 { get => SelectedAvailableUniqueShipNameID07GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS08 { get => SelectedAvailableUniqueShipNameID08GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS09 { get => SelectedAvailableUniqueShipNameID09GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS10 { get => SelectedAvailableUniqueShipNameID10GameHeader?.Strings ?? []; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableAvailableUniqueShipNameIDS11 { get => SelectedAvailableUniqueShipNameID11GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS00 { get => SelectedAvailableUniqueShipNameID00GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS01 { get => SelectedAvailableUniqueShipNameID01GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS02 { get => SelectedAvailableUniqueShipNameID02GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS03 { get => SelectedAvailableUniqueShipNameID03GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS04 { get => SelectedAvailableUniqueShipNameID04GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS05 { get => SelectedAvailableUniqueShipNameID05GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS06 { get => SelectedAvailableUniqueShipNameID06GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS07 { get => SelectedAvailableUniqueShipNameID07GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS08 { get => SelectedAvailableUniqueShipNameID08GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS09 { get => SelectedAvailableUniqueShipNameID09GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS10 { get => SelectedAvailableUniqueShipNameID10GameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableAvailableUniqueShipNameIDS11 { get => SelectedAvailableUniqueShipNameID11GameHeader?.Strings ?? []; }
 
         public string AvailableUniqueShipNameID00
         {
@@ -302,7 +303,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         public IEnumerable<string> Effects { get => AppSettings.Effects; }
         public IEnumerable<string> HudEntries { get => AppSettings.HudEntries; }
         public IEnumerable<string> SoundEffects { get => AppSettings.SoundEffects; }
-        public IEnumerable<TPGameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
+        public IEnumerable<GameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
 
         public ShipCustomInfoFactoryViewModel(ShipCustomInfoFactory model) : base(model)
         {
@@ -405,7 +406,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             AvailableUniqueShipNameID11 = SelectedAvailableUniqueShipNameID11GameHeader.Strings.Keys.FirstOrDefault((s) => s.Equals(availableUniqueShipNameID11, StringComparison.OrdinalIgnoreCase)) ?? SelectedAvailableUniqueShipNameID11GameHeader.Strings.Keys.FirstOrDefault();
         }
 
-        partial void OnSelectedDisplayableShipnameStringIDGameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedDisplayableShipnameStringIDGameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -447,7 +448,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 EngineSoundNameHalf = string.Empty;
         }
 
-        partial void OnSelectedAvailableUniqueShipNameID00GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID00GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -456,7 +457,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             }
         }
 
-        partial void OnSelectedAvailableUniqueShipNameID01GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID01GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -464,7 +465,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID01 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID02GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID02GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -472,7 +473,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID02 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID03GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID03GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -480,7 +481,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID03 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID04GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID04GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -488,7 +489,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID04 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID05GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID05GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -496,7 +497,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID05 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID06GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID06GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -504,7 +505,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID06 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID07GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID07GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -512,7 +513,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID07 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID08GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID08GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -520,7 +521,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID08 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID09GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID09GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -528,7 +529,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID09 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID10GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID10GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
@@ -536,7 +537,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 AvailableUniqueShipNameID10 = newValue.Strings.Keys.FirstOrDefault();
             }
         }
-        partial void OnSelectedAvailableUniqueShipNameID11GameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedAvailableUniqueShipNameID11GameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {

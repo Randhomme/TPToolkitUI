@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Data;
 using TPToolkitLib.Enums;
-using TPToolkitLib.TPSettings;
+using TPToolkitLib.Strings;
 using TPToolkitLib.WorldObject;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
@@ -189,9 +189,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         }
 
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedGunNameStringIDGameHeader { get; set; }
+        public partial GameHeaderStrings SelectedGunNameStringIDGameHeader { get; set; }
 
-        public IEnumerable<KeyValuePair<string, string>> AvailableGunNameStringIDS { get => SelectedGunNameStringIDGameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableGunNameStringIDS { get => SelectedGunNameStringIDGameHeader?.Strings ?? []; }
 
         public string GunNameStringID
         {
@@ -241,7 +241,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         public IEnumerable<string> SoundEffects { get => AppSettings.SoundEffects; }
         public IEnumerable<string> Effects { get => AppSettings.Effects; }
         public IEnumerable<string> HudEntries { get => AppSettings.HudEntries; }
-        public IEnumerable<TPGameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
+        public IEnumerable<GameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
 
         public GunCustomInfoFactoryViewModel(GunCustomInfoFactory model) : base(model)
         {
@@ -320,7 +320,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
                 SoundName = string.Empty;
         }
 
-        partial void OnSelectedGunNameStringIDGameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedGunNameStringIDGameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {

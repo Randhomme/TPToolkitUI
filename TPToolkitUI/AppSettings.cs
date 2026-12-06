@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Xml.Serialization;
 using TPToolkitLib.MeshScene.Classes;
+using TPToolkitLib.Strings;
 using TPToolkitLib.Tools;
 using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject;
@@ -20,7 +21,7 @@ namespace TPToolkitUI
         public static IList<MsbScene> MeshScenes { get; } = [];
         public static IList<string> SoundDialogues { get; } = [];
         public static IList<string> SoundEffects { get; } = [];
-        public static IList<TPGameHeaderStrings> TPGameHeaderStrings { get; } = [];
+        public static IList<GameHeaderStrings> TPGameHeaderStrings { get; } = [];
 
         private readonly string filename = "TPToolkitUI.xml";
         public string TPGameDirectory { get; set; } = string.Empty;

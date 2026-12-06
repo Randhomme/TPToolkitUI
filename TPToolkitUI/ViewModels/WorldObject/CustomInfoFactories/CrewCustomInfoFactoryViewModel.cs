@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Data;
 using TPToolkitLib.Enums;
-using TPToolkitLib.TPSettings;
+using TPToolkitLib.Strings;
 using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
@@ -24,7 +24,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
         }
 
         [ObservableProperty]
-        public partial TPGameHeaderStrings SelectedCrewNameStringIDGameHeader { get; set; }
+        public partial GameHeaderStrings SelectedCrewNameStringIDGameHeader { get; set; }
 
         public string CrewNameStringID
         {
@@ -135,9 +135,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             set => SetAndValidateProperty(Model.Species, value, Model, (m, s) => m.Species = s);
         }
 
-        public IEnumerable<TPGameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
+        public IEnumerable<GameHeaderStrings> TPGameHeaderStrings { get => AppSettings.TPGameHeaderStrings; }
         public IEnumerable<string> HudEntries { get => AppSettings.HudEntries; }
-        public IEnumerable<KeyValuePair<string, string>> AvailableCrewNameStringIDS { get => SelectedCrewNameStringIDGameHeader?.Strings ?? []; }
+        public IEnumerable<KeyValuePair<string, string?>> AvailableCrewNameStringIDS { get => SelectedCrewNameStringIDGameHeader?.Strings ?? []; }
 
         public CrewCustomInfoFactoryViewModel(CrewCustomInfoFactory model) : base(model)
         {
@@ -160,7 +160,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.CustomInfoFactories
             CrewNameStringID = SelectedCrewNameStringIDGameHeader.Strings.Keys.FirstOrDefault((s) => s.Equals(crewNameStringID, StringComparison.OrdinalIgnoreCase)) ?? SelectedCrewNameStringIDGameHeader.Strings.Keys.FirstOrDefault();
         }
 
-        partial void OnSelectedCrewNameStringIDGameHeaderChanged(TPGameHeaderStrings oldValue, TPGameHeaderStrings newValue)
+        partial void OnSelectedCrewNameStringIDGameHeaderChanged(GameHeaderStrings oldValue, GameHeaderStrings newValue)
         {
             if (oldValue != null && newValue != null)
             {
