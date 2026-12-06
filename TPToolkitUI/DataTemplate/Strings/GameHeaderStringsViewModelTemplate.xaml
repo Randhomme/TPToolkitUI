@@ -26,7 +26,4 @@
             </controls:CollectionEditorControl>
         </StackPanel>
     </DataTemplate>
-    <!--<DataTemplate DataType="{x:Type vm:TranslationKeyValuePairViewModel}">
-        
-    </DataTemplate>-->
 </ResourceDictionary>
