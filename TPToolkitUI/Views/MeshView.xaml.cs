@@ -1,9 +1,4 @@
-﻿using Microsoft.Win32;
-using System.Windows;
-using System.Windows.Controls;
-using WF = System.Windows.Forms;
-using TPToolkitUI.Dialogs;
-using TPToolkitUI.ViewModels;
+﻿using System.Windows.Controls;
 
 namespace TPToolkitUI.Views
 {
