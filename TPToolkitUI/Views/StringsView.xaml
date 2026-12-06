@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="TPToolkitUI.Views.StringsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TPToolkitUI.Views"
+             xmlns:controls="clr-namespace:TPToolkitUI.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="5">
+            <Button MinWidth="85" Margin="5" Content="Import strings" Command="{Binding ImportGameStringsCommand}"/>
+            <Button MinWidth="85" Margin="5" Content="Export translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
+            <Button MinWidth="85" Margin="5" Content="Export game header files" Command="{Binding ExportGameHeaderFilesCommand}"/>
+        </StackPanel>
+        <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding GameHeaderStrings}"/>
+    </Grid>
+</UserControl>
