@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 namespace TPToolkitUI.Controls
 {
     [TemplatePart(Name = "PART_DataGrid", Type = typeof(DataGrid))]
+    [TemplatePart(Name = "PART_ButtonsPanel", Type = typeof(StackPanel))]
     [TemplatePart(Name = "PART_AddButton", Type = typeof(Button))]
     [TemplatePart(Name = "PART_DeleteSelectedButton", Type = typeof(Button))]
     [TemplatePart(Name = "PART_MoveUpButton", Type = typeof(Button))]
@@ -24,6 +25,7 @@ namespace TPToolkitUI.Controls
         private INotifyCollectionChanged? observableItemsSource, _selectedItemsNotifier;
         private Type? itemsType;
         private DataGrid? dataGrid;
+        private StackPanel? buttonsPanel;
         private Button? addButton;
         private Button? deleteSelectedButton;
         private Button? moveUpButton;
@@ -76,6 +78,24 @@ namespace TPToolkitUI.Controls
 
         public static readonly DependencyProperty GridOnlyModeProperty =
             DependencyProperty.Register(nameof(GridOnlyMode), typeof(bool), typeof(CollectionEditorControl), new PropertyMetadata(false));
+
+        public bool ShowDeleteButtonColumn
+        {
+            get => (bool)GetValue(ShowDeleteButtonColumnProperty);
+            set => SetValue(ShowDeleteButtonColumnProperty, value);
+        }
+
+        public static readonly DependencyProperty ShowDeleteButtonColumnProperty =
+            DependencyProperty.Register(nameof(ShowDeleteButtonColumn), typeof(bool), typeof(CollectionEditorControl), new PropertyMetadata(true, OnShowDeleteButtonColumnChanged));
+
+        public bool ShowButtonsPanel
+        {
+            get => (bool)GetValue(ShowButtonsPanelProperty);
+            set => SetValue(ShowButtonsPanelProperty, value);
+        }
+
+        public static readonly DependencyProperty ShowButtonsPanelProperty =
+            DependencyProperty.Register(nameof(ShowButtonsPanel), typeof(bool), typeof(CollectionEditorControl), new PropertyMetadata(true, OnShowButtonsPanelChanged));
 
         public IEnumerable ItemsSource
         {
@@ -179,6 +199,16 @@ namespace TPToolkitUI.Controls
         private static void OnAddCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((CollectionEditorControl)d).UpdateAddButton();
+        }
+
+        private static void OnShowDeleteButtonColumnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((CollectionEditorControl)d).UpdateDeleteButtonColumn();
+        }
+
+        private static void OnShowButtonsPanelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((CollectionEditorControl)d).UpdateButtonsPanel();
         }
 
         private static void OnSelectedItemWrapperChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -391,6 +421,30 @@ namespace TPToolkitUI.Controls
             addButton.Visibility = AddCommand != null ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        private void UpdateDeleteButtonColumn()
+        {
+            if (dataGrid == null)
+                return;
+
+            if (ShowDeleteButtonColumn)
+            {
+                if (!dataGrid.Columns.Contains(deleteButtonColumn))
+                    dataGrid.Columns.Add(deleteButtonColumn);
+            }
+            else
+            {
+                dataGrid.Columns.Remove(deleteButtonColumn);
+            }
+        }
+
+        private void UpdateButtonsPanel()
+        {
+            if (buttonsPanel == null)
+                return;
+
+            buttonsPanel.Visibility = ShowButtonsPanel ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         public override void OnApplyTemplate()
         {
             if (dataGrid != null)
@@ -407,6 +461,7 @@ namespace TPToolkitUI.Controls
             base.OnApplyTemplate();
 
             dataGrid = GetTemplateChild("PART_DataGrid") as DataGrid;
+            buttonsPanel = GetTemplateChild("PART_ButtonsPanel") as StackPanel;
             addButton = GetTemplateChild("PART_AddButton") as Button;
             deleteSelectedButton = GetTemplateChild("PART_DeleteSelectedButton") as Button;
             moveUpButton = GetTemplateChild("PART_MoveUpButton") as Button;
@@ -428,7 +483,7 @@ namespace TPToolkitUI.Controls
                         dataGrid.Columns.Add(column);
                     }
                 }
-                dataGrid.Columns.Add(deleteButtonColumn);
+                UpdateDeleteButtonColumn();
                 dataGrid.CommandBindings.Add(new CommandBinding(ApplicationCommands.Copy, OnCopyExecuted, OnCopyCanExecute));
                 dataGrid.CommandBindings.Add(new CommandBinding(ApplicationCommands.Paste, OnPasteExecuted, OnPasteCanExecute));
             }
