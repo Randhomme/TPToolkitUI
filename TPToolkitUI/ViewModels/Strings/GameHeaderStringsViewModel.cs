@@ -39,7 +39,7 @@ namespace TPToolkitUI.ViewModels.Strings
             for (int i = 0; i < TranslationKeyValuePairs.Count; i++)
             {
                 var kvp = TranslationKeyValuePairs[i];
-                model.Strings[kvp.Key] = kvp.Value;
+                model.Strings[kvp.ID] = kvp.Translation;
             }
             return model;
         }

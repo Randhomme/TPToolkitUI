@@ -11,17 +11,17 @@
             </StackPanel>
             <controls:CollectionEditorControl ShowButtonsPanel="{c:Binding '!IsReadOnly'}" ShowDeleteButtonColumn="{Binding IsReadOnly}" DockPanel.Dock="Top" GridOnlyMode="True" ItemsSource="{Binding TranslationKeyValuePairs}" AddCommand="{Binding AddTranslationKeyValuePairCommand}">
                 <controls:CollectionEditorControl.Columns>
-                    <DataGridTemplateColumn Header="Key" Width="*" SortMemberPath="Key">
+                    <DataGridTemplateColumn Header="ID" Width="*" SortMemberPath="ID">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Background="Transparent" IsReadOnly="{Binding RelativeSource={RelativeSource AncestorType=controls:CollectionEditorControl}, Path=DataContext.IsReadOnly}" Text="{Binding Item.Key, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
+                                <TextBox Background="Transparent" IsReadOnly="{Binding RelativeSource={RelativeSource AncestorType=controls:CollectionEditorControl}, Path=DataContext.IsReadOnly}" Text="{Binding Item.ID, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="Value" Width="*" SortMemberPath="Value">
+                    <DataGridTemplateColumn Header="Translation" Width="*" SortMemberPath="Translation">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Background="Transparent" Text="{Binding Item.Value, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
+                                <TextBox Background="Transparent" Text="{Binding Item.Translation, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
