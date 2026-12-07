@@ -17,6 +17,13 @@
             <Button MinWidth="85" Margin="5" Content="Export translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Export game header files" Command="{Binding ExportGameHeaderFilesCommand}"/>
         </StackPanel>
-        <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding GameHeaderStrings}"/>
+        <TabControl Grid.Row="1">
+            <TabItem Header="Vanilla strings">
+                <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding VanillaGameHeaderStrings}" ShowButtonsPanel="False" ShowDeleteButtonColumn="False"/>
+            </TabItem>
+            <TabItem Header="Custom strings">
+                <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding CustomGameHeaderStrings}" AddCommand="{Binding AddGameHeaderStringsCommand}"/>
+            </TabItem>
+        </TabControl>
     </Grid>
 </UserControl>
