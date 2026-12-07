@@ -56,6 +56,13 @@ namespace TPToolkitUI.Services
         /// <param name="title">The title of the dialog.</param>
         /// <param name="initialDirectory">The initial directory to look in.</param>
         /// <returns></returns>
+        public string BrowseDirectoryImport(string title, string initialDirectory);
+        /// <summary>
+        /// Asks the user to select a directory, with different parameters, and return the selected directory path.
+        /// </summary>
+        /// <param name="title">The title of the dialog.</param>
+        /// <param name="initialDirectory">The initial directory to look in.</param>
+        /// <returns></returns>
         public string BrowseDirectoryExport(string title, string initialDirectory);
 
         /// <summary>

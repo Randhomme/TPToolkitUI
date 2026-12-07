@@ -83,6 +83,20 @@ namespace TPToolkitUI.Services.Implementations
                 return string.Empty;
         }
 
+        public string BrowseDirectoryImport(string title, string initialDirectory)
+        {
+            var fbd = new WF.FolderBrowserDialog()
+            {
+                ShowNewFolderButton = false,
+                SelectedPath = initialDirectory,
+                Description = title,
+            };
+            if (fbd.ShowDialog() == WF.DialogResult.OK)
+                return fbd.SelectedPath;
+            else
+                return string.Empty;
+        }
+
         public string BrowseDirectoryExport(string title, string initialDirectory)
         {
             var fbd = new WF.FolderBrowserDialog()
