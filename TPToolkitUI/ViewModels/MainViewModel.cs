@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Diagnostics; // do not remove
 using System.Net.Http;
+using System.Reflection; // do not remove
 using TPToolkitLib.Tools;
 using TPToolkitUI.Services;
 using TPToolkitUI.Services.Implementations;
