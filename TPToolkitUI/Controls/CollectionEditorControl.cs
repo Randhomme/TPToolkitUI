@@ -466,6 +466,7 @@ namespace TPToolkitUI.Controls
             deleteSelectedButton = GetTemplateChild("PART_DeleteSelectedButton") as Button;
             moveUpButton = GetTemplateChild("PART_MoveUpButton") as Button;
             moveDownButton = GetTemplateChild("PART_MoveDownButton") as Button;
+            UpdateButtonsPanel();
             if (dataGrid != null)
             {
                 dataGrid.PreviewMouseDown += OnDataGridPreviewMouseDown;
