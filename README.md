@@ -4,6 +4,7 @@ It can do the following :
 - Import/Export mesh files (.mdb) to/from 3d files (.obj and .glb)
 - Import/Export mesh scene files (.msb) and modify the properties (nodes, meshes, bones, animations)
 - Import/Export world object files (.wot) and modify the properties (which are the definitions basically)
+- Import/Export game strings (language txt file and game header files) and string editing
 
 It's named "TPToolkitUI" because it edits multiple type of file, and uses `TPToolkitLib` (a class library) to actually do the work. This app is pretty much a UI to use the class library in an easy way.
 
