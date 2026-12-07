@@ -1,25 +1,56 @@
-﻿using System.Collections.ObjectModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
 using TPToolkitLib.Strings;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.Strings
 {
-    public class GameHeaderStringsViewModel : CustomObservableValidator
+    public partial class GameHeaderStringsViewModel : CustomObservableValidator
     {
-        public GameHeaderStrings Model { get; }
-
-        public string GameHeaderFileName
-        {
-            get => Model.GameHeaderFileName;
-            set => SetAndValidateProperty(Model.GameHeaderFileName, value, Model, (m, s) => m.GameHeaderFileName = s);
-        }
+        [ObservableProperty]
+        public partial string GameHeaderFileName { get; set; }
+        [ObservableProperty]
+        public partial bool IsReadOnly { get; set; }
 
         public ObservableCollection<TranslationKeyValuePairViewModel> TranslationKeyValuePairs { get; }
 
+        public GameHeaderStringsViewModel()
+        {
+            GameHeaderFileName = "NEWSECTION_GameStrings";
+            TranslationKeyValuePairs = [];
+        }
+
         public GameHeaderStringsViewModel(GameHeaderStrings model)
         {
-            Model = model;
+            GameHeaderFileName = model.GameHeaderFileName;
             TranslationKeyValuePairs = new(model.Strings.Select((kvp) => new TranslationKeyValuePairViewModel(kvp.Key, kvp.Value)));
+        }
+
+        public GameHeaderStringsViewModel(string gameHeaderFileName, IEnumerable<TranslationKeyValuePairViewModel> translationKeyValuePairs)
+        {
+            GameHeaderFileName = gameHeaderFileName;
+            TranslationKeyValuePairs = new(translationKeyValuePairs);
+        }
+
+        public GameHeaderStrings GetModel()
+        {
+            var model = new GameHeaderStrings() { GameHeaderFileName = GameHeaderFileName };
+            for (int i = 0; i < TranslationKeyValuePairs.Count; i++)
+            {
+                var kvp = TranslationKeyValuePairs[i];
+                model.Strings[kvp.Key] = kvp.Value;
+            }
+            return model;
+        }
+
+        [RelayCommand]
+        private void OnAddTranslationKeyValuePair()
+        {
+            var sectionName = GameHeaderFileName;
+            if (sectionName.EndsWith("_GameStrings"))
+                sectionName = sectionName.Substring(0, sectionName.Length - 12);
+            TranslationKeyValuePairs.Add(new($"IDGS_{sectionName}_NEWKEY", null));
         }
 
         public override string ToString()

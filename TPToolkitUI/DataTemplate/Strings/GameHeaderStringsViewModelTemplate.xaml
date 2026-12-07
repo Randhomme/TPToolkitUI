@@ -1,17 +1,18 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:vm="clr-namespace:TPToolkitUI.ViewModels.Strings"
                     xmlns:controls="clr-namespace:TPToolkitUI.Controls"
+                    xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate DataType="{x:Type vm:GameHeaderStringsViewModel}">
-        <StackPanel>
-            <Label Margin="-5,0,0,0" Content="Game header file name"/>
-            <TextBox Text="{Binding GameHeaderFileName, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
-            <controls:CollectionEditorControl Margin="0,10,0,0" GridOnlyMode="True" ItemsSource="{Binding TranslationKeyValuePairs}">
+        <DockPanel>
+            <Label DockPanel.Dock="Top" Margin="-5,0,0,0" Content="Game header file name"/>
+            <TextBox DockPanel.Dock="Top" Text="{Binding GameHeaderFileName, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+            <controls:CollectionEditorControl ShowButtonsPanel="{c:Binding '!IsReadOnly'}" ShowDeleteButtonColumn="{Binding IsReadOnly}" DockPanel.Dock="Top" Margin="0,10,0,0" GridOnlyMode="True" ItemsSource="{Binding TranslationKeyValuePairs}" AddCommand="{Binding AddTranslationKeyValuePairCommand}">
                 <controls:CollectionEditorControl.Columns>
                     <DataGridTemplateColumn Header="Key" Width="*" SortMemberPath="Key">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Background="Transparent" Text="{Binding Item.Key, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
+                                <TextBox Background="Transparent" IsReadOnly="{Binding RelativeSource={RelativeSource AncestorType=controls:CollectionEditorControl}, Path=DataContext.IsReadOnly}" Text="{Binding Item.Key, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -24,6 +25,6 @@
                     </DataGridTemplateColumn>
                 </controls:CollectionEditorControl.Columns>
             </controls:CollectionEditorControl>
-        </StackPanel>
+        </DockPanel>
     </DataTemplate>
 </ResourceDictionary>
