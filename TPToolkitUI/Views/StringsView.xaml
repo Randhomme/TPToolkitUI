@@ -19,10 +19,10 @@
         </StackPanel>
         <TabControl Grid.Row="1">
             <TabItem Header="Vanilla strings">
-                <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding VanillaGameHeaderStrings}" ShowButtonsPanel="False" ShowDeleteButtonColumn="False"/>
+                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding VanillaGameHeaderStrings}" ShowButtonsPanel="False" ShowDeleteButtonColumn="False"/>
             </TabItem>
             <TabItem Header="Custom strings">
-                <controls:CollectionEditorControl Margin="5" Grid.Row="1" ItemsSource="{Binding CustomGameHeaderStrings}" AddCommand="{Binding AddGameHeaderStringsCommand}"/>
+                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding CustomGameHeaderStrings}" AddCommand="{Binding AddGameHeaderStringsCommand}"/>
             </TabItem>
         </TabControl>
     </Grid>
