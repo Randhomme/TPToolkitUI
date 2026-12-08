@@ -9,7 +9,7 @@
                 <Label Margin="-5,0,0,0" Content="Game header file name"/>
                 <TextBox Text="{Binding GameHeaderFileName, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
             </StackPanel>
-            <controls:CollectionEditorControl ShowButtonsPanel="{c:Binding '!IsReadOnly'}" ShowDeleteButtonColumn="{Binding IsReadOnly}" DockPanel.Dock="Top" GridOnlyMode="True" ItemsSource="{Binding TranslationKeyValuePairs}" AddCommand="{Binding AddTranslationKeyValuePairCommand}">
+            <controls:CollectionEditorControl ShowButtonsPanel="{c:Binding '!IsReadOnly'}" ShowDeleteButtonColumn="{c:Binding '!IsReadOnly'}" DockPanel.Dock="Top" GridOnlyMode="True" ItemsSource="{Binding TranslationKeyValuePairs}" AddCommand="{Binding AddTranslationKeyValuePairCommand}">
                 <controls:CollectionEditorControl.Columns>
                     <DataGridTemplateColumn Header="ID" Width="*" SortMemberPath="ID">
                         <DataGridTemplateColumn.CellTemplate>
@@ -21,7 +21,7 @@
                     <DataGridTemplateColumn Header="Translation" Width="*" SortMemberPath="Translation">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Background="Transparent" Text="{Binding Item.Translation, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
+                                <TextBox MaxHeight="100" Background="Transparent" Text="{Binding Item.Translation, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True, ValidatesOnExceptions=True}" TextWrapping="WrapWithOverflow"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
