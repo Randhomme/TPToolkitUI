@@ -13,7 +13,8 @@ namespace TPToolkitUI.ViewModels
     {
         private readonly IDialogService dialogService;
         private readonly AppSettings settings;
-        private IList<GameHeaderStrings> gameHeaderStringsToBeAdded = [];
+        private IList<GameHeaderStrings>? gameHeaderStringsToBeAdded;
+        private Dictionary<string, string>? stringsToBeMerged;
 
         public ObservableCollection<GameHeaderStringsViewModel> VanillaGameHeaderStrings { get; } = [];
         public ObservableCollection<GameHeaderStringsViewModel> CustomGameHeaderStrings { get; } = [];
@@ -39,6 +40,18 @@ namespace TPToolkitUI.ViewModels
                     dialogService.StartAsyncWorkWithProgress((p, l) => ImportGameStrings(translationTxtFilePath, gameHeadersDirectory, p, l), true, true);
                     UpdateObservableCollectionsOnImport();
                 }
+            }
+        }
+
+        [RelayCommand]
+        private void OnMergeTranslationTxtFile()
+        {
+            var translationTxtFilePath = dialogService.BrowseFileImport("Select a translation file", "Text file (.txt)|*.txt", ".txt", settings.LastTranslationImportDirectory);
+            if (!string.IsNullOrWhiteSpace(translationTxtFilePath))
+            {
+                settings.LastTranslationImportDirectory = Path.GetDirectoryName(translationTxtFilePath);
+                dialogService.StartAsyncWorkWithProgress((p, l) => MergeTranslationTxtFile(translationTxtFilePath, p, l), true, true);
+                UpdateObservableCollectionsOnMergeTranslation();
             }
         }
 
@@ -86,6 +99,22 @@ namespace TPToolkitUI.ViewModels
             }
         }
 
+        private void MergeTranslationTxtFile(string translationTxtFilePath, IProgress<string> progress, IProgress<string> logs)
+        {
+            progress.Report("Merging translation ...");
+            try
+            {
+                stringsToBeMerged = StringsTool.LoadBaseStrings(translationTxtFilePath);
+                UpdateObservableCollectionsOnMergeTranslation(); // it's thread safe because it doesn't modify the collection, only the elements inside
+                progress.Report("Translation successfully merged !");
+            }
+            catch (Exception ex)
+            {
+                logs.Report(ex.Message);
+                progress.Report("Fail to merge translation");
+            }
+        }
+
         private void ExportTranslationTxtFile(string translationTxtFilePath, IProgress<string> progress, IProgress<string> logs)
         {
             progress.Report("Exporting translation file ...");
@@ -120,22 +149,43 @@ namespace TPToolkitUI.ViewModels
 
         private void UpdateObservableCollectionsOnImport()
         {
-            for (int i = 0; i < gameHeaderStringsToBeAdded.Count; i++)
+            if (gameHeaderStringsToBeAdded != null)
             {
-                var ghs = gameHeaderStringsToBeAdded[i];
-                IList<TranslationKeyValuePairViewModel> vanillaStrings = [];
-                IList<TranslationKeyValuePairViewModel> customStrings = [];
-                foreach (var kvp in ghs.Strings)
+                for (int i = 0; i < gameHeaderStringsToBeAdded.Count; i++)
                 {
-                    if (StringsTool.IsVanillaKey(kvp.Key))
-                        vanillaStrings.Add(new(kvp.Key, kvp.Value));
-                    else
-                        customStrings.Add(new(kvp.Key, kvp.Value));
+                    var ghs = gameHeaderStringsToBeAdded[i];
+                    IList<TranslationKeyValuePairViewModel> vanillaStrings = [];
+                    IList<TranslationKeyValuePairViewModel> customStrings = [];
+                    foreach (var kvp in ghs.Strings)
+                    {
+                        if (StringsTool.IsVanillaKey(kvp.Key))
+                            vanillaStrings.Add(new(kvp.Key, kvp.Value));
+                        else
+                            customStrings.Add(new(kvp.Key, kvp.Value));
+                    }
+                    if (vanillaStrings.Count > 0)
+                        VanillaGameHeaderStrings.Add(new(ghs.GameHeaderFileName, vanillaStrings) { IsReadOnly = true });
+                    if (customStrings.Count > 0)
+                        CustomGameHeaderStrings.Add(new(ghs.GameHeaderFileName, customStrings));
                 }
-                if (vanillaStrings.Count > 0)
-                    VanillaGameHeaderStrings.Add(new(ghs.GameHeaderFileName, vanillaStrings) { IsReadOnly = true });
-                if (customStrings.Count > 0)
-                    CustomGameHeaderStrings.Add(new(ghs.GameHeaderFileName, customStrings));
+                gameHeaderStringsToBeAdded.Clear();
+            }
+        }
+
+        private void UpdateObservableCollectionsOnMergeTranslation()
+        {
+            if (stringsToBeMerged != null)
+            {
+                for (int i = 0; i < VanillaGameHeaderStrings.Count; i++)
+                {
+                    var ghs = VanillaGameHeaderStrings[i];
+                    for (int j = 0; j < ghs.TranslationKeyValuePairs.Count; j++)
+                    {
+                        var kvp = ghs.TranslationKeyValuePairs[j];
+                        if (stringsToBeMerged.TryGetValue(kvp.ID, out var newTranslation))
+                            kvp.Translation = newTranslation;
+                    }
+                }
             }
         }
 

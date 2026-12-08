@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Margin="5">
             <Button MinWidth="85" Margin="5" Content="Import strings" Command="{Binding ImportGameStringsCommand}"/>
-            <Button MinWidth="85" Margin="5" Content="Merge translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
+            <Button MinWidth="85" Margin="5" Content="Merge translation" Command="{Binding MergeTranslationTxtFileCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Export translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Export game header files" Command="{Binding ExportGameHeaderFilesCommand}"/>
         </StackPanel>
