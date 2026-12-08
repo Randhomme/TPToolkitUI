@@ -14,15 +14,36 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Margin="5">
             <Button MinWidth="85" Margin="5" Content="Import strings" Command="{Binding ImportGameStringsCommand}"/>
+            <Button MinWidth="85" Margin="5" Content="Merge translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Export translation" Command="{Binding ExportTranslationTxtFileCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Export game header files" Command="{Binding ExportGameHeaderFilesCommand}"/>
         </StackPanel>
         <TabControl Grid.Row="1">
             <TabItem Header="Vanilla strings">
-                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding VanillaGameHeaderStrings}" ShowButtonsPanel="False" ShowDeleteButtonColumn="False"/>
+                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding VanillaGameHeaderStrings}" ShowButtonsPanel="False" ShowDeleteButtonColumn="False">
+                    <controls:CollectionEditorControl.Columns>
+                        <DataGridTemplateColumn Header="Game header files" Width="*" SortMemberPath="Display">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Margin="4,0,0,0" Text="{Binding Display}" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </controls:CollectionEditorControl.Columns>
+                </controls:CollectionEditorControl>
             </TabItem>
             <TabItem Header="Custom strings">
-                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding CustomGameHeaderStrings}" AddCommand="{Binding AddGameHeaderStringsCommand}"/>
+                <controls:CollectionEditorControl Margin="3" Grid.Row="1" ItemsSource="{Binding CustomGameHeaderStrings}" AddCommand="{Binding AddGameHeaderStringsCommand}">
+                    <controls:CollectionEditorControl.Columns>
+                        <DataGridTemplateColumn Header="Game header files" Width="*" SortMemberPath="Display">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Margin="4,0,0,0" Text="{Binding Display}" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </controls:CollectionEditorControl.Columns>
+                </controls:CollectionEditorControl>
             </TabItem>
         </TabControl>
     </Grid>
