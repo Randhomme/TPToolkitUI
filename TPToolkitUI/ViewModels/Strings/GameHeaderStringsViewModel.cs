@@ -1,15 +1,23 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using TPToolkitLib.Strings;
+using TPToolkitUI.CustomAttributes;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.Strings
 {
     public partial class GameHeaderStringsViewModel : CustomObservableValidator
     {
-        [ObservableProperty]
-        public partial string GameHeaderFileName { get; set; }
+        [Required(ErrorMessage = "GameHeaderFileName cannot be null.", AllowEmptyStrings = true)]
+        [FileName(ErrorMessage = "GameHeaderFileName needs to be a valid file name.")]
+        public string GameHeaderFileName
+        {
+            get;
+            set => SetAndValidateProperty(ref field, value);
+        }
+
         [ObservableProperty]
         public partial bool IsReadOnly { get; set; }
 
