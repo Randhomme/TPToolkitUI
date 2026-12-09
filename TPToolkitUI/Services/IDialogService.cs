@@ -1,4 +1,5 @@
-﻿using TPToolkitUI.Enums;
+﻿using System.Windows.Input;
+using TPToolkitUI.Enums;
 using TPToolkitUI.ViewModels.MeshScene;
 
 namespace TPToolkitUI.Services
@@ -116,5 +117,12 @@ namespace TPToolkitUI.Services
         /// <param name="okCancel">Use an "Ok / Cancel" confirmation instead of "Yes / No"</param>
         /// <returns>Whether the user confirmed or not.</returns>
         public bool DisplayInformationWithConfirm(string title, string message, bool okCancel = false);
+
+        /// <summary>
+        /// Display the collection editor window for a specified collection.
+        /// </summary>
+        /// <param name="collection">The collection to modify.</param>
+        /// <param name="addCommand">The command to add objects to the collection. The default is null for no command.</param>
+        public void DisplayCollectionEditor(IEnumerable<object> collection, ICommand? addCommand = null);
     }
 }

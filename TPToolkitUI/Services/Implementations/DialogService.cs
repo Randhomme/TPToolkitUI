@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using System.Windows;
+using System.Windows.Input;
 using TPToolkitUI.Dialogs;
 using TPToolkitUI.Enums;
 using TPToolkitUI.ViewModels;
@@ -157,6 +158,11 @@ namespace TPToolkitUI.Services.Implementations
                 return MessageBox.Show(message, title, MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK;
             else
                 return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes;
+        }
+
+        public void DisplayCollectionEditor(IEnumerable<object> collection, ICommand? addCommand = null)
+        {
+            new CollectionEditorDialog(owner) { DataContext = new CollectionEditorViewModel(collection, addCommand) }.ShowDialog();
         }
     }
 }
