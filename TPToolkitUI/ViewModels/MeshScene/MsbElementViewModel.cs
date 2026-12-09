@@ -5,6 +5,8 @@ using System.Collections.Specialized;
 using System.ComponentModel.DataAnnotations;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitUI.CustomAttributes;
+using TPToolkitUI.Services;
+using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.MeshScene
@@ -170,6 +172,13 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private void OnAddMsbAttribute()
         {
             MsbAttributes.Add(new(new()));
+        }
+
+        [RelayCommand]
+        private void OnEditMsbAttributes()
+        {
+            IDialogService dialogService = new DialogService();
+            dialogService.DisplayCollectionEditor(MsbAttributes, AddMsbAttributeCommand);
         }
 
         private void PopulateMsbAttributes(MsbElement model)

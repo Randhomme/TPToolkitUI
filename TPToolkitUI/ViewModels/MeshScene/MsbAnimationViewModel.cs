@@ -3,6 +3,8 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitUI.CustomAttributes;
+using TPToolkitUI.Services;
+using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.MeshScene
@@ -31,6 +33,13 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private void OnAddMsbMotion()
         {
             MsbMotions.Add(new(new(), availableElements));
+        }
+
+        [RelayCommand]
+        private void OnEditMsbMotions()
+        {
+            IDialogService dialogService = new DialogService();
+            dialogService.DisplayCollectionEditor(MsbMotions, AddMsbMotionCommand);
         }
 
         private void PopulateMsbMotions(MsbAnimation model)
