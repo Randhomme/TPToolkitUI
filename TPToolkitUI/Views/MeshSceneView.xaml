@@ -5,7 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:TPToolkitUI.Views"
              xmlns:controls="clr-namespace:TPToolkitUI.Controls"
-             mc:Ignorable="d" 
+             xmlns:hx="http://helix-toolkit.org/wpf/SharpDX"
+             mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>
@@ -17,19 +18,85 @@
             <Button MinWidth="85" Margin="5" Content="Export" Command="{Binding ExportMeshSceneCommand}"/>
             <Button MinWidth="85" Margin="5" Content="Clear" Command="{Binding ClearMeshSceneCommand}"/>
         </StackPanel>
-        <TabControl Grid.Row="1">
-            <TabItem Header="Nodes">
-                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Nodes}" AddCommand="{Binding AddMsbNodeCommand}"/>
-            </TabItem>
-            <TabItem Header="Meshes">
-                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Meshes}" AddCommand="{Binding AddMsbMeshCommand}"/>
-            </TabItem>
-            <TabItem Header="Bones">
-                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Bones}" AddCommand="{Binding AddMsbBoneCommand}"/>
-            </TabItem>
-            <TabItem Header="Animations">
-                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding Animations}" AddCommand="{Binding AddMsbAnimationCommand}"/>
-            </TabItem>
-        </TabControl>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <hx:Viewport3DX Background="Transparent">
+                    
+                </hx:Viewport3DX>
+            </Grid>
+            <Expander Grid.Column="1" ExpandDirection="Left" IsExpanded="True" Margin="-1">
+                <Expander.Header>
+                    <TextBlock Text="Mesh scene elements" FontSize="14" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+                        <TextBlock.LayoutTransform>
+                            <RotateTransform Angle="90"/>
+                        </TextBlock.LayoutTransform>
+                    </TextBlock>
+                </Expander.Header>
+                <Grid Margin="0,0,5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="250"/>
+                    </Grid.ColumnDefinitions>
+                    <GridSplitter Width="5" Margin="5,0,5,0" ResizeBehavior="CurrentAndNext" ResizeDirection="Columns"/>
+                    <Grid Grid.Column="1">
+                        <TabControl>
+                            <TabItem Header="Nodes">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" AddCommand="{Binding AddMsbNodeCommand}"/>
+                                    <GroupBox Grid.Row="1" Header="Properties">
+                                        <ContentControl Content="{Binding SelectedNode}"/>
+                                    </GroupBox>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="Meshes">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Meshes}" SelectedItem="{Binding SelectedMesh}" AddCommand="{Binding AddMsbMeshCommand}"/>
+                                    <GroupBox Grid.Row="1" Header="Properties">
+                                        <ContentControl Content="{Binding SelectedMesh}"/>
+                                    </GroupBox>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="Bones">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Bones}" SelectedItem="{Binding SelectedBone}" AddCommand="{Binding AddMsbBoneCommand}"/>
+                                    <GroupBox Grid.Row="1" Header="Properties">
+                                        <ContentControl Content="{Binding SelectedBone}"/>
+                                    </GroupBox>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="Animations">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Animations}" SelectedItem="{Binding SelectedAnimation}" AddCommand="{Binding AddMsbAnimationCommand}"/>
+                                    <GroupBox Grid.Row="1" Header="Properties">
+                                        <ContentControl Content="{Binding SelectedAnimation}"/>
+                                    </GroupBox>
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </Grid>
+            </Expander>
+            
+        </Grid>
     </Grid>
 </UserControl>

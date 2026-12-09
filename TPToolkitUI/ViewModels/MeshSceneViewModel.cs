@@ -26,6 +26,14 @@ namespace TPToolkitUI.ViewModels
         public ObservableCollection<MsbAnimationViewModel> Animations { get; } = [];
         private readonly CompositeObservableCollection<MsbElementViewModel> msbElements;
 
+        [ObservableProperty]
+        public partial MsbNodeViewModel? SelectedNode { get; set; }
+        [ObservableProperty]
+        public partial MsbMeshViewModel? SelectedMesh { get; set; }
+        [ObservableProperty]
+        public partial MsbBoneViewModel? SelectedBone { get; set; }
+        [ObservableProperty]
+        public partial MsbAnimationViewModel? SelectedAnimation { get; set; }
 
         public MeshSceneViewModel(IDialogService dialogService, AppSettings settings)
         {
