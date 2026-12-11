@@ -1,8 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using HelixToolkit.SharpDX;
+using HelixToolkit.Wpf.SharpDX;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
+using System.Windows.Media.Media3D;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Tools;
 using TPToolkitUI.Services;
@@ -35,12 +38,25 @@ namespace TPToolkitUI.ViewModels
         [ObservableProperty]
         public partial MsbAnimationViewModel? SelectedAnimation { get; set; }
 
+        public EffectsManager EffectsManager { get; }
+        public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Camera { get; }
+        public ObservableElement3DCollection Meshes3D { get; } = new();
+
         public MeshSceneViewModel(IDialogService dialogService, AppSettings settings)
         {
             this.dialogService = dialogService;
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
+            Meshes.CollectionChanged += Meshes_CollectionChanged;
+            EffectsManager = new DefaultEffectsManager();
+            Camera = new HelixToolkit.Wpf.SharpDX.PerspectiveCamera
+            {
+                Position = new Point3D(4, 4, 4),
+                LookDirection = new Vector3D(-4, -4, -4),
+                UpDirection = new Vector3D(0, 1, 0),
+                FieldOfView = 45
+            };
         }
 
         public void RefreshCollections()
@@ -109,6 +125,24 @@ namespace TPToolkitUI.ViewModels
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
                 Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+        }
+
+        private void Meshes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (e.Action == NotifyCollectionChangedAction.Remove)
+            {
+                foreach (MsbMeshViewModel mesh in e.OldItems)
+                {
+                    Meshes3D.Remove(mesh.Element3D);
+                }
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Add)
+            {
+                foreach (MsbMeshViewModel mesh in e.NewItems)
+                {
+                    Meshes3D.Add(mesh.Element3D);
+                }
+            }
         }
 
         private void MsbElements_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
