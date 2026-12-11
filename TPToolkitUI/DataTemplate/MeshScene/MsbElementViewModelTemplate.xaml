@@ -5,23 +5,23 @@
                     xmlns:vm="clr-namespace:TPToolkitUI.ViewModels.MeshScene">
     <StackPanel x:Key="MsbElementViewModelPosition" x:Shared="False">
         <Label Margin="-5,5,0,0" Content="Pivot X"/>
-        <TextBox Text="{Binding PivotX, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotX}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Pivot Y"/>
-        <TextBox Text="{Binding PivotY, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotY}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Pivot Z"/>
-        <TextBox Text="{Binding PivotZ, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotZ}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Position X"/>
-        <TextBox Text="{Binding PositionX, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionX}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Position Y"/>
-        <TextBox Text="{Binding PositionY, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionY}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Position Z"/>
-        <TextBox Text="{Binding PositionZ, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionZ}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
         <Label Margin="-5,5,0,0" Content="Rotation yaw"/>
-        <TextBox Text="{Binding RotationYaw, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationYaw}" IsSnapToTickEnabled="True" TickFrequency="1"/>
         <Label Margin="-5,5,0,0" Content="Rotation pitch"/>
-        <TextBox Text="{Binding RotationPitch, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationPitch}" IsSnapToTickEnabled="True" TickFrequency="1"/>
         <Label Margin="-5,5,0,0" Content="Rotation roll"/>
-        <TextBox Text="{Binding RotationRoll, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=LostFocus}"/>
+        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationRoll}" IsSnapToTickEnabled="True" TickFrequency="1"/>
     </StackPanel>
     <DataTemplate DataType="{x:Type vm:MsbNodeViewModel}">
         <ScrollViewer>
