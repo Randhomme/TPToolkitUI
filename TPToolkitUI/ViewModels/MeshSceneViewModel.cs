@@ -49,7 +49,7 @@ namespace TPToolkitUI.ViewModels
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
             Meshes.CollectionChanged += Meshes_CollectionChanged;
-            EffectsManager = new DefaultEffectsManager();
+            EffectsManager = new MdbMeshEffectsManager();
             Camera = new HelixToolkit.Wpf.SharpDX.PerspectiveCamera
             {
                 Position = new Point3D(4, 4, 4),
@@ -263,6 +263,7 @@ namespace TPToolkitUI.ViewModels
             Meshes.Clear();
             Bones.Clear();
             Animations.Clear();
+            Meshes3D.Clear();
         }
 
         private void UpdateCollections()
