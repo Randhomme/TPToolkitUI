@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel.DataAnnotations;
 using TPToolkitLib.MeshScene.Classes;
-using TPToolkitUI.CustomAttributes;
 using TPToolkitUI.Services;
 using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
@@ -52,6 +51,8 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public static ValidationResult ValidateName(object value, ValidationContext context)
         {
+            if (context.ObjectInstance is MsbMeshViewModel) // 2 meshes can have the same name in a mesh scene
+                return ValidationResult.Success;
             var instance = (MsbNamedElementViewModel)context.ObjectInstance;
             var typedValue = (string)value;
             if (string.IsNullOrEmpty(typedValue))
@@ -95,68 +96,28 @@ namespace TPToolkitUI.ViewModels.MeshScene
         [ObservableProperty]
         public partial MsbElementViewModel? ParentElement { get; set; }
 
-        [Float]
-        public string PivotX
-        {
-            get => Model.Pivot.X.ToString("F6");
-            set => SetAndValidateProperty(Model.Pivot.X.ToString(), value, Model, (m, s) => m.Pivot = new(float.Parse(s), m.Pivot.Y, m.Pivot.Z));
-        }
+        [ObservableProperty]
+        public partial double PivotX { get; set; }
+        [ObservableProperty]
+        public partial double PivotY { get; set; }
+        [ObservableProperty]
+        public partial double PivotZ { get; set; }
+        [ObservableProperty]
+        public partial double PositionX { get; set; }
+        [ObservableProperty]
+        public partial double PositionY { get; set; }
+        [ObservableProperty]
+        public partial double PositionZ { get; set; }
+        [ObservableProperty]
+        public partial double RotationYaw { get; set; }
+        [ObservableProperty]
+        public partial double RotationPitch { get; set; }
+        [ObservableProperty]
+        public partial double RotationRoll { get; set; }
 
-        [Float]
-        public string PivotY
-        {
-            get => Model.Pivot.Y.ToString("F6");
-            set => SetAndValidateProperty(Model.Pivot.Y.ToString(), value, Model, (m, s) => m.Pivot = new(m.Pivot.X, float.Parse(s), m.Pivot.Z));
-        }
+        private static double RadiansToDegrees(float radians) => radians * 180.0 / Math.PI;
 
-        [Float]
-        public string PivotZ
-        {
-            get => Model.Pivot.Z.ToString("F6");
-            set => SetAndValidateProperty(Model.Pivot.Z.ToString(), value, Model, (m, s) => m.Pivot = new(m.Pivot.X, m.Pivot.Y, float.Parse(s)));
-        }
-
-        [Float]
-        public string PositionX
-        {
-            get => Model.Position.X.ToString("F6");
-            set => SetAndValidateProperty(Model.Position.X.ToString(), value, Model, (m, s) => m.Position = new(float.Parse(s), m.Position.Y, m.Position.Z));
-        }
-
-        [Float]
-        public string PositionY
-        {
-            get => Model.Position.Y.ToString("F6");
-            set => SetAndValidateProperty(Model.Position.Y.ToString(), value, Model, (m, s) => m.Position = new(m.Position.X, float.Parse(s), m.Position.Z));
-        }
-
-        [Float]
-        public string PositionZ
-        {
-            get => Model.Position.Z.ToString("F6");
-            set => SetAndValidateProperty(Model.Position.Z.ToString(), value, Model, (m, s) => m.Position = new(m.Position.X, m.Position.Y, float.Parse(s)));
-        }
-
-        [Float]
-        public string RotationYaw
-        {
-            get => Model.Rotation.X.ToString("F6");
-            set => SetAndValidateProperty(Model.Rotation.X.ToString(), value, Model, (m, s) => m.Rotation = new(float.Parse(s), m.Rotation.Y, m.Rotation.Z));
-        }
-
-        [Float]
-        public string RotationPitch
-        {
-            get => Model.Rotation.Y.ToString("F6");
-            set => SetAndValidateProperty(Model.Rotation.Y.ToString(), value, Model, (m, s) => m.Rotation = new(m.Rotation.X, float.Parse(s), m.Rotation.Z));
-        }
-
-        [Float]
-        public string RotationRoll
-        {
-            get => Model.Rotation.Z.ToString("F6");
-            set => SetAndValidateProperty(Model.Rotation.Z.ToString(), value, Model, (m, s) => m.Rotation = new(m.Rotation.X, m.Rotation.Y, float.Parse(s)));
-        }
+        private static float DegreesToRadians(double degrees) => (float)(degrees * Math.PI / 180.0);
 
         public ObservableCollection<MsbAttributeViewModel> MsbAttributes { get; } = [];
 
@@ -166,6 +127,15 @@ namespace TPToolkitUI.ViewModels.MeshScene
             ParentCollection = parentCollection;
             PopulateMsbAttributes(model);
             MsbAttributes.CollectionChanged += MsbAttributes_CollectionChanged;
+            PivotX = model.Pivot.X;
+            PivotY = model.Pivot.Y;
+            PivotZ = model.Pivot.Z;
+            PositionX = model.Position.X;
+            PositionY = model.Position.Y;
+            PositionZ = model.Position.Z;
+            RotationYaw = RadiansToDegrees(model.Rotation.X);
+            RotationPitch = RadiansToDegrees(model.Rotation.Y);
+            RotationRoll = RadiansToDegrees(-model.Rotation.Z);
         }
 
         [RelayCommand]
@@ -238,6 +208,43 @@ namespace TPToolkitUI.ViewModels.MeshScene
         partial void OnParentElementChanged(MsbElementViewModel? value)
         {
             Model.Parent = value?.Model;
+        }
+
+        partial void OnPivotXChanged(double value)
+        {
+            Model.Pivot = new((float)value, Model.Pivot.Y, Model.Pivot.Z);
+        }
+        partial void OnPivotYChanged(double value)
+        {
+            Model.Pivot = new(Model.Pivot.X, (float)value, Model.Pivot.Z);
+        }
+        partial void OnPivotZChanged(double value)
+        {
+            Model.Pivot = new(Model.Pivot.X, Model.Pivot.Y, (float)value);
+        }
+        partial void OnPositionXChanged(double value)
+        {
+            Model.Position = new((float)value, Model.Position.Y, Model.Position.Z);
+        }
+        partial void OnPositionYChanged(double value)
+        {
+            Model.Position = new(Model.Position.X, (float)value, Model.Position.Z);
+        }
+        partial void OnPositionZChanged(double value)
+        {
+            Model.Position = new(Model.Position.X, Model.Position.Y, (float)value);
+        }
+        partial void OnRotationYawChanged(double value)
+        {
+            Model.Rotation = new(DegreesToRadians(value), Model.Rotation.Y, Model.Rotation.Z);
+        }
+        partial void OnRotationPitchChanged(double value)
+        {
+            Model.Rotation = new(Model.Rotation.X, DegreesToRadians(value),  Model.Rotation.Z);
+        }
+        partial void OnRotationRollChanged(double value)
+        {
+            Model.Rotation = new(Model.Rotation.X, Model.Rotation.Y, DegreesToRadians(-value));
         }
     }
 
