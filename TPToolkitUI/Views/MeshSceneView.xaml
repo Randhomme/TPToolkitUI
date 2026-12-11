@@ -24,8 +24,8 @@
                 <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
             <Grid>
-                <hx:Viewport3DX Background="Transparent">
-                    
+                <hx:Viewport3DX BackgroundColor="#555555" EffectsManager="{Binding EffectsManager}" Camera="{Binding Camera}" ShowViewCube="False" ZoomExtentsWhenLoaded="True">
+                    <hx:ItemsModel3D ItemsSource="{Binding Meshes3D}"/>
                 </hx:Viewport3DX>
             </Grid>
             <Expander Grid.Column="1" ExpandDirection="Left" IsExpanded="True" Margin="-1">
