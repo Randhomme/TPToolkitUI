@@ -10,6 +10,11 @@ namespace TPToolkitUI.Utils
 {
     public static class MdbMeshConverter
     {
+        private static readonly TextureModel WhiteTexture = new(
+            [new Color4(1f, 1f, 1f, 1f)],
+            1,
+            1);
+
         public static IEnumerable<MeshGeometryModel3D> ConvertMdbMesh(MdbMesh mdbMesh)
         {
             IList<MeshGeometryModel3D> meshGeometryModel3Ds = [];
@@ -108,8 +113,7 @@ namespace TPToolkitUI.Utils
             return new DiffuseMaterial()
             {
                 DiffuseColor = new(1f, 1f, 1f, 1.5f),
-                DiffuseMap = diffuseMap,
-                EnableUnLit = true,
+                DiffuseMap = diffuseMap ?? WhiteTexture,
             };
         }
     }
