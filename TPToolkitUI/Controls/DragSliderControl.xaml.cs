@@ -167,20 +167,20 @@ namespace TPToolkitUI.Controls
 
         private void CommitText()
         {
-            if (double.TryParse(ValueTextBox.Text, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentCulture, out var value)
+            var isValid = double.TryParse(ValueTextBox.Text, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentCulture, out var value)
                 && !double.IsNaN(value)
-                && !double.IsInfinity(value))
-            {
+                && !double.IsInfinity(value);
+
+            if (isValid)
                 Value = value;
-                SetTextEditing(false);
-                UpdateText();
-                if (ValueTextBox.IsKeyboardFocused)
-                    Focus();
-            }
-            else
-            {
+
+            SetTextEditing(false);
+            UpdateText();
+            if (ValueTextBox.IsKeyboardFocused)
+                Focus();
+
+            if (!isValid)
                 ValueTextBox.ToolTip = "Enter a valid number.";
-            }
         }
 
         private void SetTextEditing(bool isEditing)
