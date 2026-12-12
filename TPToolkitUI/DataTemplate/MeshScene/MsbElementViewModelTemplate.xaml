@@ -5,23 +5,23 @@
                     xmlns:vm="clr-namespace:TPToolkitUI.ViewModels.MeshScene">
     <StackPanel x:Key="MsbElementViewModelPosition" x:Shared="False">
         <Label Margin="-5,5,0,0" Content="Pivot X"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotX}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PivotX}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Pivot Y"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotY}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PivotY}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Pivot Z"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PivotZ}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PivotZ}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Position X"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionX}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PositionX}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Position Y"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionY}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PositionY}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Position Z"/>
-        <Slider Minimum="-9999" Maximum="9999" Value="{Binding PositionZ}" IsSnapToTickEnabled="True" TickFrequency="0.1" LargeChange="0.1"/>
+        <controls:DragSliderControl Value="{Binding PositionZ}" Step="0.01"/>
         <Label Margin="-5,5,0,0" Content="Rotation yaw"/>
-        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationYaw}" IsSnapToTickEnabled="True" TickFrequency="1"/>
+        <controls:DragSliderControl Value="{Binding RotationYaw}" Step="0.1" Minimum="-180" Maximum="180"/>
         <Label Margin="-5,5,0,0" Content="Rotation pitch"/>
-        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationPitch}" IsSnapToTickEnabled="True" TickFrequency="1"/>
+        <controls:DragSliderControl Value="{Binding RotationPitch}" Step="0.1" Minimum="-180" Maximum="180"/>
         <Label Margin="-5,5,0,0" Content="Rotation roll"/>
-        <Slider Minimum="-180" Maximum="180" Value="{Binding RotationRoll}" IsSnapToTickEnabled="True" TickFrequency="1"/>
+        <controls:DragSliderControl Value="{Binding RotationRoll}" Step="0.1" Minimum="-180" Maximum="180"/>
     </StackPanel>
     <DataTemplate DataType="{x:Type vm:MsbNodeViewModel}">
         <ScrollViewer>
