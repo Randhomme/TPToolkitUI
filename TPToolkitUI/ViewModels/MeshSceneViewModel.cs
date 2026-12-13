@@ -48,6 +48,7 @@ namespace TPToolkitUI.ViewModels
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
+            Nodes.CollectionChanged += Nodes_CollectionChanged;
             Meshes.CollectionChanged += Meshes_CollectionChanged;
             EffectsManager = new MdbMeshEffectsManager();
             Camera = new HelixToolkit.Wpf.SharpDX.PerspectiveCamera
@@ -127,6 +128,20 @@ namespace TPToolkitUI.ViewModels
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
                 Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+        }
+
+        private void Nodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (e.Action == NotifyCollectionChangedAction.Remove)
+            {
+                foreach (MsbNodeViewModel node in e.OldItems)
+                    Meshes3D.Remove(node.Element3D);
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Add)
+            {
+                foreach (MsbNodeViewModel node in e.NewItems)
+                    Meshes3D.Add(node.Element3D);
+            }
         }
 
         private void Meshes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
