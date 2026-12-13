@@ -10,6 +10,8 @@ namespace TPToolkitUI.ViewModels.MeshScene
 {
     public class MsbMeshViewModel : MsbElementViewModel<MsbMesh>
     {
+        private readonly HashSet<MsbElementViewModel> observedParents = [];
+
         public IList<string> Meshes { get => AppSettings.Meshes; }
 
         public GroupElement3D Element3D { get; }
@@ -17,8 +19,9 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public MsbMeshViewModel(MsbMesh model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
             Element3D = new GroupModel3D() { ItemsSource = new ObservableElement3DCollection() };
-            UpdateTransform();
             PropertyChanged += MsbMeshViewModel_PropertyChanged;
+            UpdateObservedParents();
+            UpdateTransform();
             Reload3DModel();
         }
 
@@ -30,34 +33,78 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 || e.PropertyName == nameof(RotationYaw) || e.PropertyName == nameof(RotationPitch) || e.PropertyName == nameof(RotationRoll)
                 || e.PropertyName == nameof(PivotX) || e.PropertyName == nameof(PivotY) || e.PropertyName == nameof(PivotZ))
                 UpdateTransform();
+            else if (e.PropertyName == nameof(ParentElement))
+            {
+                UpdateObservedParents();
+                UpdateTransform();
+            }
+        }
+
+        private void ParentViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(PositionX) || e.PropertyName == nameof(PositionY) || e.PropertyName == nameof(PositionZ)
+                || e.PropertyName == nameof(RotationYaw) || e.PropertyName == nameof(RotationPitch) || e.PropertyName == nameof(RotationRoll)
+                || e.PropertyName == nameof(PivotX) || e.PropertyName == nameof(PivotY) || e.PropertyName == nameof(PivotZ)
+                || e.PropertyName == nameof(ParentElement))
+            {
+                if (e.PropertyName == nameof(ParentElement))
+                    UpdateObservedParents();
+                UpdateTransform();
+            }
+        }
+
+        private void UpdateObservedParents()
+        {
+            foreach (var parent in observedParents)
+                parent.PropertyChanged -= ParentViewModel_PropertyChanged;
+            observedParents.Clear();
+
+            var parentModel = Model.Parent;
+            while (parentModel != null)
+            {
+                var parentViewModel = ParentCollection.FirstOrDefault(element => ReferenceEquals(element.Model, parentModel));
+                if (parentViewModel != null && observedParents.Add(parentViewModel))
+                    parentViewModel.PropertyChanged += ParentViewModel_PropertyChanged;
+                parentModel = parentModel.Parent;
+            }
         }
 
         private void UpdateTransform()
         {
+            var transform = new Transform3DGroup();
+            AddElementTransform(transform, Model, []);
+            Element3D.Transform = transform;
+        }
+
+        private static void AddElementTransform(Transform3DGroup transform, MsbElement element, HashSet<MsbElement> visitedElements)
+        {
+            if (!visitedElements.Add(element))
+                return;
+
             const double RadiansToDegrees = 180.0 / Math.PI;
-            var rotation = Model.Rotation;
-            var pivot = Model.Pivot;
+            var rotation = element.Rotation;
+            var pivot = element.Pivot;
             var pivotX = pivot.X;
             var pivotY = pivot.Z;
             var pivotZ = -pivot.Y;
             var yawAngle = rotation.X * RadiansToDegrees;
             var pitchAngle = rotation.Y * RadiansToDegrees;
             var rollAngle = -rotation.Z * RadiansToDegrees;
-            var yawAxis = new Vector3D(0, 1, 0);
-            var yawRotation = new AxisAngleRotation3D(yawAxis, yawAngle);
+            var yawRotation = new AxisAngleRotation3D(new Vector3D(0, 1, 0), yawAngle);
             var yawTransform = new RotateTransform3D(yawRotation);
             var pitchAxis = yawTransform.Transform(new Vector3D(1, 0, 0));
             var pitchRotation = new AxisAngleRotation3D(pitchAxis, pitchAngle);
             var pitchTransform = new RotateTransform3D(pitchRotation);
             var rollAxis = pitchTransform.Transform(yawTransform.Transform(new Vector3D(0, 0, 1)));
 
-            var transform = new Transform3DGroup();
             transform.Children.Add(new RotateTransform3D(yawRotation, pivotX, pivotY, pivotZ));
             transform.Children.Add(new RotateTransform3D(pitchRotation, pivotX, pivotY, pivotZ));
             transform.Children.Add(new RotateTransform3D(new AxisAngleRotation3D(rollAxis, rollAngle), pivotX, pivotY, pivotZ));
             transform.Children.Add(new TranslateTransform3D(-pivotX, -pivotY, -pivotZ));
-            transform.Children.Add(new TranslateTransform3D(Model.Position.X, Model.Position.Z, -Model.Position.Y));
-            Element3D.Transform = transform;
+            transform.Children.Add(new TranslateTransform3D(element.Position.X, element.Position.Z, -element.Position.Y));
+
+            if (element.Parent != null)
+                AddElementTransform(transform, element.Parent, visitedElements);
         }
 
         public void RefreshAvailableMeshes()
@@ -81,7 +128,6 @@ namespace TPToolkitUI.ViewModels.MeshScene
                         Element3D.ItemsSource.Add(model3D);
                     }
                 }
-
             }
             catch (Exception ex)
             {
