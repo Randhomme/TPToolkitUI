@@ -200,14 +200,44 @@ namespace TPToolkitUI.ViewModels.MeshScene
         partial void OnHasParentElementChanged(bool value)
         {
             if (value)
-                ParentElement = ParentElement ?? ParentCollection.FirstOrDefault();
+            {
+                var parent = ParentElement is not null && IsValidParent(ParentElement)
+                    ? ParentElement
+                    : ParentCollection.FirstOrDefault(IsValidParent);
+                if (parent is null)
+                {
+                    HasParentElement = false;
+                    return;
+                }
+                ParentElement = parent;
+            }
             else
                 ParentElement = null;
         }
 
         partial void OnParentElementChanged(MsbElementViewModel? value)
         {
+            if (value is not null && !IsValidParent(value))
+            {
+                HasParentElement = false;
+                ParentElement = null;
+                return;
+            }
+
             Model.Parent = value?.Model;
+        }
+
+        private bool IsValidParent(MsbElementViewModel parent)
+        {
+            var visitedParents = new HashSet<MsbElement>();
+            MsbElement? parentModel = parent.Model;
+            while (parentModel is not null)
+            {
+                if (ReferenceEquals(parentModel, Model) || !visitedParents.Add(parentModel))
+                    return false;
+                parentModel = parentModel.Parent;
+            }
+            return true;
         }
 
         partial void OnPivotXChanged(double value)
