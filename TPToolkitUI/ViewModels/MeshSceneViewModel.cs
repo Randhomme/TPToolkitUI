@@ -55,7 +55,7 @@ namespace TPToolkitUI.ViewModels
             {
                 Position = new Point3D(20, 5, 0),
                 LookDirection = new Vector3D(-20, -5, 0),
-                UpDirection = new Vector3D(0, 1, 0),
+                UpDirection = new Vector3D(0, 0, 1),
                 FieldOfView = 45,
                 FarPlaneDistance = 50000,
                 NearPlaneDistance = 0.1

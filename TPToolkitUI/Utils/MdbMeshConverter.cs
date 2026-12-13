@@ -45,37 +45,38 @@ namespace TPToolkitUI.Utils
                         var indiceDictionnary = new Dictionary<ushort, int>();
                         foreach (var triangle in materialGroup)
                         {
-                            if (!indiceDictionnary.TryGetValue(triangle.P2, out var newIndice2))
-                            {
-                                newIndice2 = indiceDictionnary.Count;
-                                indiceDictionnary[triangle.P2] = newIndice2;
-                                var v2 = meshModel.MdbVertices[triangle.P2];
-                                positions.Add(new(v2.X, v2.Z, -v2.Y));
-                                normals.Add(MdbTool.ToDirection(v2.NX, v2.NY));
-                                textureCoordinates.Add(new(v2.U, v2.V));
-                                colors.Add(new(v2.R / 255f, v2.G / 255f, v2.B / 255f, v2.A / 255f));
-                            }
-
-                            if (!indiceDictionnary.TryGetValue(triangle.P1, out var newIndice1))
-                            {
-                                newIndice1 = indiceDictionnary.Count;
-                                indiceDictionnary[triangle.P1] = newIndice1;
-                                var v1 = meshModel.MdbVertices[triangle.P1];
-                                positions.Add(new(v1.X, v1.Z, -v1.Y));
-                                normals.Add(MdbTool.ToDirection(v1.NX, v1.NY));
-                                textureCoordinates.Add(new(v1.U, v1.V));
-                                colors.Add(new(v1.R / 255f, v1.G / 255f, v1.B / 255f, v1.A / 255f));
-                            }
-
                             if (!indiceDictionnary.TryGetValue(triangle.P0, out var newIndice0))
                             {
                                 newIndice0 = indiceDictionnary.Count;
                                 indiceDictionnary[triangle.P0] = newIndice0;
                                 var v0 = meshModel.MdbVertices[triangle.P0];
-                                positions.Add(new(v0.X, v0.Z, -v0.Y));
-                                normals.Add(MdbTool.ToDirection(v0.NX, v0.NY));
+                                var vn0 = MdbTool.ToDirection(v0.NX, v0.NY);
+                                positions.Add(new(v0.X, v0.Y, v0.Z));
+                                normals.Add(new(vn0.X, -vn0.Z, vn0.Y));
                                 textureCoordinates.Add(new(v0.U, v0.V));
                                 colors.Add(new(v0.R / 255f, v0.G / 255f, v0.B / 255f, v0.A / 255f));
+                            }
+                            if (!indiceDictionnary.TryGetValue(triangle.P1, out var newIndice1))
+                            {
+                                newIndice1 = indiceDictionnary.Count;
+                                indiceDictionnary[triangle.P1] = newIndice1;
+                                var v1 = meshModel.MdbVertices[triangle.P1];
+                                var vn1 = MdbTool.ToDirection(v1.NX, v1.NY);
+                                positions.Add(new(v1.X, v1.Y, v1.Z));
+                                normals.Add(new(vn1.X, -vn1.Z, vn1.Y));
+                                textureCoordinates.Add(new(v1.U, v1.V));
+                                colors.Add(new(v1.R / 255f, v1.G / 255f, v1.B / 255f, v1.A / 255f));
+                            }
+                            if (!indiceDictionnary.TryGetValue(triangle.P2, out var newIndice2))
+                            {
+                                newIndice2 = indiceDictionnary.Count;
+                                indiceDictionnary[triangle.P2] = newIndice2;
+                                var v2 = meshModel.MdbVertices[triangle.P2];
+                                var vn2 = MdbTool.ToDirection(v2.NX, v2.NY);
+                                positions.Add(new(v2.X, v2.Y, v2.Z));
+                                normals.Add(new(vn2.X, -vn2.Z, vn2.Y));
+                                textureCoordinates.Add(new(v2.U, v2.V));
+                                colors.Add(new(v2.R / 255f, v2.G / 255f, v2.B / 255f, v2.A / 255f));
                             }
 
                             indices.Add(newIndice0);

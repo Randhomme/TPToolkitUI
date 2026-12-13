@@ -83,11 +83,12 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 parent.PropertyChanged -= ParentViewModel_PropertyChanged;
             observedParents.Clear();
 
+            var visitedParents = new HashSet<MsbElement>();
             var parentModel = Model.Parent;
-            while (parentModel != null)
+            while (parentModel != null && visitedParents.Add(parentModel))
             {
                 var parentViewModel = ParentCollection.FirstOrDefault(element => ReferenceEquals(element.Model, parentModel));
-                if (parentViewModel != null && observedParents.Add(parentViewModel))
+                if (parentViewModel != null && !ReferenceEquals(parentViewModel, this) && observedParents.Add(parentViewModel))
                     parentViewModel.PropertyChanged += ParentViewModel_PropertyChanged;
                 parentModel = parentModel.Parent;
             }
@@ -109,23 +110,23 @@ namespace TPToolkitUI.ViewModels.MeshScene
             var rotation = element.Rotation;
             var pivot = element.Pivot;
             var pivotX = pivot.X;
-            var pivotY = pivot.Z;
-            var pivotZ = -pivot.Y;
+            var pivotY = pivot.Y;
+            var pivotZ = pivot.Z;
             var yawAngle = rotation.X * RadiansToDegrees;
             var pitchAngle = rotation.Y * RadiansToDegrees;
-            var rollAngle = -rotation.Z * RadiansToDegrees;
-            var yawRotation = new AxisAngleRotation3D(new Vector3D(0, 1, 0), yawAngle);
+            var rollAngle = rotation.Z * RadiansToDegrees;
+            var yawRotation = new AxisAngleRotation3D(new Vector3D(0, 0, 1), yawAngle);
             var yawTransform = new RotateTransform3D(yawRotation);
             var pitchAxis = yawTransform.Transform(new Vector3D(1, 0, 0));
             var pitchRotation = new AxisAngleRotation3D(pitchAxis, pitchAngle);
             var pitchTransform = new RotateTransform3D(pitchRotation);
-            var rollAxis = pitchTransform.Transform(yawTransform.Transform(new Vector3D(0, 0, 1)));
+            var rollAxis = pitchTransform.Transform(yawTransform.Transform(new Vector3D(0, 1, 0)));
 
             transform.Children.Add(new RotateTransform3D(yawRotation, pivotX, pivotY, pivotZ));
             transform.Children.Add(new RotateTransform3D(pitchRotation, pivotX, pivotY, pivotZ));
             transform.Children.Add(new RotateTransform3D(new AxisAngleRotation3D(rollAxis, rollAngle), pivotX, pivotY, pivotZ));
             transform.Children.Add(new TranslateTransform3D(-pivotX, -pivotY, -pivotZ));
-            transform.Children.Add(new TranslateTransform3D(element.Position.X, element.Position.Z, -element.Position.Y));
+            transform.Children.Add(new TranslateTransform3D(element.Position.X, element.Position.Y, element.Position.Z));
 
             if (element.Parent != null)
                 AddElementTransform(transform, element.Parent, visitedElements);
@@ -152,13 +153,13 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private static LineGeometry3D CreateForwardGeometry()
         {
             var halfSize = NodeCubeSize / 2;
-            var tipZ = -halfSize * 0.95f;
-            var arrowBaseZ = halfSize * 0.0f;
+            var tipZ = halfSize * 0.95f;
+            var arrowBaseZ = -halfSize * 0.0f;
             var arrowHalfWidth = halfSize * 0.7f;
             var lineBuilder = new LineBuilder();
-            lineBuilder.AddLine(new Vector3(0, 0, halfSize * 0.95f), new Vector3(0, 0, tipZ));
-            lineBuilder.AddLine(new Vector3(0, 0, tipZ), new Vector3(-arrowHalfWidth, 0, arrowBaseZ));
-            lineBuilder.AddLine(new Vector3(0, 0, tipZ), new Vector3(arrowHalfWidth, 0, arrowBaseZ));
+            lineBuilder.AddLine(new Vector3(0, -tipZ, 0), new Vector3(0, tipZ, 0));
+            lineBuilder.AddLine(new Vector3(0, tipZ, 0), new Vector3(-arrowHalfWidth, arrowBaseZ, 0));
+            lineBuilder.AddLine(new Vector3(0, tipZ, 0), new Vector3(arrowHalfWidth, arrowBaseZ, 0));
             return lineBuilder.ToLineGeometry3D();
         }
     }
