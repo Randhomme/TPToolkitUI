@@ -16,11 +16,13 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <Button Grid.Column="0"
-                MinWidth="24"
-                Content="-"
-                ToolTip="Decrease value"
-                Click="DecreaseButton_Click"/>
+        <RepeatButton Grid.Column="0"
+                      MinWidth="24"
+                      Delay="500"
+                      Interval="75"
+                      Content="-"
+                      ToolTip="Decrease value"
+                      Click="DecreaseButton_Click"/>
         <TextBox x:Name="ValueTextBox"
                  Grid.Column="1"
                  MinWidth="50"
@@ -31,10 +33,12 @@
                  TextChanged="ValueTextBox_TextChanged"
                  LostKeyboardFocus="ValueTextBox_LostKeyboardFocus"
                  PreviewKeyDown="ValueTextBox_PreviewKeyDown"/>
-        <Button Grid.Column="2"
-                MinWidth="24"
-                Content="+"
-                ToolTip="Increase value"
-                Click="IncreaseButton_Click"/>
+        <RepeatButton Grid.Column="2"
+                      MinWidth="24"
+                      Delay="500"
+                      Interval="75"
+                      Content="+"
+                      ToolTip="Increase value"
+                      Click="IncreaseButton_Click"/>
     </Grid>
 </UserControl>
