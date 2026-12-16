@@ -150,6 +150,7 @@ namespace TPToolkitUI.ViewModels
             if (value != null)
                 MarkAsLastSelected(value);
             UpdateSelectionHighlights();
+            FocusCameraOnElement(value);
         }
 
         partial void OnSelectedMeshChanged(MsbMeshViewModel? value)
@@ -160,6 +161,7 @@ namespace TPToolkitUI.ViewModels
             if (value != null)
                 MarkAsLastSelected(value);
             UpdateSelectionHighlights();
+            FocusCameraOnElement(value);
         }
 
         private void SelectedNodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -250,6 +252,7 @@ namespace TPToolkitUI.ViewModels
             }
 
             SetPrimarySelection(lastSelectedNode, lastSelectedMesh);
+            FocusCameraOnElement(selectionOrder.LastOrDefault(IsSelected));
         }
 
         private void SetPrimarySelection(MsbNodeViewModel? node, MsbMeshViewModel? mesh)
@@ -264,6 +267,27 @@ namespace TPToolkitUI.ViewModels
             {
                 isUpdatingSelection = false;
             }
+        }
+
+        private void FocusCameraOnElement(MsbElementViewModel? element)
+        {
+            if (element == null)
+                return;
+
+            var elementTransform = element switch
+            {
+                MsbNodeViewModel node => node.Element3D.Transform,
+                MsbMeshViewModel meshViewModel => meshViewModel.Element3D.Transform,
+                _ => null
+            };
+            if (elementTransform == null)
+                return;
+
+            var localFocusPoint = element is MsbMeshViewModel selectedMesh ? selectedMesh.FocusPoint : new Point3D();
+            var elementPosition = elementTransform.Transform(localFocusPoint);
+            var currentTarget = Camera.Position + Camera.LookDirection;
+            var offset = elementPosition - currentTarget;
+            Camera.Position += offset;
         }
 
         private void AddToSelectedItems(MsbElementViewModel item)
@@ -383,6 +407,7 @@ namespace TPToolkitUI.ViewModels
             }
 
             UpdateSelectionHighlights();
+            FocusCameraOnElement(selectionOrder.LastOrDefault(IsSelected));
         }
 
         private List<MsbElementViewModel> GetCurrentViewportSelection()

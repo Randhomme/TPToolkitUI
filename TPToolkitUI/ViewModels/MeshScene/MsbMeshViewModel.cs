@@ -17,6 +17,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public IList<string> Meshes { get => AppSettings.Meshes; }
 
         public GroupElement3D Element3D { get; }
+        public Point3D FocusPoint { get; private set; }
 
         public MsbMeshViewModel(MsbMesh model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
@@ -142,6 +143,39 @@ namespace TPToolkitUI.ViewModels.MeshScene
             Name = Meshes.FirstOrDefault((m) => m.Equals(name)) ?? Meshes.FirstOrDefault();
         }
 
+        private void UpdateFocusPoint(IEnumerable<MeshGeometryModel3D> meshModels)
+        {
+            var hasPositions = false;
+            var minX = double.PositiveInfinity;
+            var minY = double.PositiveInfinity;
+            var minZ = double.PositiveInfinity;
+            var maxX = double.NegativeInfinity;
+            var maxY = double.NegativeInfinity;
+            var maxZ = double.NegativeInfinity;
+
+            foreach (var meshModel in meshModels)
+            {
+                if (meshModel.Geometry is not HelixToolkit.SharpDX.MeshGeometry3D geometry || geometry.Positions == null)
+                    continue;
+
+                foreach (var position in geometry.Positions)
+                {
+                    var transformedPosition = meshModel.Transform.Transform(new Point3D(position.X, position.Y, position.Z));
+                    minX = Math.Min(minX, transformedPosition.X);
+                    minY = Math.Min(minY, transformedPosition.Y);
+                    minZ = Math.Min(minZ, transformedPosition.Z);
+                    maxX = Math.Max(maxX, transformedPosition.X);
+                    maxY = Math.Max(maxY, transformedPosition.Y);
+                    maxZ = Math.Max(maxZ, transformedPosition.Z);
+                    hasPositions = true;
+                }
+            }
+
+            FocusPoint = hasPositions
+                ? new Point3D((minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2)
+                : new Point3D();
+        }
+
         private void Reload3DModel()
         {
             try
@@ -150,7 +184,8 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 {
                     Element3D.ItemsSource.Clear();
                     var mdbMesh = MsbTool.LoadMdbMeshFromMsbMesh(Model);
-                    var meshGeometryModel3Ds = MdbMeshConverter.ConvertMdbMesh(mdbMesh);
+                    var meshGeometryModel3Ds = MdbMeshConverter.ConvertMdbMesh(mdbMesh).ToList();
+                    UpdateFocusPoint(meshGeometryModel3Ds);
                     foreach (var model3D in meshGeometryModel3Ds)
                     {
                         model3D.Tag = this;
