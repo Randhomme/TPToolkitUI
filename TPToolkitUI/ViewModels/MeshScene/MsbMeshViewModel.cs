@@ -11,6 +11,8 @@ namespace TPToolkitUI.ViewModels.MeshScene
     public class MsbMeshViewModel : MsbElementViewModel<MsbMesh>
     {
         private readonly HashSet<MsbElementViewModel> observedParents = [];
+        private bool isSelected;
+        private bool isLastSelected;
 
         public IList<string> Meshes { get => AppSettings.Meshes; }
 
@@ -18,7 +20,12 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public MsbMeshViewModel(MsbMesh model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
-            Element3D = new GroupModel3D() { ItemsSource = new ObservableElement3DCollection() };
+            Element3D = new GroupModel3D
+            {
+                ItemsSource = new ObservableElement3DCollection(),
+                Tag = this
+            };
+            Element3D.SceneNode.Tag = this;
             PropertyChanged += MsbMeshViewModel_PropertyChanged;
             UpdateObservedParents();
             UpdateTransform();
@@ -77,6 +84,26 @@ namespace TPToolkitUI.ViewModels.MeshScene
             Element3D.Transform = transform;
         }
 
+        public void SetSelectionState(bool isSelected, bool isLastSelected)
+        {
+            this.isSelected = isSelected;
+            this.isLastSelected = isLastSelected;
+            UpdateSelectionHighlight();
+        }
+
+        private void UpdateSelectionHighlight()
+        {
+            if (Element3D.ItemsSource == null)
+                return;
+
+            foreach (var meshModel in Element3D.ItemsSource.OfType<MeshGeometryModel3D>())
+            {
+                meshModel.RenderWireframe = isSelected;
+                if (isSelected)
+                    meshModel.WireframeColor = isLastSelected ? System.Windows.Media.Colors.Orange : System.Windows.Media.Colors.OrangeRed;
+            }
+        }
+
         private static void AddElementTransform(Transform3DGroup transform, MsbElement element, HashSet<MsbElement> visitedElements)
         {
             if (!visitedElements.Add(element))
@@ -126,8 +153,11 @@ namespace TPToolkitUI.ViewModels.MeshScene
                     var meshGeometryModel3Ds = MdbMeshConverter.ConvertMdbMesh(mdbMesh);
                     foreach (var model3D in meshGeometryModel3Ds)
                     {
+                        model3D.Tag = this;
+                        model3D.SceneNode.Tag = this;
                         Element3D.ItemsSource.Add(model3D);
                     }
+                    UpdateSelectionHighlight();
                 }
             }
             catch (Exception ex)
