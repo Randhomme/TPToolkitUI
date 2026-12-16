@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HelixToolkit.SharpDX;
+using HelixToolkit.SharpDX.Model.Scene;
 using HelixToolkit.Wpf.SharpDX;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -28,6 +29,12 @@ namespace TPToolkitUI.ViewModels
         public ObservableCollection<MsbBoneViewModel> Bones { get; } = [];
         public ObservableCollection<MsbAnimationViewModel> Animations { get; } = [];
         private readonly CompositeObservableCollection<MsbElementViewModel> msbElements;
+        private readonly List<MsbElementViewModel> selectionOrder = [];
+        private readonly HashSet<MsbNodeViewModel> selectedNodeItems = [];
+        private readonly HashSet<MsbMeshViewModel> selectedMeshItems = [];
+        private HashSet<MsbNodeViewModel> highlightedNodeItems = [];
+        private HashSet<MsbMeshViewModel> highlightedMeshItems = [];
+        private bool isUpdatingSelection;
 
         [ObservableProperty]
         public partial MsbNodeViewModel? SelectedNode { get; set; }
@@ -37,6 +44,9 @@ namespace TPToolkitUI.ViewModels
         public partial MsbBoneViewModel? SelectedBone { get; set; }
         [ObservableProperty]
         public partial MsbAnimationViewModel? SelectedAnimation { get; set; }
+
+        public ObservableCollection<MsbNodeViewModel> SelectedNodes { get; } = [];
+        public ObservableCollection<MsbMeshViewModel> SelectedMeshes { get; } = [];
 
         public EffectsManager EffectsManager { get; }
         public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Camera { get; }
@@ -50,6 +60,8 @@ namespace TPToolkitUI.ViewModels
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
             Nodes.CollectionChanged += Nodes_CollectionChanged;
             Meshes.CollectionChanged += Meshes_CollectionChanged;
+            SelectedNodes.CollectionChanged += SelectedNodes_CollectionChanged;
+            SelectedMeshes.CollectionChanged += SelectedMeshes_CollectionChanged;
             EffectsManager = new MdbMeshEffectsManager();
             Camera = new HelixToolkit.Wpf.SharpDX.PerspectiveCamera
             {
@@ -130,6 +142,304 @@ namespace TPToolkitUI.ViewModels
                 Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
+        partial void OnSelectedNodeChanged(MsbNodeViewModel? value)
+        {
+            if (isUpdatingSelection)
+                return;
+
+            if (value != null)
+                MarkAsLastSelected(value);
+            UpdateSelectionHighlights();
+        }
+
+        partial void OnSelectedMeshChanged(MsbMeshViewModel? value)
+        {
+            if (isUpdatingSelection)
+                return;
+
+            if (value != null)
+                MarkAsLastSelected(value);
+            UpdateSelectionHighlights();
+        }
+
+        private void SelectedNodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (isUpdatingSelection)
+                return;
+
+            UpdateSelectionOrder(e, SelectedNodes);
+            UpdatePrimarySelectionFromOrder();
+            UpdateSelectionHighlights();
+        }
+
+        private void SelectedMeshes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (isUpdatingSelection)
+                return;
+
+            UpdateSelectionOrder(e, SelectedMeshes);
+            UpdatePrimarySelectionFromOrder();
+            UpdateSelectionHighlights();
+        }
+
+        private void UpdateSelectionOrder(NotifyCollectionChangedEventArgs e, IEnumerable<MsbElementViewModel> selectedItems)
+        {
+            var addedItems = e.NewItems?.OfType<MsbElementViewModel>() ?? [];
+            var removedItems = e.OldItems?.OfType<MsbElementViewModel>() ?? [];
+
+            if (e.Action is NotifyCollectionChangedAction.Add or NotifyCollectionChangedAction.Replace)
+            {
+                foreach (var item in addedItems)
+                {
+                    AddToSelectedItems(item);
+                    MarkAsLastSelected(item);
+                }
+            }
+
+            if (e.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Replace)
+            {
+                foreach (var item in removedItems)
+                {
+                    RemoveFromSelectedItems(item);
+                    if (ReferenceEquals(item, SelectedNode))
+                        SetPrimarySelection(null, SelectedMesh);
+                    else if (ReferenceEquals(item, SelectedMesh))
+                        SetPrimarySelection(SelectedNode, null);
+                    if (!IsSelected(item))
+                        selectionOrder.Remove(item);
+                }
+            }
+
+            if (e.Action == NotifyCollectionChangedAction.Reset)
+            {
+                if (selectedItems == SelectedNodes)
+                {
+                    selectedNodeItems.Clear();
+                    if (SelectedNode != null && !selectedItems.Contains(SelectedNode))
+                        SetPrimarySelection(null, SelectedMesh);
+                }
+                else
+                {
+                    selectedMeshItems.Clear();
+                    if (SelectedMesh != null && !selectedItems.Contains(SelectedMesh))
+                        SetPrimarySelection(SelectedNode, null);
+                }
+                selectionOrder.RemoveAll(item => !IsSelected(item));
+                foreach (var item in selectedItems)
+                {
+                    AddToSelectedItems(item);
+                    if (!selectionOrder.Contains(item))
+                        selectionOrder.Add(item);
+                }
+            }
+        }
+
+        private void UpdatePrimarySelectionFromOrder()
+        {
+            MsbNodeViewModel? lastSelectedNode = null;
+            MsbMeshViewModel? lastSelectedMesh = null;
+            for (var i = selectionOrder.Count - 1; i >= 0; i--)
+            {
+                var item = selectionOrder[i];
+                if (lastSelectedNode == null && item is MsbNodeViewModel node && IsSelected(node))
+                    lastSelectedNode = node;
+                else if (lastSelectedMesh == null && item is MsbMeshViewModel mesh && IsSelected(mesh))
+                    lastSelectedMesh = mesh;
+                if (lastSelectedNode != null && lastSelectedMesh != null)
+                    break;
+            }
+
+            SetPrimarySelection(lastSelectedNode, lastSelectedMesh);
+        }
+
+        private void SetPrimarySelection(MsbNodeViewModel? node, MsbMeshViewModel? mesh)
+        {
+            isUpdatingSelection = true;
+            try
+            {
+                SelectedNode = node;
+                SelectedMesh = mesh;
+            }
+            finally
+            {
+                isUpdatingSelection = false;
+            }
+        }
+
+        private void AddToSelectedItems(MsbElementViewModel item)
+        {
+            if (item is MsbNodeViewModel node)
+                selectedNodeItems.Add(node);
+            else if (item is MsbMeshViewModel mesh)
+                selectedMeshItems.Add(mesh);
+        }
+
+        private void RemoveFromSelectedItems(MsbElementViewModel item)
+        {
+            if (item is MsbNodeViewModel node)
+                selectedNodeItems.Remove(node);
+            else if (item is MsbMeshViewModel mesh)
+                selectedMeshItems.Remove(mesh);
+        }
+
+        private void MarkAsLastSelected(MsbElementViewModel item)
+        {
+            selectionOrder.Remove(item);
+            selectionOrder.Add(item);
+        }
+
+        private bool IsSelected(MsbElementViewModel item)
+        {
+            return ReferenceEquals(item, SelectedNode) || ReferenceEquals(item, SelectedMesh)
+                || (item is MsbNodeViewModel node && selectedNodeItems.Contains(node))
+                || (item is MsbMeshViewModel mesh && selectedMeshItems.Contains(mesh));
+        }
+
+        public void SelectFromViewport(object? modelHit, bool extendSelection)
+        {
+            var element = FindViewModelFromHit(modelHit);
+            if (element is not MsbNodeViewModel && element is not MsbMeshViewModel)
+            {
+                SelectFromViewport([], false);
+                return;
+            }
+
+            var selection = extendSelection ? GetCurrentViewportSelection() : [];
+            if (extendSelection)
+            {
+                if (selection.Contains(element))
+                {
+                    var lastSelectedInCategory = element is MsbNodeViewModel
+                        ? selection.LastOrDefault(item => item is MsbNodeViewModel)
+                        : selection.LastOrDefault(item => item is MsbMeshViewModel);
+                    selection.Remove(element);
+                    if (!ReferenceEquals(element, lastSelectedInCategory))
+                        selection.Add(element);
+                }
+                else
+                {
+                    selection.Add(element);
+                }
+            }
+            else
+            {
+                selection.Add(element);
+            }
+
+            ApplyViewportSelection(selection, element);
+        }
+
+        public void SelectFromViewport(IEnumerable<MsbElementViewModel> elements, bool extendSelection)
+        {
+            var selection = extendSelection ? GetCurrentViewportSelection() : [];
+            foreach (var element in elements)
+            {
+                if (element is MsbNodeViewModel or MsbMeshViewModel)
+                {
+                    selection.Remove(element);
+                    selection.Add(element);
+                }
+            }
+
+            ApplyViewportSelection(selection);
+        }
+
+        private void ApplyViewportSelection(IEnumerable<MsbElementViewModel> elements, MsbElementViewModel? lastInteractedElement = null)
+        {
+            var selection = elements
+                .Where(element => element is MsbNodeViewModel or MsbMeshViewModel)
+                .Distinct()
+                .ToList();
+            var selectedNodes = selection.OfType<MsbNodeViewModel>().ToList();
+            var selectedMeshes = selection.OfType<MsbMeshViewModel>().ToList();
+            var lastSelectedNode = lastInteractedElement is MsbNodeViewModel interactedNode && selectedNodes.Contains(interactedNode)
+                ? interactedNode
+                : selectedNodes.LastOrDefault();
+            var lastSelectedMesh = lastInteractedElement is MsbMeshViewModel interactedMesh && selectedMeshes.Contains(interactedMesh)
+                ? interactedMesh
+                : selectedMeshes.LastOrDefault();
+
+            isUpdatingSelection = true;
+            try
+            {
+                SelectedNodes.Clear();
+                SelectedMeshes.Clear();
+                foreach (var node in selectedNodes)
+                    SelectedNodes.Add(node);
+                foreach (var mesh in selectedMeshes)
+                    SelectedMeshes.Add(mesh);
+                SelectedNode = lastSelectedNode;
+                SelectedMesh = lastSelectedMesh;
+                selectedNodeItems.Clear();
+                selectedMeshItems.Clear();
+                selectedNodeItems.UnionWith(selectedNodes);
+                selectedMeshItems.UnionWith(selectedMeshes);
+                selectionOrder.Clear();
+                selectionOrder.AddRange(selection);
+            }
+            finally
+            {
+                isUpdatingSelection = false;
+            }
+
+            UpdateSelectionHighlights();
+        }
+
+        private List<MsbElementViewModel> GetCurrentViewportSelection()
+        {
+            return selectionOrder.Where(IsSelected).ToList();
+        }
+
+        private MsbElementViewModel? FindViewModelFromHit(object? modelHit)
+        {
+            if (modelHit is Element3D element3D && element3D.Tag is MsbElementViewModel viewModel)
+                return viewModel;
+
+            var sceneNode = modelHit as SceneNode;
+            while (sceneNode != null)
+            {
+                if (sceneNode.Tag is MsbElementViewModel taggedViewModel)
+                    return taggedViewModel;
+                sceneNode = sceneNode.Parent;
+            }
+
+            return null;
+        }
+
+        private void UpdateSelectionHighlights()
+        {
+            MsbNodeViewModel? lastSelectedNode = null;
+            MsbMeshViewModel? lastSelectedMesh = null;
+            for (int i = selectionOrder.Count - 1; i >= 0; i--)
+            {
+                if (lastSelectedNode != null && lastSelectedMesh != null)
+                    break;
+                var item = selectionOrder[i];
+                if (lastSelectedNode == null && item is MsbNodeViewModel node)
+                {
+                    lastSelectedNode = node;
+                }
+                else if (lastSelectedMesh == null && item is MsbMeshViewModel mesh)
+                {
+                    lastSelectedMesh = mesh;
+                }
+            }
+            var currentNodeItems = new HashSet<MsbNodeViewModel>(selectedNodeItems);
+            var currentMeshItems = new HashSet<MsbMeshViewModel>(selectedMeshItems);
+            if (SelectedNode != null)
+                currentNodeItems.Add(SelectedNode);
+            if (SelectedMesh != null)
+                currentMeshItems.Add(SelectedMesh);
+
+            foreach (var node in highlightedNodeItems.Concat(currentNodeItems).Distinct())
+                node.SetSelectionState(currentNodeItems.Contains(node), ReferenceEquals(node, lastSelectedNode));
+            foreach (var mesh in highlightedMeshItems.Concat(currentMeshItems).Distinct())
+                mesh.SetSelectionState(currentMeshItems.Contains(mesh), ReferenceEquals(mesh, lastSelectedMesh));
+
+            highlightedNodeItems = currentNodeItems;
+            highlightedMeshItems = currentMeshItems;
+        }
+
         private void Nodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             if (e.Action == NotifyCollectionChangedAction.Remove)
@@ -140,7 +450,10 @@ namespace TPToolkitUI.ViewModels
             else if (e.Action == NotifyCollectionChangedAction.Add)
             {
                 foreach (MsbNodeViewModel node in e.NewItems)
+                {
                     Meshes3D.Add(node.Element3D);
+                    UpdateSelectionHighlights();
+                }
             }
         }
 
@@ -158,6 +471,7 @@ namespace TPToolkitUI.ViewModels
                 foreach (MsbMeshViewModel mesh in e.NewItems)
                 {
                     Meshes3D.Add(mesh.Element3D);
+                    UpdateSelectionHighlights();
                 }
             }
         }
