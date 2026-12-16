@@ -39,11 +39,52 @@ namespace TPToolkitUI.Utils
                 BlendStateDescription = DefaultBlendStateDescriptions.BSAlphaBlend,
                 DepthStencilStateDescription = DefaultDepthStencilDescriptions.DSSDepthLessEqual
             });
+
         }
 
         private const string PixelShaderSource = """
             Texture2D texDiffuseMap : register(t0);
             SamplerState samplerSurface : register(s0);
+
+            cbuffer cbMesh : register(b1)
+            {
+                float4x4 mWorld;
+                bool bInvertNormal;
+                bool bHasInstances;
+                bool bHasInstanceParams;
+                bool bHasBones;
+                float4 vParams;
+                float4 vColor;
+                float4 wireframeColor;
+                bool3 bParams;
+                bool bBatched;
+                float minTessDistance;
+                float maxTessDistance;
+                float minTessFactor;
+                float maxTessFactor;
+                float4 vMaterialDiffuse;
+                float4 vMaterialAmbient;
+                float4 vMaterialEmissive;
+                float4 vMaterialSpecular;
+                float4 vMaterialReflect;
+                bool bHasDiffuseMap;
+                bool bHasNormalMap;
+                bool bHasCubeMap;
+                bool bRenderShadowMap;
+                bool bHasEmissiveMap;
+                bool bHasAlphaMap;
+                bool bHasSpecularMap;
+                bool bAutoTengent;
+                bool bHasDisplacementMap;
+                bool bRenderPBR;
+                bool bRenderFlat;
+                float sMaterialShininess;
+                float4 displacementMapScaleMask;
+                float4 uvTransformR1;
+                float4 uvTransformR2;
+                float vertColorBlending;
+                float3 padding4;
+            };
 
             struct PSInput
             {
@@ -62,6 +103,10 @@ namespace TPToolkitUI.Utils
 
             float4 main(PSInput input) : SV_Target
             {
+                // The wireframe pass reuses this pixel-stage constant buffer without rebinding it.
+                if (wireframeColor.a < 0.0)
+                    discard;
+
                 float4 baseColor = texDiffuseMap.Sample(samplerSurface, input.t) * input.c;
                 float3 normal = normalize(input.n);
                 float3 viewDirection = normalize(input.vEye.xyz);
