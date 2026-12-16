@@ -1,4 +1,4 @@
-﻿using HelixToolkit;
+﻿using HelixToolkit.Geometry;
 using HelixToolkit.Maths;
 using HelixToolkit.SharpDX;
 using HelixToolkit.Wpf.SharpDX;
@@ -10,43 +10,78 @@ using TranslateTransform3D = System.Windows.Media.Media3D.TranslateTransform3D;
 using Vector3D = System.Windows.Media.Media3D.Vector3D;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitUI.Utils;
+using HelixToolkit;
 
 namespace TPToolkitUI.ViewModels.MeshScene
 {
     public class MsbNodeViewModel : MsbElementViewModel<MsbNode>
     {
         private const float NodeCubeSize = 0.25f;
+        private static readonly Color4 NodeCubeColor = new(0f, 0.5f, 1f, 0.5f);
+        private static readonly System.Windows.Media.Color NodeCubeDiagonalsColor = new() { ScR = 0, ScG = 0.5f, ScB = 1f, ScA = 0.5f };
+        private static readonly TextureModel WhiteTexture = new([new Color4(1f, 1f, 1f, 1f)], 1, 1);
+        private static readonly HelixToolkit.SharpDX.MeshGeometry3D NodeCubeGeometry = CreateNodeCubeGeometry();
         private readonly HashSet<MsbElementViewModel> observedParents = [];
+        private readonly LineGeometryModel3D outline;
+        private readonly LineGeometryModel3D diagonals;
 
         public GroupElement3D Element3D { get; }
 
         public MsbNodeViewModel(MsbNode model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
-            var outline = new LineGeometryModel3D
+            var cube = new MeshGeometryModel3D
+            {
+                Geometry = NodeCubeGeometry,
+                Material = new DiffuseMaterial
+                {
+                    DiffuseColor = NodeCubeColor,
+                    DiffuseMap = WhiteTexture
+                },
+                IsTransparent = true,
+                IsHitTestVisible = true,
+                Tag = this
+            };
+            cube.SceneNode.Tag = this;
+            outline = new LineGeometryModel3D
             {
                 Geometry = CreateCubeOutlineGeometry(),
-                Color = System.Windows.Media.Colors.Orange,
+                Color = NodeCubeDiagonalsColor,
                 Thickness = 2,
-                FixedSize = true
+                FixedSize = true,
+                DepthBias = -100
             };
-            var diagonals = new LineGeometryModel3D
+            diagonals = new LineGeometryModel3D
             {
                 Geometry = CreateDiagonalGeometry(),
-                Color = System.Windows.Media.Colors.White,
+                Color = NodeCubeDiagonalsColor,
                 Thickness = 2,
-                FixedSize = true
+                FixedSize = true,
+                DepthBias = -100,
             };
+
             var forward = new LineGeometryModel3D
             {
                 Geometry = CreateForwardGeometry(),
                 Color = System.Windows.Media.Colors.Cyan,
                 Thickness = 3,
-                FixedSize = true
+                FixedSize = true,
+                DepthBias = -100
             };
-            Element3D = new GroupModel3D { ItemsSource = new ObservableElement3DCollection { outline, diagonals, forward } };
+            Element3D = new GroupModel3D
+            {
+                ItemsSource = [cube, outline, diagonals, forward],
+                Tag = this
+            };
+            Element3D.SceneNode.Tag = this;
             PropertyChanged += MsbNodeViewModel_PropertyChanged;
             UpdateObservedParents();
             UpdateTransform();
+        }
+
+        public void SetSelectionState(bool isSelected, bool isLastSelected)
+        {
+            outline.Color = isSelected ? isLastSelected ? System.Windows.Media.Colors.Orange : System.Windows.Media.Colors.OrangeRed : NodeCubeDiagonalsColor;
+            diagonals.Color = outline.Color;
         }
 
         private void MsbNodeViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -130,6 +165,20 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
             if (element.Parent != null)
                 AddElementTransform(transform, element.Parent, visitedElements);
+        }
+
+        private static HelixToolkit.SharpDX.MeshGeometry3D CreateNodeCubeGeometry()
+        {
+            var meshBuilder = new MeshBuilder();
+            meshBuilder.AddBox(Vector3.Zero, NodeCubeSize, NodeCubeSize, NodeCubeSize);
+            var geometry = Converter.ToMeshGeometry3D(meshBuilder.ToMesh());
+            geometry.Colors = new Color4Collection();
+            if (geometry.Positions != null)
+            {
+                foreach (var _ in geometry.Positions)
+                    geometry.Colors.Add(NodeCubeColor);
+            }
+            return geometry;
         }
 
         private static LineGeometry3D CreateCubeOutlineGeometry()
