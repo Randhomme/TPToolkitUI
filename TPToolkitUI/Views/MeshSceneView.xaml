@@ -23,10 +23,21 @@
                 <ColumnDefinition/>
                 <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
-            <Grid>
-                <hx:Viewport3DX ShowCoordinateSystem="True" ModelUpDirection="0,0,1" BackgroundColor="#555555" EffectsManager="{Binding EffectsManager}" Camera="{Binding Camera}" ShowViewCube="False" ZoomExtentsWhenLoaded="True">
+            <Grid x:Name="ViewportHost"
+                  PreviewMouseLeftButtonDown="ViewportHost_PreviewMouseLeftButtonDown"
+                  PreviewMouseMove="ViewportHost_PreviewMouseMove"
+                  PreviewMouseLeftButtonUp="ViewportHost_PreviewMouseLeftButtonUp">
+                <hx:Viewport3DX x:Name="Viewport3D" ShowCoordinateSystem="True" ModelUpDirection="0,0,1" BackgroundColor="#555555" EffectsManager="{Binding EffectsManager}" Camera="{Binding Camera}" ShowViewCube="False" ZoomExtentsWhenLoaded="True">
                     <hx:ItemsModel3D ItemsSource="{Binding Meshes3D}"/>
                 </hx:Viewport3DX>
+                <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                    <Rectangle x:Name="SelectionRectangle"
+                               Visibility="Collapsed"
+                               Fill="#303D9EFF"
+                               Stroke="#FF3D9EFF"
+                               StrokeThickness="1.5"
+                               StrokeDashArray="4,2"/>
+                </Canvas>
             </Grid>
             <Expander Grid.Column="1" ExpandDirection="Left" IsExpanded="True" Margin="-1">
                 <Expander.Header>
@@ -50,7 +61,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" AddCommand="{Binding AddMsbNodeCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" SelectedItems="{Binding SelectedNodes}" AddCommand="{Binding AddMsbNodeCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedNode}"/>
                                     </GroupBox>
@@ -62,7 +73,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Meshes}" SelectedItem="{Binding SelectedMesh}" AddCommand="{Binding AddMsbMeshCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Meshes}" SelectedItem="{Binding SelectedMesh}" SelectedItems="{Binding SelectedMeshes}" AddCommand="{Binding AddMsbMeshCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedMesh}"/>
                                     </GroupBox>
