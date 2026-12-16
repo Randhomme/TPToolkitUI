@@ -16,7 +16,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
 {
     public class MsbNodeViewModel : MsbElementViewModel<MsbNode>
     {
-        private const float NodeCubeSize = 0.25f;
+        private const float NodeCubeSize = 0.75f;
         private static readonly Color4 NodeCubeColor = new(0f, 0.5f, 1f, 0.5f);
         private static readonly System.Windows.Media.Color NodeCubeDiagonalsColor = new() { ScR = 0, ScG = 0.5f, ScB = 1f, ScA = 0.5f };
         private static readonly TextureModel WhiteTexture = new([new Color4(1f, 1f, 1f, 1f)], 1, 1);
