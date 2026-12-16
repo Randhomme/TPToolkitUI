@@ -351,6 +351,7 @@ namespace TPToolkitUI.ViewModels
             }
 
             ApplyViewportSelection(selection, element);
+            FocusCameraOnElement(element);
         }
 
         public void SelectFromViewport(IEnumerable<MsbElementViewModel> elements, bool extendSelection)
@@ -407,7 +408,6 @@ namespace TPToolkitUI.ViewModels
             }
 
             UpdateSelectionHighlights();
-            FocusCameraOnElement(selectionOrder.LastOrDefault(IsSelected));
         }
 
         private List<MsbElementViewModel> GetCurrentViewportSelection()
