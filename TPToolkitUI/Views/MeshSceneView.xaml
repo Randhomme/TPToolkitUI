@@ -61,7 +61,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" SelectedItems="{Binding SelectedNodes}" AddCommand="{Binding AddMsbNodeCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" SelectedItems="{Binding SelectedNodes}" AddCommand="{Binding AddMsbNodeCommand}" CopyCommand="{Binding CopySelectedNodesCommand}" PasteCommand="{Binding PasteSelectedNodesCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedNode}"/>
                                     </GroupBox>
