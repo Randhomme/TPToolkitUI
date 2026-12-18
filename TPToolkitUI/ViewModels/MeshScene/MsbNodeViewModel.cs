@@ -9,14 +9,19 @@ using Transform3DGroup = System.Windows.Media.Media3D.Transform3DGroup;
 using TranslateTransform3D = System.Windows.Media.Media3D.TranslateTransform3D;
 using Vector3D = System.Windows.Media.Media3D.Vector3D;
 using TPToolkitLib.MeshScene.Classes;
+using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 using HelixToolkit;
 
 namespace TPToolkitUI.ViewModels.MeshScene
 {
-    public class MsbNodeViewModel : MsbElementViewModel<MsbNode>
+    public class MsbNodeViewModel : MsbElementViewModel<MsbNode>, ICopyable<MsbNodeViewModel>
     {
         private const float NodeCubeSize = 0.75f;
+        private readonly IEnumerable<MsbNodeViewModel> nodes;
+        private readonly IEnumerable<MsbMeshViewModel> meshes;
+        private readonly IEnumerable<MsbBoneViewModel> bones;
+        private readonly IEnumerable<MsbAnimationViewModel> animations;
         private static readonly Color4 NodeCubeColor = new(0f, 0.5f, 1f, 0.5f);
         private static readonly System.Windows.Media.Color NodeCubeDiagonalsColor = new() { ScR = 0, ScG = 0.5f, ScB = 1f, ScA = 0.5f };
         private static readonly TextureModel WhiteTexture = new([new Color4(1f, 1f, 1f, 1f)], 1, 1);
@@ -29,6 +34,10 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public MsbNodeViewModel(MsbNode model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
+            this.nodes = nodes;
+            this.meshes = meshes;
+            this.bones = bones;
+            this.animations = animations;
             var cube = new MeshGeometryModel3D
             {
                 Geometry = NodeCubeGeometry,
@@ -76,6 +85,26 @@ namespace TPToolkitUI.ViewModels.MeshScene
             PropertyChanged += MsbNodeViewModel_PropertyChanged;
             UpdateObservedParents();
             UpdateTransform();
+        }
+
+        public MsbNodeViewModel Copy()
+        {
+            var model = new MsbNode(Name)
+            {
+                Pivot = Model.Pivot,
+                Position = Model.Position,
+                Rotation = Model.Rotation,
+                Parent = Model.Parent
+            };
+            foreach (var attribute in Model.MsbAttributes)
+                model.MsbAttributes.Add(new MsbAttribute { AttributeName = attribute.AttributeName, DescriptorName = attribute.DescriptorName });
+
+            var copy = new MsbNodeViewModel(model, nodes, meshes, bones, animations, ParentCollection)
+            {
+                ParentElement = ParentElement,
+                HasParentElement = HasParentElement
+            };
+            return copy;
         }
 
         public void SetSelectionState(bool isSelected, bool isLastSelected)
