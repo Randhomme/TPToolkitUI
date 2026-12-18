@@ -105,18 +105,34 @@ namespace TPToolkitUI.Services
         /// <summary>
         /// Display a titled information.
         /// </summary>
-        /// <param name="title">The title of the warning.</param>
-        /// <param name="message">The warning message.</param>
+        /// <param name="title">The title of the information.</param>
+        /// <param name="message">The information message.</param>
         public void DisplayInformation(string title, string message);
 
         /// <summary>
         /// Display a titled information, and asks for a "Yes / No" confirmation.
         /// </summary>
-        /// <param name="title">The title of the warning.</param>
-        /// <param name="message">The warning message.</param>
+        /// <param name="title">The title of the information.</param>
+        /// <param name="message">The information message.</param>
         /// <param name="okCancel">Use an "Ok / Cancel" confirmation instead of "Yes / No"</param>
         /// <returns>Whether the user confirmed or not.</returns>
         public bool DisplayInformationWithConfirm(string title, string message, bool okCancel = false);
+
+        /// <summary>
+        /// Display a titled error.
+        /// </summary>
+        /// <param name="title">The title of the error.</param>
+        /// <param name="message">The error message.</param>
+        public void DisplayError(string title, string message);
+
+        /// <summary>
+        /// Display a titled error, and asks for a "Yes / No" confirmation.
+        /// </summary>
+        /// <param name="title">The title of the error.</param>
+        /// <param name="message">The error message.</param>
+        /// <param name="okCancel">Use an "Ok / Cancel" confirmation instead of "Yes / No"</param>
+        /// <returns>Whether the user confirmed or not.</returns>
+        public bool DisplayErrorWithConfirm(string title, string message, bool okCancel = false);
 
         /// <summary>
         /// Display the collection editor window for a specified collection.

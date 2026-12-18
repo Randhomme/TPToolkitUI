@@ -160,6 +160,19 @@ namespace TPToolkitUI.Services.Implementations
                 return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes;
         }
 
+        public void DisplayError(string title, string message)
+        {
+            MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        public bool DisplayErrorWithConfirm(string title, string message, bool okCancel = false)
+        {
+            if (okCancel)
+                return MessageBox.Show(message, title, MessageBoxButton.OKCancel, MessageBoxImage.Error) == MessageBoxResult.OK;
+            else
+                return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Error) == MessageBoxResult.Yes;
+        }
+
         public void DisplayCollectionEditor(IEnumerable<object> collection, ICommand? addCommand = null)
         {
             new CollectionEditorDialog(owner) { DataContext = new CollectionEditorViewModel(collection, addCommand) }.ShowDialog();
