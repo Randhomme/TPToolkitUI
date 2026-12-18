@@ -10,6 +10,7 @@ using System.Windows.Media.Media3D;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Tools;
 using TPToolkitUI.Services;
+using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
 using TPToolkitUI.ViewModels.MeshScene;
 
@@ -18,6 +19,7 @@ namespace TPToolkitUI.ViewModels
     public partial class MeshSceneViewModel : ObservableObject
     {
         private readonly IDialogService dialogService;
+        private readonly ICopyPasteService copyPasteService;
         private readonly AppSettings settings;
         private IList<MsbNode> msbNodesToBeAdded = [];
         private IList<MsbMesh> msbMeshesToBeAdded = [];
@@ -54,6 +56,7 @@ namespace TPToolkitUI.ViewModels
 
         public MeshSceneViewModel(IDialogService dialogService, AppSettings settings)
         {
+            copyPasteService = new CopyPasteService();
             this.dialogService = dialogService;
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
@@ -140,6 +143,39 @@ namespace TPToolkitUI.ViewModels
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
                 Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedNodes()
+        {
+            copyPasteService.Copy(SelectedNodes);
+        }
+
+        [RelayCommand]
+        private void OnPasteSelectedNodes()
+        {
+            try
+            {
+                var copiedNodes = copyPasteService.Paste<MsbNodeViewModel>().ToList();
+                if (copiedNodes.Count == 0)
+                    return;
+
+                foreach (var pastedNode in copiedNodes)
+                {
+                    pastedNode.Name = GenerateName(pastedNode.Name, Nodes, Meshes, Bones, Animations);
+                    if (pastedNode.ParentElement != null)
+                        pastedNode.HasParentElement = msbElements.Contains(pastedNode.ParentElement);
+                    Nodes.Add(pastedNode);
+                }
+
+                SelectedNodes.Clear();
+                foreach (var pastedNode in copiedNodes)
+                    SelectedNodes.Add(pastedNode);
+            }
+            catch
+            {
+                dialogService.DisplayError("Nodes", "Fail to paste nodes");
+            }
         }
 
         partial void OnSelectedNodeChanged(MsbNodeViewModel? value)
@@ -645,10 +681,10 @@ namespace TPToolkitUI.ViewModels
             msbMeshesToBeAdded.Clear();
             msbBonesToBeAdded.Clear();
             msbAnimationsToBeAdded.Clear();
-            ResolveElements();
+            ResolveElementsByRef();
         }
 
-        private void ResolveElements()
+        private void ResolveElementsByRef()
         {
             for (int i = 0; i < Nodes.Count; i++)
             {
