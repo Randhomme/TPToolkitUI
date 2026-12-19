@@ -14,5 +14,11 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <Style TargetType="TextBox" BasedOn="{StaticResource TextBoxGlobalStyle}"/>
+    <Style TargetType="TextBox" BasedOn="{StaticResource TextBoxGlobalStyle}">
+        <Style.Setters>
+            <Setter Property="MinHeight" Value="25"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="2.5, 0"/>
+        </Style.Setters>
+    </Style>
 </ResourceDictionary>
