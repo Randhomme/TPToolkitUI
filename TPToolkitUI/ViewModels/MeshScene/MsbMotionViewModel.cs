@@ -3,11 +3,12 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using TPToolkitLib.MeshScene.Classes;
+using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.MeshScene
 {
-    public partial class MsbMotionViewModel : CustomObservableValidator
+    public partial class MsbMotionViewModel : CustomObservableValidator, ICopyable<MsbMotionViewModel>
     {
         public MsbMotion Model { get; }
 
@@ -129,6 +130,103 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public override string ToString()
         {
             return MsbElement?.Name ?? "None";
+        }
+
+        public MsbMotionViewModel Copy()
+        {
+            var model = new MsbMotion() { MsbElement = Model.MsbElement };
+            foreach (var msbKeyframe in Model.MsbChannel1)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel1.Add(copiedMsbKeyframe);
+            }
+            foreach (var msbKeyframe in Model.MsbChannel2)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel2.Add(copiedMsbKeyframe);
+            }
+            foreach (var msbKeyframe in Model.MsbChannel3)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel3.Add(copiedMsbKeyframe);
+            }
+            foreach (var msbKeyframe in Model.MsbChannel4)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel4.Add(copiedMsbKeyframe);
+            }
+            foreach (var msbKeyframe in Model.MsbChannel5)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel5.Add(copiedMsbKeyframe);
+            }
+            foreach (var msbKeyframe in Model.MsbChannel6)
+            {
+                var copiedMsbKeyframe = new MsbKeyframe()
+                {
+                    Bias = msbKeyframe.Bias,
+                    Continuity = msbKeyframe.Continuity,
+                    IncomingTangent = msbKeyframe.IncomingTangent,
+                    OutgoingTangent = msbKeyframe.OutgoingTangent,
+                    Smoothing = msbKeyframe.Smoothing,
+                    Tension = msbKeyframe.Tension,
+                    Time = msbKeyframe.Time,
+                    Value = msbKeyframe.Value,
+                };
+                model.MsbChannel6.Add(copiedMsbKeyframe);
+            }
+            var copy = new MsbMotionViewModel(model, AvailableElements);
+            return copy;
         }
     }
 }

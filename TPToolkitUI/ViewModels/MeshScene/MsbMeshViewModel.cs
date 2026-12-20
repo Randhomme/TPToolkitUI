@@ -1,15 +1,22 @@
-﻿using HelixToolkit.Wpf.SharpDX;
+﻿using HelixToolkit.SharpDX.Animations;
+using HelixToolkit.Wpf.SharpDX;
+using SharpGLTF.Schema2;
 using System.Windows.Data;
 using System.Windows.Media.Media3D;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Tools;
+using TPToolkitUI.Services;
 using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.MeshScene
 {
-    public class MsbMeshViewModel : MsbElementViewModel<MsbMesh>
+    public class MsbMeshViewModel : MsbElementViewModel<MsbMesh>, ICopyable<MsbMeshViewModel>
     {
+        private readonly IEnumerable<MsbNodeViewModel> nodes;
+        private readonly IEnumerable<MsbMeshViewModel> meshes;
+        private readonly IEnumerable<MsbBoneViewModel> bones;
+        private readonly IEnumerable<MsbAnimationViewModel> animations;
         private readonly HashSet<MsbElementViewModel> observedParents = [];
         private bool isSelected;
         private bool isLastSelected;
@@ -21,6 +28,10 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public MsbMeshViewModel(MsbMesh model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
         {
+            this.nodes = nodes;
+            this.meshes = meshes;
+            this.bones = bones;
+            this.animations = animations;
             Element3D = new GroupModel3D
             {
                 ItemsSource = new ObservableElement3DCollection(),
@@ -199,6 +210,26 @@ namespace TPToolkitUI.ViewModels.MeshScene
             {
                 new DialogService().DisplayWarning("Mesh 3D model", $"{ex.Message}");
             }
+        }
+
+        public MsbMeshViewModel Copy()
+        {
+            var model = new MsbMesh(Name)
+            {
+                Pivot = Model.Pivot,
+                Position = Model.Position,
+                Rotation = Model.Rotation,
+                Parent = Model.Parent
+            };
+            foreach (var attribute in Model.MsbAttributes)
+                model.MsbAttributes.Add(new MsbAttribute { AttributeName = attribute.AttributeName, DescriptorName = attribute.DescriptorName });
+
+            var copy = new MsbMeshViewModel(model, nodes, meshes, bones, animations, ParentCollection)
+            {
+                ParentElement = this.ParentElement,
+                HasParentElement = this.HasParentElement
+            };
+            return copy;
         }
     }
 }
