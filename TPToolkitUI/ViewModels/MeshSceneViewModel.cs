@@ -49,6 +49,8 @@ namespace TPToolkitUI.ViewModels
 
         public ObservableCollection<MsbNodeViewModel> SelectedNodes { get; } = [];
         public ObservableCollection<MsbMeshViewModel> SelectedMeshes { get; } = [];
+        public ObservableCollection<MsbBoneViewModel> SelectedBones { get; } = [];
+        public ObservableCollection<MsbAnimationViewModel> SelectedAnimations { get; } = [];
 
         public EffectsManager EffectsManager { get; }
         public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Camera { get; }
@@ -154,27 +156,96 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnPasteSelectedNodes()
         {
-            try
+            var copiedNodes = copyPasteService.Paste<MsbNodeViewModel>().ToList();
+            if (copiedNodes.Count == 0)
+                return;
+
+            SelectedNodes.Clear();
+            foreach (var pastedNode in copiedNodes)
             {
-                var copiedNodes = copyPasteService.Paste<MsbNodeViewModel>().ToList();
-                if (copiedNodes.Count == 0)
-                    return;
-
-                foreach (var pastedNode in copiedNodes)
-                {
-                    pastedNode.Name = GenerateName(pastedNode.Name, Nodes, Meshes, Bones, Animations);
-                    if (pastedNode.ParentElement != null)
-                        pastedNode.HasParentElement = msbElements.Contains(pastedNode.ParentElement);
-                    Nodes.Add(pastedNode);
-                }
-
-                SelectedNodes.Clear();
-                foreach (var pastedNode in copiedNodes)
-                    SelectedNodes.Add(pastedNode);
+                pastedNode.Name = GenerateName(pastedNode.Name, Nodes, Meshes, Bones, Animations);
+                if (pastedNode.ParentElement != null)
+                    pastedNode.HasParentElement = msbElements.Contains(pastedNode.ParentElement);
+                Nodes.Add(pastedNode);
+                SelectedNodes.Add(pastedNode);
             }
-            catch
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedMeshes()
+        {
+            copyPasteService.Copy(SelectedMeshes);
+        }
+
+        [RelayCommand]
+        private void OnPasteSelectedMeshes()
+        {
+            var copiedMeshes = copyPasteService.Paste<MsbMeshViewModel>().ToList();
+            if (copiedMeshes.Count == 0)
+                return;
+
+            SelectedMeshes.Clear();
+            foreach (var pastedMesh in copiedMeshes)
             {
-                dialogService.DisplayError("Nodes", "Fail to paste nodes");
+                if (pastedMesh.ParentElement != null)
+                    pastedMesh.HasParentElement = msbElements.Contains(pastedMesh.ParentElement);
+                Meshes.Add(pastedMesh);
+                SelectedMeshes.Add(pastedMesh);
+            }
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedBones()
+        {
+            copyPasteService.Copy(SelectedBones);
+        }
+
+        [RelayCommand]
+        private void OnPasteSelectedBones()
+        {
+            var copiedBones = copyPasteService.Paste<MsbBoneViewModel>().ToList();
+            if (copiedBones.Count == 0)
+                return;
+
+            SelectedBones.Clear();
+            foreach (var pastedBone in copiedBones)
+            {
+                pastedBone.Name = GenerateName(pastedBone.Name, Nodes, Meshes, Bones, Animations);
+                if (pastedBone.ParentElement != null)
+                    pastedBone.HasParentElement = msbElements.Contains(pastedBone.ParentElement);
+                Bones.Add(pastedBone);
+                SelectedBones.Add(pastedBone);
+            }
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedAnimations()
+        {
+            copyPasteService.Copy(SelectedAnimations);
+        }
+
+        [RelayCommand]
+        private void OnPasteSelectedAnimations()
+        {
+            var copiedAnimations = copyPasteService.Paste<MsbAnimationViewModel>().ToList();
+            if (copiedAnimations.Count == 0)
+                return;
+
+            SelectedAnimations.Clear();
+            foreach (var pastedAnimation in copiedAnimations)
+            {
+                pastedAnimation.Name = GenerateName(pastedAnimation.Name, Nodes, Meshes, Bones, Animations);
+
+                foreach (var msbMotion in pastedAnimation.MsbMotions)
+                {
+                    msbMotion.MsbElement = msbElements.FirstOrDefault((e) => msbMotion.Model.MsbElement == e.Model);
+                    if (msbMotion.MsbElement != null && !msbElements.Contains(msbMotion.MsbElement))
+                    {
+                        msbMotion.MsbElement = null;
+                    }
+                }
+                Animations.Add(pastedAnimation);
+                SelectedAnimations.Add(pastedAnimation);
             }
         }
 
@@ -716,3 +787,5 @@ namespace TPToolkitUI.ViewModels
         }
     }
 }
+
+
