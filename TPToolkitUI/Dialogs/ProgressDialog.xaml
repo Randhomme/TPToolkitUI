@@ -16,7 +16,7 @@
             <Label x:Name="ProgressLabel" Margin="-5,0,0,0" Content="{Binding CurrentOperation}" DockPanel.Dock="Top"/>
             <ProgressBar x:Name="ProgressBar" DockPanel.Dock="Top" IsIndeterminate="{Binding IsWorkOnGoing}" Height="20" Value="100"/>
             <Label Content="Warnings / Errors" Margin="-5,10,0,0" DockPanel.Dock="Top"/>
-            <TextBox x:Name="LogsTextBox" Text="{Binding Logs}" IsReadOnly="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+            <TextBox x:Name="LogsTextBox" VerticalContentAlignment="Top" Text="{Binding Logs}" IsReadOnly="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
         </DockPanel>
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
             <Button Content="Close" MinWidth="85" Click="SaveButton_Click" IsEnabled="{Binding IsWorkDone}" IsDefault="True" IsCancel="True"/>
