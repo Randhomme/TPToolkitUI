@@ -5,6 +5,7 @@ using HelixToolkit.Wpf.SharpDX;
 using System.IO;
 using TPToolkitLib.Mesh.Classes;
 using TPToolkitLib.Tools;
+using TPToolkitLib.Utils;
 
 namespace TPToolkitUI.Utils
 {
@@ -108,12 +109,13 @@ namespace TPToolkitUI.Utils
                         $"Texture '{mdbMaterial.TextureName}' was not found at '{texturePath}'.",
                         texturePath);
                 }
-                diffuseMap = new TextureModel(texturePath);
+                var pngBytes = DDSUtils.ConvertDdsToPngBytes(texturePath);
+                diffuseMap = new TextureModel(new MemoryStream(pngBytes), true);
             }
 
             return new DiffuseMaterial()
             {
-                DiffuseColor = new(1f, 1f, 1f, 1.5f),
+                DiffuseColor = new(1f, 1f, 1f, 1f),
                 DiffuseMap = diffuseMap ?? WhiteTexture,
             };
         }
