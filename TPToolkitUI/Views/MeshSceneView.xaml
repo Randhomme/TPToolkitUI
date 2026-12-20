@@ -73,7 +73,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Meshes}" SelectedItem="{Binding SelectedMesh}" SelectedItems="{Binding SelectedMeshes}" AddCommand="{Binding AddMsbMeshCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Meshes}" SelectedItem="{Binding SelectedMesh}" SelectedItems="{Binding SelectedMeshes}" AddCommand="{Binding AddMsbMeshCommand}" CopyCommand="{Binding CopySelectedMeshesCommand}" PasteCommand="{Binding PasteSelectedMeshesCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedMesh}"/>
                                     </GroupBox>
@@ -85,7 +85,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Bones}" SelectedItem="{Binding SelectedBone}" AddCommand="{Binding AddMsbBoneCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Bones}" SelectedItem="{Binding SelectedBone}" SelectedItems="{Binding SelectedBones}" AddCommand="{Binding AddMsbBoneCommand}" CopyCommand="{Binding CopySelectedBonesCommand}" PasteCommand="{Binding PasteSelectedBonesCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedBone}"/>
                                     </GroupBox>
@@ -97,7 +97,7 @@
                                         <RowDefinition/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Animations}" SelectedItem="{Binding SelectedAnimation}" AddCommand="{Binding AddMsbAnimationCommand}"/>
+                                    <controls:CollectionEditorControl Margin="3" GridOnlyMode="True" ItemsSource="{Binding Animations}" SelectedItem="{Binding SelectedAnimation}" SelectedItems="{Binding SelectedAnimations}" AddCommand="{Binding AddMsbAnimationCommand}" CopyCommand="{Binding CopySelectedAnimationsCommand}" PasteCommand="{Binding PasteSelectedAnimationsCommand}"/>
                                     <GroupBox Grid.Row="1" Header="Properties">
                                         <ContentControl Content="{Binding SelectedAnimation}"/>
                                     </GroupBox>
