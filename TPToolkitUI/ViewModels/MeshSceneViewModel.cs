@@ -10,7 +10,6 @@ using System.Windows.Media.Media3D;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.Tools;
 using TPToolkitUI.Services;
-using TPToolkitUI.Services.Implementations;
 using TPToolkitUI.Utils;
 using TPToolkitUI.ViewModels.MeshScene;
 
@@ -56,10 +55,10 @@ namespace TPToolkitUI.ViewModels
         public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Camera { get; }
         public ObservableElement3DCollection Meshes3D { get; } = new();
 
-        public MeshSceneViewModel(IDialogService dialogService, AppSettings settings)
+        public MeshSceneViewModel(IDialogService dialogService, ICopyPasteService copyPasteService, AppSettings settings)
         {
-            copyPasteService = new CopyPasteService();
             this.dialogService = dialogService;
+            this.copyPasteService = copyPasteService;
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;

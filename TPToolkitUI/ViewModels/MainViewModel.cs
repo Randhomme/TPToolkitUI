@@ -12,6 +12,7 @@ namespace TPToolkitUI.ViewModels
     public partial class MainViewModel : ObservableObject
     {
         private readonly IDialogService dialogService;
+        private readonly ICopyPasteService copyPasteService;
         public AppSettings Settings { get; private set; } = new();
         public MeshViewModel MeshViewModel { get; }
         public MeshSceneViewModel MeshSceneViewModel { get; }
@@ -21,8 +22,9 @@ namespace TPToolkitUI.ViewModels
         public MainViewModel()
         {
             dialogService = new DialogService();
+            copyPasteService = new CopyPasteService();
             MeshViewModel = new(dialogService, Settings);
-            MeshSceneViewModel = new(dialogService, Settings);
+            MeshSceneViewModel = new(dialogService, copyPasteService, Settings);
             WorldObjectViewModel = new(dialogService, Settings);
             StringsViewModel = new(dialogService, Settings);
         }
