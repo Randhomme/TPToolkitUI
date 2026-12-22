@@ -1,10 +1,11 @@
 ﻿using TPToolkitLib.MeshScene.Classes;
 using TPToolkitUI.CustomAttributes;
+using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.MeshScene
 {
-    public class MsbKeyframeViewModel : CustomObservableValidator
+    public class MsbKeyframeViewModel : CustomObservableValidator, ICopyable<MsbKeyframeViewModel>
     {
         public MsbKeyframe Model { get; }
 
@@ -67,6 +68,22 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public MsbKeyframeViewModel(MsbKeyframe model)
         {
             Model = model;
+        }
+
+        public MsbKeyframeViewModel Copy()
+        {
+            var model = new MsbKeyframe()
+            {
+                Bias = Model.Bias,
+                Continuity = Model.Continuity,
+                IncomingTangent = Model.IncomingTangent,
+                OutgoingTangent = Model.OutgoingTangent,
+                Smoothing = Model.Smoothing,
+                Tension = Model.Tension,
+                Time = Model.Time,
+                Value = Model.Value,
+            };
+            return new(model);
         }
 
         public override string ToString()

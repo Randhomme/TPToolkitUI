@@ -10,6 +10,8 @@ namespace TPToolkitUI.ViewModels.MeshScene
 {
     public partial class MsbMotionViewModel : CustomObservableValidator, ICopyable<MsbMotionViewModel>
     {
+        private readonly ICopyPasteService copyPasteService;
+
         public MsbMotion Model { get; }
 
         [ObservableProperty]
@@ -21,11 +23,18 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public ObservableCollection<MsbKeyframeViewModel> Channel4 { get; } = [];
         public ObservableCollection<MsbKeyframeViewModel> Channel5 { get; } = [];
         public ObservableCollection<MsbKeyframeViewModel> Channel6 { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel1Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel2Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel3Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel4Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel5Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel6Keyframes { get; } = [];
 
         public CompositeObservableCollection<MsbElementViewModel> AvailableElements { get; }
 
-        public MsbMotionViewModel(MsbMotion model, CompositeObservableCollection<MsbElementViewModel> availableElements)
+        public MsbMotionViewModel(ICopyPasteService copyPasteService, MsbMotion model, CompositeObservableCollection<MsbElementViewModel> availableElements)
         {
+            this.copyPasteService = copyPasteService;
             Model = model;
             AvailableElements = availableElements;
             PopulateChannels(model);
@@ -71,6 +80,127 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private void OnAddChannel6Keyframe()
         {
             Channel6.Add(new(new()));
+        }
+
+        [RelayCommand]
+        private void OnCopyChannel1SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel1Keyframes);
+        }
+        [RelayCommand]
+        private void OnCopyChannel2SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel2Keyframes);
+        }
+        [RelayCommand]
+        private void OnCopyChannel3SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel3Keyframes);
+        }
+        [RelayCommand]
+        private void OnCopyChannel4SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel4Keyframes);
+        }
+        [RelayCommand]
+        private void OnCopyChannel5SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel5Keyframes);
+        }
+        [RelayCommand]
+        private void OnCopyChannel6SelectedKeyframes()
+        {
+            copyPasteService.Copy(SelectedChannel6Keyframes);
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel1SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel1Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel1.Add(pastedKeyframe);
+                SelectedChannel1Keyframes.Add(pastedKeyframe);
+            }
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel2SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel2Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel2.Add(pastedKeyframe);
+                SelectedChannel2Keyframes.Add(pastedKeyframe);
+            }
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel3SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel3Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel3.Add(pastedKeyframe);
+                SelectedChannel3Keyframes.Add(pastedKeyframe);
+            }
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel4SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel4Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel4.Add(pastedKeyframe);
+                SelectedChannel4Keyframes.Add(pastedKeyframe);
+            }
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel5SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel5Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel5.Add(pastedKeyframe);
+                SelectedChannel5Keyframes.Add(pastedKeyframe);
+            }
+        }
+
+        [RelayCommand]
+        private void OnPasteChannel6SelectedKeyframes()
+        {
+            var copiedKeyframes = copyPasteService.Paste<MsbKeyframeViewModel>().ToList();
+            if (copiedKeyframes.Count == 0)
+                return;
+
+            SelectedChannel6Keyframes.Clear();
+            foreach (var pastedKeyframe in copiedKeyframes)
+            {
+                Channel6.Add(pastedKeyframe);
+                SelectedChannel6Keyframes.Add(pastedKeyframe);
+            }
         }
 
         private void PopulateChannels(MsbMotion model)
@@ -225,8 +355,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 };
                 model.MsbChannel6.Add(copiedMsbKeyframe);
             }
-            var copy = new MsbMotionViewModel(model, AvailableElements);
-            return copy;
+            return new(copyPasteService, model, AvailableElements);
         }
     }
 }
