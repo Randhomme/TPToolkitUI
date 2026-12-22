@@ -143,7 +143,7 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Animations.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+                Animations.Add(new(copyPasteService, new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
@@ -745,7 +745,7 @@ namespace TPToolkitUI.ViewModels
             for (int i = 0; i < msbAnimationsToBeAdded.Count; i++)
             {
                 var msbAnimation = msbAnimationsToBeAdded[i];
-                Animations.Add(new(msbAnimation, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbAnimation.Name, Nodes, Meshes, Bones, Animations) });
+                Animations.Add(new(copyPasteService, msbAnimation, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbAnimation.Name, Nodes, Meshes, Bones, Animations) });
             }
             msbNodesToBeAdded.Clear();
             msbMeshesToBeAdded.Clear();

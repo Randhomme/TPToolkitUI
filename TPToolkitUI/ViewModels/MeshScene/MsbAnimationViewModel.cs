@@ -11,6 +11,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
 {
     public partial class MsbAnimationViewModel : MsbNamedElementViewModel<MsbAnimation>, ICopyable<MsbAnimationViewModel>
     {
+        private readonly ICopyPasteService copyPasteService;
         private readonly IEnumerable<MsbNodeViewModel> nodes;
         private readonly IEnumerable<MsbMeshViewModel> meshes;
         private readonly IEnumerable<MsbBoneViewModel> bones;
@@ -26,8 +27,9 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public ObservableCollection<MsbMotionViewModel> MsbMotions { get; } = [];
 
-        public MsbAnimationViewModel(MsbAnimation model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> availableElements) : base(model, nodes, meshes, bones, animations)
+        public MsbAnimationViewModel(ICopyPasteService copyPasteService, MsbAnimation model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> availableElements) : base(model, nodes, meshes, bones, animations)
         {
+            this.copyPasteService = copyPasteService;
             this.nodes = nodes;
             this.meshes = meshes;
             this.bones = bones;
@@ -40,7 +42,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
         [RelayCommand]
         private void OnAddMsbMotion()
         {
-            MsbMotions.Add(new(new(), availableElements));
+            MsbMotions.Add(new(copyPasteService, new(), availableElements));
         }
 
         [RelayCommand]
@@ -54,7 +56,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
         {
             for (int i = 0; i < model.MsbMotions.Count; i++)
             {
-                MsbMotions.Add(new(model.MsbMotions[i], availableElements));
+                MsbMotions.Add(new(copyPasteService, model.MsbMotions[i], availableElements));
             }
         }
 
@@ -197,7 +199,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 }
                 model.MsbMotions.Add(copiedMsbMotion);
             }
-            var copy = new MsbAnimationViewModel(model, nodes, meshes, bones, animations, availableElements);
+            var copy = new MsbAnimationViewModel(copyPasteService, model, nodes, meshes, bones, animations, availableElements);
             return copy;
         }
     }
