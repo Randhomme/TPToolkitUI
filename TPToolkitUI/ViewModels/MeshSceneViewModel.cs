@@ -31,10 +31,9 @@ namespace TPToolkitUI.ViewModels
         public ObservableCollection<MsbAnimationViewModel> Animations { get; } = [];
         private readonly CompositeObservableCollection<MsbElementViewModel> msbElements;
         private readonly List<MsbElementViewModel> selectionOrder = [];
-        private readonly HashSet<MsbNodeViewModel> selectedNodeItems = [];
-        private readonly HashSet<MsbMeshViewModel> selectedMeshItems = [];
-        private HashSet<MsbNodeViewModel> highlightedNodeItems = [];
-        private HashSet<MsbMeshViewModel> highlightedMeshItems = [];
+        private readonly HashSet<MsbElementViewModel> selectedElementItems = [];
+        private readonly HashSet<MsbAnimationViewModel> activeAnimations = [];
+        private HashSet<MsbElementViewModel> highlightedElementItems = [];
         private bool isUpdatingSelection;
 
         [ObservableProperty]
@@ -322,13 +321,13 @@ namespace TPToolkitUI.ViewModels
             {
                 if (selectedItems == SelectedNodes)
                 {
-                    selectedNodeItems.Clear();
+                    selectedElementItems.RemoveWhere(item => item is MsbNodeViewModel);
                     if (SelectedNode != null && !selectedItems.Contains(SelectedNode))
                         SetPrimarySelection(null, SelectedMesh);
                 }
                 else
                 {
-                    selectedMeshItems.Clear();
+                    selectedElementItems.RemoveWhere(item => item is MsbMeshViewModel);
                     if (SelectedMesh != null && !selectedItems.Contains(SelectedMesh))
                         SetPrimarySelection(SelectedNode, null);
                 }
@@ -398,18 +397,13 @@ namespace TPToolkitUI.ViewModels
 
         private void AddToSelectedItems(MsbElementViewModel item)
         {
-            if (item is MsbNodeViewModel node)
-                selectedNodeItems.Add(node);
-            else if (item is MsbMeshViewModel mesh)
-                selectedMeshItems.Add(mesh);
+            if (item is MsbNodeViewModel or MsbMeshViewModel)
+                selectedElementItems.Add(item);
         }
 
         private void RemoveFromSelectedItems(MsbElementViewModel item)
         {
-            if (item is MsbNodeViewModel node)
-                selectedNodeItems.Remove(node);
-            else if (item is MsbMeshViewModel mesh)
-                selectedMeshItems.Remove(mesh);
+            selectedElementItems.Remove(item);
         }
 
         private void MarkAsLastSelected(MsbElementViewModel item)
@@ -421,8 +415,7 @@ namespace TPToolkitUI.ViewModels
         private bool IsSelected(MsbElementViewModel item)
         {
             return ReferenceEquals(item, SelectedNode) || ReferenceEquals(item, SelectedMesh)
-                || (item is MsbNodeViewModel node && selectedNodeItems.Contains(node))
-                || (item is MsbMeshViewModel mesh && selectedMeshItems.Contains(mesh));
+                || selectedElementItems.Contains(item);
         }
 
         public void SelectFromViewport(object? modelHit, bool extendSelection)
@@ -501,10 +494,9 @@ namespace TPToolkitUI.ViewModels
                     SelectedMeshes.Add(mesh);
                 SelectedNode = lastSelectedNode;
                 SelectedMesh = lastSelectedMesh;
-                selectedNodeItems.Clear();
-                selectedMeshItems.Clear();
-                selectedNodeItems.UnionWith(selectedNodes);
-                selectedMeshItems.UnionWith(selectedMeshes);
+                selectedElementItems.Clear();
+                selectedElementItems.UnionWith(selectedNodes);
+                selectedElementItems.UnionWith(selectedMeshes);
                 selectionOrder.Clear();
                 selectionOrder.AddRange(selection);
             }
@@ -555,20 +547,29 @@ namespace TPToolkitUI.ViewModels
                     lastSelectedMesh = mesh;
                 }
             }
-            var currentNodeItems = new HashSet<MsbNodeViewModel>(selectedNodeItems);
-            var currentMeshItems = new HashSet<MsbMeshViewModel>(selectedMeshItems);
+            var currentSelectedItems = new HashSet<MsbElementViewModel>(selectedElementItems);
             if (SelectedNode != null)
-                currentNodeItems.Add(SelectedNode);
+                currentSelectedItems.Add(SelectedNode);
             if (SelectedMesh != null)
-                currentMeshItems.Add(SelectedMesh);
+                currentSelectedItems.Add(SelectedMesh);
 
-            foreach (var node in highlightedNodeItems.Concat(currentNodeItems).Distinct())
-                node.SetSelectionState(currentNodeItems.Contains(node), ReferenceEquals(node, lastSelectedNode));
-            foreach (var mesh in highlightedMeshItems.Concat(currentMeshItems).Distinct())
-                mesh.SetSelectionState(currentMeshItems.Contains(mesh), ReferenceEquals(mesh, lastSelectedMesh));
+            foreach (var item in highlightedElementItems)
+                SetSelectionState(item, currentSelectedItems.Contains(item), lastSelectedNode, lastSelectedMesh);
+            foreach (var item in currentSelectedItems)
+            {
+                if (!highlightedElementItems.Contains(item))
+                    SetSelectionState(item, true, lastSelectedNode, lastSelectedMesh);
+            }
 
-            highlightedNodeItems = currentNodeItems;
-            highlightedMeshItems = currentMeshItems;
+            highlightedElementItems = currentSelectedItems;
+        }
+
+        private static void SetSelectionState(MsbElementViewModel item, bool isSelected, MsbNodeViewModel? lastSelectedNode, MsbMeshViewModel? lastSelectedMesh)
+        {
+            if (item is MsbNodeViewModel node)
+                node.SetSelectionState(isSelected, ReferenceEquals(node, lastSelectedNode));
+            else if (item is MsbMeshViewModel mesh)
+                mesh.SetSelectionState(isSelected, ReferenceEquals(mesh, lastSelectedMesh));
         }
 
         private void Nodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
