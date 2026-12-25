@@ -17,8 +17,8 @@ namespace TPToolkitUI.ViewModels
 {
     public partial class MeshSceneViewModel : ObservableObject
     {
-        private readonly IDialogService dialogService;
         private readonly ICopyPasteService copyPasteService;
+        private readonly IDialogService dialogService;
         private readonly AppSettings settings;
         private IList<MsbNode> msbNodesToBeAdded = [];
         private IList<MsbMesh> msbMeshesToBeAdded = [];
@@ -55,11 +55,11 @@ namespace TPToolkitUI.ViewModels
         public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Camera { get; }
         public ObservableElement3DCollection Meshes3D { get; } = new();
 
-        public MeshSceneViewModel(IDialogService dialogService, ICopyPasteService copyPasteService, AppSettings settings)
+        public MeshSceneViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, AppSettings settings)
         {
-            this.dialogService = dialogService;
             this.copyPasteService = copyPasteService;
             this.copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
+            this.dialogService = dialogService;
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
