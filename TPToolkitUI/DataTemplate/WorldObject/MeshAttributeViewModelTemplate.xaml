@@ -17,7 +17,7 @@
                     <ColumnDefinition Width="auto"/>
                     <ColumnDefinition Width="2*" MinWidth="200"/>
                 </Grid.ColumnDefinitions>
-                <controls:CollectionEditorControl GridOnlyMode="True" ItemsSource="{Binding MeshSubAttributes}" SelectedItem="{Binding SelectedMeshSubAttribute}" SelectedIndex="{Binding SelectedMeshSubAttributeIndex}" AddCommand="{Binding AddMeshSubAttributeCommand}"/>
+                <controls:CollectionEditorControl GridOnlyMode="True" ItemsSource="{Binding MeshSubAttributes}" SelectedItem="{Binding SelectedMeshSubAttribute}" SelectedIndex="{Binding SelectedMeshSubAttributeIndex}" SelectedItems="{Binding SelectedMeshSubAttributes}" AddCommand="{Binding AddMeshSubAttributeCommand}" CopyCommand="{Binding CopySelectedMeshSubAttributesCommand}" PasteCommand="{Binding PasteSelectedMeshSubAttributesCommand}"/>
                 <GridSplitter Grid.Column="1" Margin="5,0,0,0" Width="5" ShowsPreview="True" ResizeBehavior="PreviousAndNext"/>
                 <ScrollViewer Grid.Column="2" Visibility="{c:Binding 'SelectedMeshSubAttribute != null'}">
                     <DockPanel Margin="5">
@@ -110,7 +110,7 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Destruct fx">
-                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding DestructFxs}" AddCommand="{Binding AddDestructFxCommand}"/>
+                <controls:CollectionEditorControl Margin="3" ItemsSource="{Binding DestructFxs}" SelectedItems="{Binding SelectedDestructFxs}" AddCommand="{Binding AddDestructFxCommand}" CopyCommand="{Binding CopySelectedDestructFxsCommand}" PasteCommand="{Binding PasteSelectedDestructFxsCommand}"/>
             </TabItem>
         </TabControl>
     </DataTemplate>

@@ -13,7 +13,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 {
     public partial class RenderEntityFactoryViewModel : RenderEntityDefinitionViewModel<RenderEntityFactory>
     {
+        private readonly ICopyPasteService copyPasteService;
         private readonly IDialogService dialogService;
+        private readonly HashSet<MeshAttributeViewModel> meshAttributes = [];
+        private bool isActive;
 
         public bool Distant
         {
@@ -44,6 +47,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         }
 
         public ObservableCollection<MeshAttributeViewModel> MeshAttributes { get; }
+        public IList<MeshAttributeViewModel> SelectedMeshAttributes { get; } = [];
 
         [Float]
         public string RotationSpeed
@@ -54,10 +58,12 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 
         public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
 
-        public RenderEntityFactoryViewModel(IDialogService dialogService, RenderEntityFactory model) : base(model)
+        public RenderEntityFactoryViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, RenderEntityFactory model) : base(model)
         {
+            this.copyPasteService = copyPasteService;
             this.dialogService = dialogService;
-            MeshAttributes = new(model.MeshAttributes.Select((meshAttribute) => new MeshAttributeViewModel(meshAttribute, MeshScene)));
+            MeshAttributes = new(model.MeshAttributes.Select((meshAttribute) => new MeshAttributeViewModel(copyPasteService, meshAttribute, MeshScene)));
+            meshAttributes.UnionWith(MeshAttributes);
             MeshAttributes.CollectionChanged += MeshAttributes_CollectionChanged;
         }
 
@@ -99,7 +105,28 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         [RelayCommand]
         private void OnAddMeshAttribute()
         {
-            MeshAttributes.Add(new(new(string.Empty), MeshScene));
+            MeshAttributes.Add(new(copyPasteService, new(string.Empty), MeshScene));
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedMeshAttributes()
+        {
+            copyPasteService.Copy(SelectedMeshAttributes);
+        }
+
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedMeshAttributes))]
+        private void OnPasteSelectedMeshAttributes()
+        {
+            var copiedMeshAttributes = copyPasteService.Paste<MeshAttributeViewModel>().ToArray();
+            if (copiedMeshAttributes.Length == 0)
+                return;
+
+            SelectedMeshAttributes.Clear();
+            foreach (var meshAttribute in copiedMeshAttributes)
+            {
+                MeshAttributes.Add(meshAttribute);
+                SelectedMeshAttributes.Add(meshAttribute);
+            }
         }
 
         [RelayCommand]
@@ -119,7 +146,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                             var msbAttribute = node.MsbAttributes[j];
                             meshAttribute.MeshSubAttributes.Add(GetMeshSubAttributeFromMsbAttribute(msbAttribute));
                         }
-                        MeshAttributes.Add(new(meshAttribute, MeshScene));
+                        MeshAttributes.Add(new(copyPasteService, meshAttribute, MeshScene));
                     }
                 }
                 for (int i = 0; i < MeshScene.MsbMeshes.Count; i++)
@@ -133,7 +160,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                             var msbAttribute = mesh.MsbAttributes[j];
                             meshAttribute.MeshSubAttributes.Add(GetMeshSubAttributeFromMsbAttribute(msbAttribute));
                         }
-                        MeshAttributes.Add(new(meshAttribute, MeshScene));
+                        MeshAttributes.Add(new(copyPasteService, meshAttribute, MeshScene));
                     }
                 }
             }
@@ -166,6 +193,36 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             return meshSubAttribute;
         }
 
+        internal void Activate()
+        {
+            if (isActive)
+                return;
+
+            copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
+            isActive = true;
+            CopyPasteService_ClipboardChanged(this, EventArgs.Empty);
+            foreach (var meshAttribute in meshAttributes)
+                meshAttribute.Activate();
+        }
+
+        internal void Deactivate()
+        {
+            if (!isActive)
+                return;
+
+            copyPasteService.ClipboardChanged -= CopyPasteService_ClipboardChanged;
+            isActive = false;
+            foreach (var meshAttribute in meshAttributes)
+                meshAttribute.Deactivate();
+        }
+
+        private bool CanPasteSelectedMeshAttributes() => copyPasteService.CanPaste<MeshAttributeViewModel>();
+
+        private void CopyPasteService_ClipboardChanged(object? sender, EventArgs e)
+        {
+            PasteSelectedMeshAttributesCommand.NotifyCanExecuteChanged();
+        }
+
         private void MeshAttributes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             switch (e.Action)
@@ -174,19 +231,34 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                     for (int i = 0; i < e.NewItems.Count; i++)
                     {
                         var newItem = (MeshAttributeViewModel)e.NewItems[i];
+                        meshAttributes.Add(newItem);
+                        if (isActive)
+                            newItem.Activate();
                         Model.MeshAttributes.Insert(e.NewStartingIndex + i, newItem.Model);
                     }
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
                     for (int i = 0; i < e.OldItems.Count; i++)
+                    {
+                        var oldItem = (MeshAttributeViewModel)e.OldItems[i];
+                        oldItem.Deactivate();
+                        meshAttributes.Remove(oldItem);
                         Model.MeshAttributes.RemoveAt(e.OldStartingIndex);
+                    }
                     break;
 
                 case NotifyCollectionChangedAction.Replace:
                     for (int i = 0; i < e.NewItems.Count; i++)
                     {
+                        var oldItem = (MeshAttributeViewModel)e.OldItems[i];
+                        oldItem.Deactivate();
+                        meshAttributes.Remove(oldItem);
+
                         var item = (MeshAttributeViewModel)e.NewItems[i];
+                        meshAttributes.Add(item);
+                        if (isActive)
+                            item.Activate();
                         Model.MeshAttributes[e.NewStartingIndex + i] = item.Model;
                     }
                     break;
@@ -199,6 +271,9 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                     break;
 
                 case NotifyCollectionChangedAction.Reset:
+                    foreach (var meshAttribute in meshAttributes)
+                        meshAttribute.Deactivate();
+                    meshAttributes.Clear();
                     Model.MeshAttributes.Clear();
                     break;
             }

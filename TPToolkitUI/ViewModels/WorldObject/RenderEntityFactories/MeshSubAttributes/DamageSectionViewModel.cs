@@ -6,13 +6,16 @@ using System.Windows.Data;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.CustomAttributes;
+using TPToolkitUI.Services;
 using TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes.DamageSection;
 
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes
 {
     public partial class DamageSectionViewModel : MeshSubAttributePropertiesBaseViewModel<TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection>
     {
+        private readonly ICopyPasteService copyPasteService;
         private MsbScene meshScene;
+        private bool isActive;
 
         public bool VitalToShip
         {
@@ -84,12 +87,14 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         public ObservableCollection<AdjacentElementViewModel> AdjacentElements { get; } = [];
 
         public ObservableCollection<DestructFxViewModel> DestructFxs { get; }
+        public IList<DestructFxViewModel> SelectedDestructFxs { get; } = [];
 
         public IEnumerable<string> Effects { get => AppSettings.Effects; }
         public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
 
-        public DamageSectionViewModel(TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection model, MsbScene meshScene) : base(model)
+        public DamageSectionViewModel(ICopyPasteService copyPasteService, TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection model, MsbScene meshScene) : base(model)
         {
+            this.copyPasteService = copyPasteService;
             this.meshScene = meshScene;
             foreach (Critical critical in (Critical[])Enum.GetValues(typeof(Critical)))
             {
@@ -122,6 +127,53 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         private void OnAddDestructFx()
         {
             DestructFxs.Add(new(new()));
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedDestructFxs()
+        {
+            copyPasteService.Copy(SelectedDestructFxs);
+        }
+
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedDestructFxs))]
+        private void OnPasteSelectedDestructFxs()
+        {
+            var copiedDestructFxs = copyPasteService.Paste<DestructFxViewModel>().ToArray();
+            if (copiedDestructFxs.Length == 0)
+                return;
+
+            SelectedDestructFxs.Clear();
+            foreach (var destructFx in copiedDestructFxs)
+            {
+                DestructFxs.Add(destructFx);
+                SelectedDestructFxs.Add(destructFx);
+            }
+        }
+
+        internal void Activate()
+        {
+            if (isActive)
+                return;
+
+            copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
+            isActive = true;
+            CopyPasteService_ClipboardChanged(this, EventArgs.Empty);
+        }
+
+        internal void Deactivate()
+        {
+            if (!isActive)
+                return;
+
+            copyPasteService.ClipboardChanged -= CopyPasteService_ClipboardChanged;
+            isActive = false;
+        }
+
+        private bool CanPasteSelectedDestructFxs() => copyPasteService.CanPaste<DestructFxViewModel>();
+
+        private void CopyPasteService_ClipboardChanged(object? sender, EventArgs e)
+        {
+            PasteSelectedDestructFxsCommand.NotifyCanExecuteChanged();
         }
 
         partial void OnHasDebrisMeshSceneChanged(bool value)
@@ -218,7 +270,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
                 model.Criticals.Add(item);
             foreach (var item in Model.DestructFxs)
                 model.DestructFxs.Add(item);
-            return new DamageSectionViewModel(model, meshScene);
+            return new DamageSectionViewModel(copyPasteService, model, meshScene);
         }
     }
 }
