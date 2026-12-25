@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses;
+using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 using TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes;
@@ -319,9 +320,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             {
                 Mesh = Model.Mesh,
             };
-            foreach (var item in Model.MeshSubAttributes)
-                model.MeshSubAttributes.Add(item);
-            return new MeshAttributeViewModel(copyPasteService, model, meshScene);
+            var copy = new MeshAttributeViewModel(copyPasteService, model, meshScene);
+            foreach (var item in MeshSubAttributes)
+                copy.MeshSubAttributes.Add(item.Copy());
+            return copy;
         }
 
         public override string ToString()
