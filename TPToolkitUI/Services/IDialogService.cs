@@ -137,8 +137,11 @@ namespace TPToolkitUI.Services
         /// <summary>
         /// Display the collection editor window for a specified collection.
         /// </summary>
-        /// <param name="collection">The collection to modify.</param>
-        /// <param name="addCommand">The command to add objects to the collection. The default is null for no command.</param>
-        public void DisplayCollectionEditor(IEnumerable<object> collection, ICommand? addCommand = null);
+        /// <param name="collection">The collection to manipulate.</param>
+        /// <param name="selectedItems">The list to use for selected items (optional).</param>
+        /// <param name="addCommand">The command to add objects to the collection (optional).</param>
+        /// <param name="copyCommand">The command to copy objects from the collection (optional).</param>
+        /// <param name="pasteCommand">The command to paste objects in the collection (optional).</param>
+        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, IList<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null);
     }
 }

@@ -173,9 +173,9 @@ namespace TPToolkitUI.Services.Implementations
                 return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Error) == MessageBoxResult.Yes;
         }
 
-        public void DisplayCollectionEditor(IEnumerable<object> collection, ICommand? addCommand = null)
+        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, IList<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null)
         {
-            new CollectionEditorDialog(owner) { DataContext = new CollectionEditorViewModel(collection, addCommand) }.ShowDialog();
+            new CollectionEditorDialog(owner) { DataContext = new CollectionEditorViewModel<T>(collection, selectedItems, addCommand, copyCommand, pasteCommand) }.ShowDialog();
         }
     }
 }
