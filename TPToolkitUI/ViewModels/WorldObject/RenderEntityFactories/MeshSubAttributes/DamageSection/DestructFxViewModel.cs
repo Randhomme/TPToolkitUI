@@ -2,11 +2,12 @@
 using System.Windows.Data;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
 using TPToolkitUI.CustomAttributes;
+using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes.DamageSection
 {
-    public partial class DestructFxViewModel(DestructFx model) : CustomObservableValidator
+    public partial class DestructFxViewModel(DestructFx model) : CustomObservableValidator, ICopyable<DestructFxViewModel>
     {
         [ObservableProperty]
         public partial bool HasEffect { get; set; } = !model.Effect.Equals("none");
@@ -66,6 +67,20 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             else
                 Effect = "none";
 
+        }
+
+        public DestructFxViewModel Copy()
+        {
+            var model = new DestructFx()
+            {
+                Effect = Model.Effect,
+                Time = Model.Time,
+                Value = Model.Value,
+                X = Model.X,
+                Y = Model.Y,
+                Z = Model.Z,
+            };
+            return new DestructFxViewModel(model);
         }
 
         public override string ToString()
