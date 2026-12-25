@@ -1,13 +1,13 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using TPToolkitLib.MeshScene.Classes;
+﻿using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses;
 using TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes;
+using TPToolkitUI.Services;
 using TPToolkitUI.Utils;
 using TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes;
 
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
 {
-    public partial class MeshSubAttributeViewModel(MeshSubAttribute model) : CustomObservableValidator
+    public abstract partial class MeshSubAttributeViewModel(MeshSubAttribute model) : CustomObservableValidator, ICopyable<MeshSubAttributeViewModel>
     {
         public MeshSubAttribute Model { get; private set; } = model;
 
@@ -52,6 +52,8 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                 _ => new BoardingEffectPointViewModel(new()),
             };
         }
+
+        public abstract MeshSubAttributeViewModel Copy();
     }
 
     public abstract class MeshSubAttributePropertiesBaseViewModel<T>(T model) : MeshSubAttributeViewModel(model) where T : MeshSubAttribute

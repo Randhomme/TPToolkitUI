@@ -7,5 +7,11 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         public BoardingEffectPointViewModel(BoardingEffectPoint model) : base(model)
         {
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new BoardingEffectPoint() { DescriptorName = Model.DescriptorName };
+            return new BoardingEffectPointViewModel(model);
+        }
     }
 }

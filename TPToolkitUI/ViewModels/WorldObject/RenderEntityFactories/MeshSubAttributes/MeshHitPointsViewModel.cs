@@ -9,5 +9,16 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             get => Model.AssociationName;
             set => SetAndValidateProperty(Model.AssociationName, value, Model, (m, s) => m.AssociationName = s);
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new MeshHitPoints()
+            {
+                AssociationName = Model.AssociationName,
+                DescriptorName = Model.DescriptorName,
+                WorldObject = Model.WorldObject,
+            };
+            return new MeshHitPointsViewModel(model);
+        }
     }
 }

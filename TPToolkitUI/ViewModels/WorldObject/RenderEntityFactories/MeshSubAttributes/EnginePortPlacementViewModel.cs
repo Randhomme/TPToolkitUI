@@ -19,5 +19,15 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             CollectionViewSource.GetDefaultView(Effects).Refresh();
             EffectName = Effects.FirstOrDefault((s) => s.Equals(effectName, StringComparison.OrdinalIgnoreCase)) ?? string.Empty;
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new EnginePortPlacement()
+            {
+                DescriptorName = Model.DescriptorName,
+                EffectName = Model.EffectName,
+            };
+            return new EnginePortPlacementViewModel(model);
+        }
     }
 }

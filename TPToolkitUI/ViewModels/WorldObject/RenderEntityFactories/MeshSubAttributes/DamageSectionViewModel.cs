@@ -12,6 +12,8 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 {
     public partial class DamageSectionViewModel : MeshSubAttributePropertiesBaseViewModel<TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection>
     {
+        private MsbScene meshScene;
+
         public bool VitalToShip
         {
             get => Model.VitalToShip;
@@ -88,6 +90,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 
         public DamageSectionViewModel(TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection model, MsbScene meshScene) : base(model)
         {
+            this.meshScene = meshScene;
             foreach (Critical critical in (Critical[])Enum.GetValues(typeof(Critical)))
             {
                 Criticals.Add(new(critical, model.Criticals));
@@ -177,6 +180,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 
         public void RefreshAvailableAdjacentElements(MsbScene meshScene, bool clearExistingAdjacents)
         {
+            this.meshScene = meshScene;
             AdjacentElements.Clear();
             if (clearExistingAdjacents)
             {
@@ -189,6 +193,32 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             }
         }
 
-
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes.DamageSection()
+            {
+                DebrisFx = Model.DebrisFx,
+                DebrisMeshScene = Model.DebrisMeshScene,
+                DebrisMsbScene = Model.DebrisMsbScene,
+                DescriptorName = Model.DescriptorName,
+                Hitpoints = Model.Hitpoints,
+                Material = Model.Material,
+                Swappable = Model.Swappable,
+                VitalSectionCoreDamagePercent = Model.VitalSectionCoreDamagePercent,
+                VitalToManeuverability = Model.VitalToManeuverability,
+                VitalToMaxVelocity = Model.VitalToMaxVelocity,
+                VitalToMission = Model.VitalToMission,
+                VitalToShip = Model.VitalToShip,
+            };
+            foreach (var item in Model.Adjacents)
+                model.Adjacents.Add(item);
+            foreach (var item in Model.AdjacentElements)
+                model.AdjacentElements.Add(item);
+            foreach (var item in Model.Criticals)
+                model.Criticals.Add(item);
+            foreach (var item in Model.DestructFxs)
+                model.DestructFxs.Add(item);
+            return new DamageSectionViewModel(model, meshScene);
+        }
     }
 }

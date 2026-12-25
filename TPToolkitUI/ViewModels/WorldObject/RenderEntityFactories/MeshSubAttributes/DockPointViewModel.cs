@@ -36,5 +36,16 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             else
                 Animation = null;
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new DockPoint()
+            {
+                Animation = Model.Animation,
+                AnimationName = Model.AnimationName,
+                DescriptorName = Model.DescriptorName,
+            };
+            return new DockPointViewModel(model, Animations);
+        }
     }
 }

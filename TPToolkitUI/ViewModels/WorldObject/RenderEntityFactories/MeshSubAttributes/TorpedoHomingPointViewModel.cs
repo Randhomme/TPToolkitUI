@@ -4,5 +4,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 {
     public class TorpedoHomingPointViewModel(TorpedoHomingPoint model) : MeshSubAttributePropertiesBaseViewModel<TorpedoHomingPoint>(model)
     {
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new TorpedoHomingPoint() { DescriptorName = Model.DescriptorName };
+            return new TorpedoHomingPointViewModel(model);
+        }
     }
 }

@@ -4,5 +4,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 {
     public class GunMuzzlePlacementViewModel(GunMuzzlePlacement model) : MeshSubAttributePropertiesBaseViewModel<GunMuzzlePlacement>(model)
     {
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new GunMuzzlePlacement() { DescriptorName = Model.DescriptorName };
+            return new GunMuzzlePlacementViewModel(model);
+        }
     }
 }

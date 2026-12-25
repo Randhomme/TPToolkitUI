@@ -4,5 +4,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 {
     public class VolcanoSmokeViewModel(VolcanoSmoke model) : MeshSubAttributePropertiesBaseViewModel<VolcanoSmoke>(model)
     {
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new VolcanoSmoke() { DescriptorName = Model.DescriptorName };
+            return new VolcanoSmokeViewModel(model);
+        }
     }
 }

@@ -40,5 +40,18 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
             CollectionViewSource.GetDefaultView(Guns).Refresh();
             Gun = Guns.FirstOrDefault((wot) => wot.Type.Equals(gun?.Type, StringComparison.OrdinalIgnoreCase)) ?? Guns.FirstOrDefault();
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new GunPlacement()
+            {
+                Bank = Model.Bank,
+                DescriptorName = Model.DescriptorName,
+                Gun = Model.Gun,
+                GunName = Model.GunName,
+                MaxRotation = Model.MaxRotation
+            };
+            return new GunPlacementViewModel(model);
+        }
     }
 }

@@ -4,5 +4,10 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
 {
     public class ToweePointViewModel(ToweePoint model) : MeshSubAttributePropertiesBaseViewModel<ToweePoint>(model)
     {
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new ToweePoint() { DescriptorName = Model.DescriptorName };
+            return new ToweePointViewModel(model);
+        }
     }
 }

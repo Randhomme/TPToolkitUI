@@ -7,5 +7,11 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         public CloakingEffectPointViewModel(CloakingEffectPoint model) : base(model)
         {
         }
+
+        public override MeshSubAttributeViewModel Copy()
+        {
+            var model = new CloakingEffectPoint() { DescriptorName = Model.DescriptorName };
+            return new CloakingEffectPointViewModel(model);
+        }
     }
 }
