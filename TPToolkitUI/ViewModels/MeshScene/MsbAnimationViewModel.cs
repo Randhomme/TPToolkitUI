@@ -17,6 +17,10 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private readonly IEnumerable<MsbBoneViewModel> bones;
         private readonly IEnumerable<MsbAnimationViewModel> animations;
         private readonly CompositeObservableCollection<MsbElementViewModel> availableElements;
+        private readonly HashSet<MsbMotionViewModel> motions = [];
+        private bool isActive;
+
+        public IList<MsbMotionViewModel> SelectedMsbMotions { get; } = [];
 
         [Float]
         public string Duration
@@ -36,6 +40,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
             this.animations = animations;
             this.availableElements = availableElements;
             PopulateMsbMotions(model);
+            motions.UnionWith(MsbMotions);
             MsbMotions.CollectionChanged += MsbMotions_CollectionChanged;
         }
 
@@ -46,10 +51,31 @@ namespace TPToolkitUI.ViewModels.MeshScene
         }
 
         [RelayCommand]
+        private void OnCopySelectedMsbMotions()
+        {
+            copyPasteService.Copy(SelectedMsbMotions);
+        }
+
+        [RelayCommand]
+        private void OnPasteSelectedMsbMotion()
+        {
+            var copiedMsbMotions = copyPasteService.Paste<MsbMotionViewModel>().ToArray();
+            if (copiedMsbMotions.Length == 0)
+                return;
+
+            SelectedMsbMotions.Clear();
+            foreach (var msbMotion in copiedMsbMotions)
+            {
+                MsbMotions.Add(msbMotion);
+                SelectedMsbMotions.Add(msbMotion);
+            }
+        }
+
+        [RelayCommand]
         private void OnEditMsbMotions()
         {
             IDialogService dialogService = new DialogService();
-            dialogService.DisplayCollectionEditor(MsbMotions, AddMsbMotionCommand);
+            dialogService.DisplayCollectionEditor(MsbMotions, SelectedMsbMotions, AddMsbMotionCommand, CopySelectedMsbMotionsCommand, PasteSelectedMsbMotionCommand);
         }
 
         private void PopulateMsbMotions(MsbAnimation model)
@@ -60,6 +86,26 @@ namespace TPToolkitUI.ViewModels.MeshScene
             }
         }
 
+        internal void Activate()
+        {
+            if (isActive)
+                return;
+
+            isActive = true;
+            foreach (var motion in motions)
+                motion.Activate();
+        }
+
+        internal void Deactivate()
+        {
+            if (!isActive)
+                return;
+
+            isActive = false;
+            foreach (var motion in motions)
+                motion.Deactivate();
+        }
+
         private void MsbMotions_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             switch (e.Action)
@@ -68,19 +114,34 @@ namespace TPToolkitUI.ViewModels.MeshScene
                     for (int i = 0; i < e.NewItems.Count; i++)
                     {
                         var newItem = (MsbMotionViewModel)e.NewItems[i];
+                        motions.Add(newItem);
+                        if (isActive)
+                            newItem.Activate();
                         Model.MsbMotions.Insert(e.NewStartingIndex + i, newItem.Model);
                     }
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
                     for (int i = 0; i < e.OldItems.Count; i++)
+                    {
+                        var oldItem = (MsbMotionViewModel)e.OldItems[i];
+                        oldItem.Deactivate();
+                        motions.Remove(oldItem);
                         Model.MsbMotions.RemoveAt(e.OldStartingIndex);
+                    }
                     break;
 
                 case NotifyCollectionChangedAction.Replace:
                     for (int i = 0; i < e.NewItems.Count; i++)
                     {
+                        var oldItem = (MsbMotionViewModel)e.OldItems[i];
+                        oldItem.Deactivate();
+                        motions.Remove(oldItem);
+
                         var item = (MsbMotionViewModel)e.NewItems[i];
+                        motions.Add(item);
+                        if (isActive)
+                            item.Activate();
                         Model.MsbMotions[e.NewStartingIndex + i] = item.Model;
                     }
                     break;
@@ -93,6 +154,9 @@ namespace TPToolkitUI.ViewModels.MeshScene
                     break;
 
                 case NotifyCollectionChangedAction.Reset:
+                    foreach (var motion in motions)
+                        motion.Deactivate();
+                    motions.Clear();
                     Model.MsbMotions.Clear();
                     break;
             }

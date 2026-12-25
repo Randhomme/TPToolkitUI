@@ -87,6 +87,9 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
     public abstract partial class MsbElementViewModel : MsbNamedElementViewModel
     {
+        protected readonly ICopyPasteService copyPasteService;
+        private bool isActive;
+
         public MsbElement Model { get; }
         public CompositeObservableCollection<MsbElementViewModel> ParentCollection { get; }
 
@@ -120,9 +123,11 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private static float DegreesToRadians(double degrees) => (float)(degrees * Math.PI / 180.0);
 
         public ObservableCollection<MsbAttributeViewModel> MsbAttributes { get; } = [];
+        public IList<MsbAttributeViewModel> SelectedMsbAttributes { get; } = [];
 
-        public MsbElementViewModel(MsbElement model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(nodes, meshes, bones, animations)
+        public MsbElementViewModel(ICopyPasteService copyPasteService, MsbElement model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(nodes, meshes, bones, animations)
         {
+            this.copyPasteService = copyPasteService;
             Model = model;
             ParentCollection = parentCollection;
             PopulateMsbAttributes(model);
@@ -145,10 +150,57 @@ namespace TPToolkitUI.ViewModels.MeshScene
         }
 
         [RelayCommand]
+        private void OnCopySelectedMsbAttributes()
+        {
+            copyPasteService.Copy(SelectedMsbAttributes);
+        }
+
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedMsbAttributes))]
+        private void OnPasteSelectedMsbAttributes()
+        {
+            var copiedMsbAttributes = copyPasteService.Paste<MsbAttributeViewModel>().ToArray();
+            if (copiedMsbAttributes.Length == 0)
+                return;
+
+            SelectedMsbAttributes.Clear();
+            foreach (var msbAttribute in copiedMsbAttributes)
+            {
+                MsbAttributes.Add(msbAttribute);
+                SelectedMsbAttributes.Add(msbAttribute);
+            }
+        }
+
+        [RelayCommand]
         private void OnEditMsbAttributes()
         {
             IDialogService dialogService = new DialogService();
-            dialogService.DisplayCollectionEditor(MsbAttributes, AddMsbAttributeCommand);
+            dialogService.DisplayCollectionEditor(MsbAttributes, SelectedMsbAttributes, AddMsbAttributeCommand, CopySelectedMsbAttributesCommand, PasteSelectedMsbAttributesCommand);
+        }
+
+        internal void Activate()
+        {
+            if (isActive)
+                return;
+
+            copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
+            isActive = true;
+            CopyPasteService_ClipboardChanged(this, EventArgs.Empty);
+        }
+
+        internal void Deactivate()
+        {
+            if (!isActive)
+                return;
+
+            copyPasteService.ClipboardChanged -= CopyPasteService_ClipboardChanged;
+            isActive = false;
+        }
+
+        private bool CanPasteSelectedMsbAttributes() => copyPasteService.CanPaste<MsbAttributeViewModel>();
+
+        private void CopyPasteService_ClipboardChanged(object? sender, EventArgs e)
+        {
+            PasteSelectedMsbAttributesCommand.NotifyCanExecuteChanged();
         }
 
         private void PopulateMsbAttributes(MsbElement model)
@@ -290,7 +342,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
             set => SetAndValidateProperty(Model.Name, value, Model, (m, s) => m.Name = s);
         }
 
-        public MsbElementViewModel(T model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
+        public MsbElementViewModel(ICopyPasteService copyPasteService, T model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(copyPasteService, model, nodes, meshes, bones, animations, parentCollection)
         {
             Model = model;
         }

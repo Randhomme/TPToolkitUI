@@ -32,6 +32,7 @@ namespace TPToolkitUI.ViewModels
         private readonly CompositeObservableCollection<MsbElementViewModel> msbElements;
         private readonly List<MsbElementViewModel> selectionOrder = [];
         private readonly HashSet<MsbElementViewModel> selectedElementItems = [];
+        private readonly HashSet<MsbElementViewModel> activeElements = [];
         private readonly HashSet<MsbAnimationViewModel> activeAnimations = [];
         private HashSet<MsbElementViewModel> highlightedElementItems = [];
         private bool isUpdatingSelection;
@@ -58,11 +59,13 @@ namespace TPToolkitUI.ViewModels
         {
             this.dialogService = dialogService;
             this.copyPasteService = copyPasteService;
+            this.copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
             this.settings = settings;
             msbElements = new(Nodes, Meshes, Bones);
             msbElements.CollectionChanged += MsbElements_CollectionChanged;
             Nodes.CollectionChanged += Nodes_CollectionChanged;
             Meshes.CollectionChanged += Meshes_CollectionChanged;
+            Animations.CollectionChanged += Animations_CollectionChanged;
             SelectedNodes.CollectionChanged += SelectedNodes_CollectionChanged;
             SelectedMeshes.CollectionChanged += SelectedMeshes_CollectionChanged;
             EffectsManager = new MdbMeshEffectsManager();
@@ -120,13 +123,13 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Nodes.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+                Nodes.Add(new(copyPasteService, new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
         private void OnAddMsbMesh()
         {
-            Meshes.Add(new(new(AppSettings.Meshes.FirstOrDefault()), Nodes, Meshes, Bones, Animations, msbElements));
+            Meshes.Add(new(copyPasteService, new(AppSettings.Meshes.FirstOrDefault()), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
@@ -134,7 +137,7 @@ namespace TPToolkitUI.ViewModels
         {
             var elementName = dialogService.PromptMsbElementName(Nodes, Meshes, Bones, Animations);
             if (!string.IsNullOrEmpty(elementName))
-                Bones.Add(new(new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
+                Bones.Add(new(copyPasteService, new(elementName), Nodes, Meshes, Bones, Animations, msbElements));
         }
 
         [RelayCommand]
@@ -151,7 +154,7 @@ namespace TPToolkitUI.ViewModels
             copyPasteService.Copy(SelectedNodes);
         }
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedNodes))]
         private void OnPasteSelectedNodes()
         {
             var copiedNodes = copyPasteService.Paste<MsbNodeViewModel>().ToList();
@@ -175,7 +178,7 @@ namespace TPToolkitUI.ViewModels
             copyPasteService.Copy(SelectedMeshes);
         }
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedMeshes))]
         private void OnPasteSelectedMeshes()
         {
             var copiedMeshes = copyPasteService.Paste<MsbMeshViewModel>().ToList();
@@ -198,7 +201,7 @@ namespace TPToolkitUI.ViewModels
             copyPasteService.Copy(SelectedBones);
         }
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedBones))]
         private void OnPasteSelectedBones()
         {
             var copiedBones = copyPasteService.Paste<MsbBoneViewModel>().ToList();
@@ -222,7 +225,7 @@ namespace TPToolkitUI.ViewModels
             copyPasteService.Copy(SelectedAnimations);
         }
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedAnimations))]
         private void OnPasteSelectedAnimations()
         {
             var copiedAnimations = copyPasteService.Paste<MsbAnimationViewModel>().ToList();
@@ -244,6 +247,57 @@ namespace TPToolkitUI.ViewModels
                 }
                 Animations.Add(pastedAnimation);
                 SelectedAnimations.Add(pastedAnimation);
+            }
+        }
+
+        private bool CanPasteSelectedNodes() => copyPasteService.CanPaste<MsbNodeViewModel>();
+        private bool CanPasteSelectedMeshes() => copyPasteService.CanPaste<MsbMeshViewModel>();
+        private bool CanPasteSelectedBones() => copyPasteService.CanPaste<MsbBoneViewModel>();
+        private bool CanPasteSelectedAnimations() => copyPasteService.CanPaste<MsbAnimationViewModel>();
+
+        private void CopyPasteService_ClipboardChanged(object? sender, EventArgs e)
+        {
+            PasteSelectedNodesCommand.NotifyCanExecuteChanged();
+            PasteSelectedMeshesCommand.NotifyCanExecuteChanged();
+            PasteSelectedBonesCommand.NotifyCanExecuteChanged();
+            PasteSelectedAnimationsCommand.NotifyCanExecuteChanged();
+        }
+
+        private void Animations_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            switch (e.Action)
+            {
+                case NotifyCollectionChangedAction.Add:
+                    foreach (MsbAnimationViewModel animation in e.NewItems)
+                    {
+                        activeAnimations.Add(animation);
+                        animation.Activate();
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Remove:
+                    foreach (MsbAnimationViewModel animation in e.OldItems)
+                    {
+                        animation.Deactivate();
+                        activeAnimations.Remove(animation);
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Replace:
+                    foreach (MsbAnimationViewModel animation in e.OldItems)
+                    {
+                        animation.Deactivate();
+                        activeAnimations.Remove(animation);
+                    }
+                    foreach (MsbAnimationViewModel animation in e.NewItems)
+                    {
+                        activeAnimations.Add(animation);
+                        animation.Activate();
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Reset:
+                    foreach (var animation in activeAnimations)
+                        animation.Deactivate();
+                    activeAnimations.Clear();
+                    break;
             }
         }
 
@@ -610,13 +664,51 @@ namespace TPToolkitUI.ViewModels
 
         private void MsbElements_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            if (e.Action == NotifyCollectionChangedAction.Remove)
+            if (e.Action == NotifyCollectionChangedAction.Add)
             {
-                foreach (MsbElementViewModel msbElement in msbElements)
+                foreach (MsbElementViewModel element in e.NewItems)
                 {
-                    if (e.OldItems.Contains(msbElement.ParentElement))
-                        msbElement.HasParentElement = false;
+                    activeElements.Add(element);
+                    element.Activate();
                 }
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Remove)
+            {
+                foreach (MsbElementViewModel element in e.OldItems)
+                {
+                    element.Deactivate();
+                    activeElements.Remove(element);
+                    foreach (var item in msbElements)
+                    {
+                        if (ReferenceEquals(element, item.ParentElement))
+                            item.HasParentElement = false;
+                    }
+                }
+
+                //foreach (MsbElementViewModel msbElement in msbElements)
+                //{
+                //    if (e.OldItems.Contains(msbElement.ParentElement))
+                //        msbElement.HasParentElement = false;
+                //}
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Replace)
+            {
+                foreach (MsbElementViewModel element in e.OldItems)
+                {
+                    element.Deactivate();
+                    activeElements.Remove(element);
+                }
+                foreach (MsbElementViewModel element in e.NewItems)
+                {
+                    activeElements.Add(element);
+                    element.Activate();
+                }
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Reset)
+            {
+                foreach (var element in activeElements)
+                    element.Deactivate();
+                activeElements.Clear();
             }
         }
 
@@ -734,14 +826,14 @@ namespace TPToolkitUI.ViewModels
             for (int i = 0; i < msbNodesToBeAdded.Count; i++)
             {
                 var msbNode = msbNodesToBeAdded[i];
-                Nodes.Add(new(msbNode, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbNode.Name, Nodes, Meshes, Bones, Animations) });
+                Nodes.Add(new(copyPasteService, msbNode, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbNode.Name, Nodes, Meshes, Bones, Animations) });
             }
             for (int i = 0; i < msbMeshesToBeAdded.Count; i++)
-                Meshes.Add(new(msbMeshesToBeAdded[i], Nodes, Meshes, Bones, Animations, msbElements));
+                Meshes.Add(new(copyPasteService, msbMeshesToBeAdded[i], Nodes, Meshes, Bones, Animations, msbElements));
             for (int i = 0; i < msbBonesToBeAdded.Count; i++)
             {
                 var msbBone = msbBonesToBeAdded[i];
-                Bones.Add(new(msbBone, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbBone.Name, Nodes, Meshes, Bones, Animations) });
+                Bones.Add(new(copyPasteService, msbBone, Nodes, Meshes, Bones, Animations, msbElements) { Name = GenerateName(msbBone.Name, Nodes, Meshes, Bones, Animations) });
             }
             for (int i = 0; i < msbAnimationsToBeAdded.Count; i++)
             {

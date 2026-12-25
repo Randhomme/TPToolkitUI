@@ -32,7 +32,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
 
         public GroupElement3D Element3D { get; }
 
-        public MsbNodeViewModel(MsbNode model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
+        public MsbNodeViewModel(ICopyPasteService copyPasteService, MsbNode model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(copyPasteService, model, nodes, meshes, bones, animations, parentCollection)
         {
             this.nodes = nodes;
             this.meshes = meshes;
@@ -99,7 +99,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
             foreach (var attribute in Model.MsbAttributes)
                 model.MsbAttributes.Add(new MsbAttribute { AttributeName = attribute.AttributeName, DescriptorName = attribute.DescriptorName });
 
-            var copy = new MsbNodeViewModel(model, nodes, meshes, bones, animations, ParentCollection)
+            var copy = new MsbNodeViewModel(copyPasteService, model, nodes, meshes, bones, animations, ParentCollection)
             {
                 ParentElement = ParentElement,
                 HasParentElement = HasParentElement

@@ -27,7 +27,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
             set => SetAndValidateProperty(Model.RestLength.ToString(), value, Model, (m, s) => m.RestLength = float.Parse(s));
         }
 
-        public MsbBoneViewModel(MsbBone model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(model, nodes, meshes, bones, animations, parentCollection)
+        public MsbBoneViewModel(ICopyPasteService copyPasteService, MsbBone model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(copyPasteService, model, nodes, meshes, bones, animations, parentCollection)
         {
             this.nodes = nodes;
             this.meshes = meshes;
@@ -49,7 +49,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
             foreach (var attribute in Model.MsbAttributes)
                 model.MsbAttributes.Add(new MsbAttribute { AttributeName = attribute.AttributeName, DescriptorName = attribute.DescriptorName });
 
-            var copy = new MsbBoneViewModel(model, nodes, meshes, bones, animations, ParentCollection)
+            var copy = new MsbBoneViewModel(copyPasteService, model, nodes, meshes, bones, animations, ParentCollection)
             {
                 ParentElement = this.ParentElement,
                 HasParentElement = this.HasParentElement
