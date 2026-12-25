@@ -22,13 +22,13 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             return Model.GetType().Name;
         }
 
-        public static MeshSubAttributeViewModel GetNewMeshSubAttributeViewModel(MeshSubAttribute model, MsbScene meshScene)
+        public static MeshSubAttributeViewModel GetNewMeshSubAttributeViewModel(ICopyPasteService copyPasteService, MeshSubAttribute model, MsbScene meshScene)
         {
             return model switch
             {
                 BoardingEffectPoint boardingEffectPoint => new BoardingEffectPointViewModel(boardingEffectPoint),
                 CloakingEffectPoint cloakingEffectPoint => new CloakingEffectPointViewModel(cloakingEffectPoint),
-                DamageSection damageSection => new DamageSectionViewModel(damageSection, meshScene)
+                DamageSection damageSection => new DamageSectionViewModel(copyPasteService, damageSection, meshScene)
                 {
                     HasDebrisMeshScene = damageSection.DebrisMsbScene != null,
                 },
