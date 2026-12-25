@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using TPToolkitLib.MeshScene.Classes;
-using TPToolkitLib.WorldObject.Enums;
 using TPToolkitUI.Utils;
 
 namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttributes.DamageSection
