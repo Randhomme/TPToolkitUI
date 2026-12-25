@@ -20,6 +20,7 @@ namespace TPToolkitUI.ViewModels
 {
     public partial class WorldObjectViewModel : ObservableObject
     {
+        private readonly ICopyPasteService copyPasteService;
         private readonly IDialogService dialogService;
         private readonly AppSettings settings;
         private string worldObjectTypeString = string.Empty;
@@ -46,8 +47,9 @@ namespace TPToolkitUI.ViewModels
         [ObservableProperty]
         public partial RenderEntityDefinitionViewModel? RenderEntityDefinitionViewModel { get; private set; }
 
-        public WorldObjectViewModel(IDialogService dialogService, AppSettings settings)
+        public WorldObjectViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, AppSettings settings)
         {
+            this.copyPasteService = copyPasteService;
             this.dialogService = dialogService;
             this.settings = settings;
         }
@@ -193,10 +195,18 @@ namespace TPToolkitUI.ViewModels
             {
                 RenderEntityDefinitionViewModel = value switch
                 {
-                    RenderEntityFactory.RenderEntityFactory => new RenderEntityFactoryViewModel(dialogService, new(worldObjectTypeString)),
+                    RenderEntityFactory.RenderEntityFactory => new RenderEntityFactoryViewModel(copyPasteService, dialogService, new(worldObjectTypeString)),
                     _ => null,
                 };
             }
+        }
+
+        partial void OnRenderEntityDefinitionViewModelChanged(RenderEntityDefinitionViewModel? oldValue, RenderEntityDefinitionViewModel? newValue)
+        {
+            if (oldValue is RenderEntityFactoryViewModel oldFactory)
+                oldFactory.Deactivate();
+            if (newValue is RenderEntityFactoryViewModel newFactory)
+                newFactory.Activate();
         }
 
         [RelayCommand]
@@ -817,7 +827,7 @@ namespace TPToolkitUI.ViewModels
             switch (worldObjectType.RenderEntityDefinition)
             {
                 case TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactory renderEntityFactory:
-                    RenderEntityDefinitionViewModel = new RenderEntityFactoryViewModel(dialogService, renderEntityFactory);
+                    RenderEntityDefinitionViewModel = new RenderEntityFactoryViewModel(copyPasteService, dialogService, renderEntityFactory);
                     RenderEntityFactory = RenderEntityFactory.RenderEntityFactory;
                     break;
                 default:

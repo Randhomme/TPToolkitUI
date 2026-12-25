@@ -24,8 +24,8 @@ namespace TPToolkitUI.ViewModels
             dialogService = new DialogService();
             copyPasteService = new CopyPasteService();
             MeshViewModel = new(dialogService, Settings);
-            MeshSceneViewModel = new(dialogService, copyPasteService, Settings);
-            WorldObjectViewModel = new(dialogService, Settings);
+            MeshSceneViewModel = new(copyPasteService, dialogService, Settings);
+            WorldObjectViewModel = new(copyPasteService, dialogService, Settings);
             StringsViewModel = new(dialogService, Settings);
         }
 
