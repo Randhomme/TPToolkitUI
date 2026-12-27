@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.IO;
 using TPToolkitLib.Strings;
 using TPToolkitLib.Tools;
@@ -11,18 +12,26 @@ namespace TPToolkitUI.ViewModels
 {
     public partial class StringsViewModel : ObservableObject
     {
+        private readonly ICopyPasteService copyPasteService;
         private readonly IDialogService dialogService;
         private readonly AppSettings settings;
         private IList<GameHeaderStrings>? gameHeaderStringsToBeAdded;
         private Dictionary<string, string>? stringsToBeMerged;
+        private readonly HashSet<GameHeaderStringsViewModel> trackedGameHeaderStrings = [];
 
         public ObservableCollection<GameHeaderStringsViewModel> VanillaGameHeaderStrings { get; } = [];
         public ObservableCollection<GameHeaderStringsViewModel> CustomGameHeaderStrings { get; } = [];
+        public IList<GameHeaderStringsViewModel> SelectedVanillaGameHeaderStrings { get; } = [];
+        public IList<GameHeaderStringsViewModel> SelectedCustomGameHeaderStrings { get; } = [];
 
-        public StringsViewModel(IDialogService dialogService, AppSettings settings)
+        public StringsViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, AppSettings settings)
         {
+            this.copyPasteService = copyPasteService;
+            this.copyPasteService.ClipboardChanged += CopyPasteService_ClipboardChanged;
             this.dialogService = dialogService;
             this.settings = settings;
+            VanillaGameHeaderStrings.CollectionChanged += GameHeaderStrings_CollectionChanged;
+            CustomGameHeaderStrings.CollectionChanged += GameHeaderStrings_CollectionChanged;
         }
 
         [RelayCommand]
@@ -80,7 +89,79 @@ namespace TPToolkitUI.ViewModels
         [RelayCommand]
         private void OnAddGameHeaderStrings()
         {
-            CustomGameHeaderStrings.Add(new());
+            CustomGameHeaderStrings.Add(new(copyPasteService, $"NEWSECTION{CustomGameHeaderStrings.Count + 1}_GameStrings"));
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedVanillaGameHeaderStrings()
+        {
+            copyPasteService.Copy(SelectedVanillaGameHeaderStrings);
+        }
+
+        [RelayCommand]
+        private void OnCopySelectedCustomGameHeaderStrings()
+        {
+            copyPasteService.Copy(SelectedCustomGameHeaderStrings);
+        }
+
+        [RelayCommand(CanExecute = nameof(CanPasteSelectedCustomGameHeaderStrings))]
+        private void OnPasteSelectedCustomGameHeaderStrings()
+        {
+            var pastedGhs = copyPasteService.Paste<GameHeaderStringsViewModel>().ToArray();
+            if (pastedGhs.Length == 0)
+                return;
+
+            SelectedCustomGameHeaderStrings.Clear();
+            foreach (var gh in pastedGhs)
+            {
+                CustomGameHeaderStrings.Add(gh);
+                SelectedCustomGameHeaderStrings.Add(gh);
+            }
+        }
+
+        private bool CanPasteSelectedCustomGameHeaderStrings() => copyPasteService.CanPaste<GameHeaderStringsViewModel>();
+
+        private void CopyPasteService_ClipboardChanged(object? sender, EventArgs e)
+        {
+            PasteSelectedCustomGameHeaderStringsCommand.NotifyCanExecuteChanged();
+        }
+
+        private void GameHeaderStrings_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            switch (e.Action)
+            {
+                case NotifyCollectionChangedAction.Add:
+                    foreach (GameHeaderStringsViewModel item in e.NewItems)
+                    {
+                        if (trackedGameHeaderStrings.Add(item))
+                            item.Activate();
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Remove:
+                    foreach (GameHeaderStringsViewModel item in e.OldItems)
+                    {
+                        item.Deactivate();
+                        trackedGameHeaderStrings.Remove(item);
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Replace:
+                    foreach (GameHeaderStringsViewModel item in e.OldItems)
+                    {
+                        item.Deactivate();
+                        trackedGameHeaderStrings.Remove(item);
+                    }
+                    foreach (GameHeaderStringsViewModel item in e.NewItems)
+                    {
+                        if (trackedGameHeaderStrings.Add(item))
+                            item.Activate();
+                    }
+                    break;
+                case NotifyCollectionChangedAction.Reset:
+                    foreach (var item in trackedGameHeaderStrings)
+                        item.Deactivate();
+                    trackedGameHeaderStrings.Clear();
+                    break;
+            }
         }
 
         private void ImportGameStrings(string translationTxtFilePath, string gameHeadersDirectory, IProgress<string> progress, IProgress<string> logs)
@@ -164,9 +245,9 @@ namespace TPToolkitUI.ViewModels
                             customStrings.Add(new(kvp.Key, kvp.Value));
                     }
                     if (vanillaStrings.Count > 0)
-                        VanillaGameHeaderStrings.Add(new(ghs.GameHeaderFileName, vanillaStrings) { IsReadOnly = true });
+                        VanillaGameHeaderStrings.Add(new(copyPasteService, ghs.GameHeaderFileName, vanillaStrings) { IsReadOnly = true });
                     if (customStrings.Count > 0)
-                        CustomGameHeaderStrings.Add(new(ghs.GameHeaderFileName, customStrings));
+                        CustomGameHeaderStrings.Add(new(copyPasteService, ghs.GameHeaderFileName, customStrings));
                 }
                 gameHeaderStringsToBeAdded.Clear();
             }

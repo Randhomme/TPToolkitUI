@@ -26,7 +26,7 @@ namespace TPToolkitUI.ViewModels
             MeshViewModel = new(dialogService, Settings);
             MeshSceneViewModel = new(copyPasteService, dialogService, Settings);
             WorldObjectViewModel = new(copyPasteService, dialogService, Settings);
-            StringsViewModel = new(dialogService, Settings);
+            StringsViewModel = new(copyPasteService, dialogService, Settings);
         }
 
         public async void DisplayNewUpdateAsync()
