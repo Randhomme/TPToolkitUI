@@ -24,12 +24,6 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             set => SetAndValidateProperty(Model.Distant, value, Model, (m, b) => m.Distant = b);
         }
 
-        public bool Visible
-        {
-            get => Model.Visible;
-            set => SetAndValidateProperty(Model.Visible, value, Model, (m, b) => m.Visible = b);
-        }
-
         public MsbScene MeshScene
         {
             get => Model.MeshScene;
@@ -46,6 +40,18 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             }
         }
 
+        public string RenderEffectName
+        {
+            get => Model.RenderEffectName;
+            set => SetAndValidateProperty(Model.RenderEffectName, value, Model, (m, s) => m.RenderEffectName = s);
+        }
+
+        public bool Visible
+        {
+            get => Model.Visible;
+            set => SetAndValidateProperty(Model.Visible, value, Model, (m, b) => m.Visible = b);
+        }
+
         public ObservableCollection<MeshAttributeViewModel> MeshAttributes { get; }
         public IList<MeshAttributeViewModel> SelectedMeshAttributes { get; } = [];
 
@@ -57,6 +63,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         }
 
         public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }
+        public IEnumerable<string> RenderEffects { get => AppSettings.RenderEffects; }
 
         public RenderEntityFactoryViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, RenderEntityFactory model) : base(model)
         {
@@ -83,15 +90,25 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
             }
         }
 
-        public void RefreshAvailableMeshScenes()
+        public void RefreshAvailableMeshScenes(bool refreshMeshAttributes)
         {
             var meshScene = MeshScene;
             CollectionViewSource.GetDefaultView(MeshScenes).Refresh();
-            MeshScene = MeshScenes.FirstOrDefault((msbScene)=>msbScene.Name.Equals(meshScene.Name, StringComparison.OrdinalIgnoreCase)) ?? MsbScene.None;
-            for (int i = 0; i < MeshAttributes.Count; i++)
+            MeshScene = MeshScenes.FirstOrDefault((msbScene) => msbScene.Name.Equals(meshScene.Name, StringComparison.OrdinalIgnoreCase)) ?? MsbScene.None;
+            if (refreshMeshAttributes)
             {
-                MeshAttributes[i].RefreshAvailableMeshScenes();
+                for (int i = 0; i < MeshAttributes.Count; i++)
+                {
+                    MeshAttributes[i].RefreshAvailableMeshScenes();
+                }
             }
+        }
+
+        public void RefreshAvailableRenderEffects()
+        {
+            var renderEffectName = RenderEffectName;
+            CollectionViewSource.GetDefaultView(RenderEffects).Refresh();
+            RenderEffectName = RenderEffects.FirstOrDefault((s) => s.Equals(renderEffectName, StringComparison.OrdinalIgnoreCase)) ?? RenderEffects.FirstOrDefault();
         }
 
         public void RefreshAvailableWorldObjects()
