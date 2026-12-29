@@ -18,6 +18,7 @@ namespace TPToolkitUI
         public static IList<string> HudEntries { get; } = [];
         public static IList<string> Meshes { get; } = [];
         public static IList<MsbScene> MeshScenes { get; } = [];
+        public static IList<string> RenderEffects { get; } = [];
         public static IList<string> SoundDialogues { get; } = [];
         public static IList<string> SoundEffects { get; } = [];
         public static IList<GameHeaderStrings> TPGameHeaderStrings { get; } = [];
@@ -91,6 +92,7 @@ namespace TPToolkitUI
             HudEntries.Clear();
             Meshes.Clear();
             MeshScenes.Clear();
+            RenderEffects.Clear();
             SoundDialogues.Clear();
             SoundEffects.Clear();
             TPGameHeaderStrings.Clear();
@@ -119,6 +121,10 @@ namespace TPToolkitUI
             foreach (var item in TPGameTool.MeshScenes)
             {
                 MeshScenes.Add(item);
+            }
+            foreach (var item in TPGameTool.RenderEffects)
+            {
+                RenderEffects.Add(item);
             }
             foreach (var item in TPGameTool.SoundDialogues)
             {
