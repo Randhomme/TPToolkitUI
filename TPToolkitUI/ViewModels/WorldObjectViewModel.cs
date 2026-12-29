@@ -103,6 +103,8 @@ namespace TPToolkitUI.ViewModels
             switch (RenderEntityDefinitionViewModel)
             {
                 case RenderEntityFactoryViewModel renderEntityFactoryViewModel:
+                    renderEntityFactoryViewModel.RefreshAvailableMeshScenes(false);
+                    renderEntityFactoryViewModel.RefreshAvailableRenderEffects();
                     renderEntityFactoryViewModel.RefreshCollections();
                     break;
             }
