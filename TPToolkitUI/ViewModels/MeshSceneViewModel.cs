@@ -15,7 +15,7 @@ using TPToolkitUI.ViewModels.MeshScene;
 
 namespace TPToolkitUI.ViewModels
 {
-    public partial class MeshSceneViewModel : ObservableObject
+    public partial class MeshSceneViewModel : ObservableObject, IDisposable
     {
         private readonly ICopyPasteService copyPasteService;
         private readonly IDialogService dialogService;
@@ -78,6 +78,11 @@ namespace TPToolkitUI.ViewModels
                 FarPlaneDistance = 50000,
                 NearPlaneDistance = 0.1
             };
+        }
+
+        public void Dispose()
+        {
+            EffectsManager.Dispose();
         }
 
         public void RefreshCollections()

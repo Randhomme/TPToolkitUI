@@ -32,6 +32,7 @@ namespace TPToolkitUI
         private void Window_Closed(object sender, EventArgs e)
         {
             vm.SaveSettings();
+            vm.MeshSceneViewModel.Dispose();
         }
 
         #endregion
