@@ -290,6 +290,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         {
             if (updateSelectedMeshSubAttributeOnTypeChanged && SelectedMeshSubAttributeIndex > -1 && SelectedMeshSubAttributeIndex < MeshSubAttributes.Count)
             {
+                var previousSelectedMeshSubAttributeIndex = SelectedMeshSubAttributeIndex;
                 MeshSubAttributes[SelectedMeshSubAttributeIndex] = value switch
                 {
                     Enums.MeshSubAttribute.BoardingEffectPoint => new BoardingEffectPointViewModel(new()),
@@ -311,6 +312,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
                     Enums.MeshSubAttribute.WakePlacement => new WakePlacementViewModel(new()),
                     _ => new BoardingEffectPointViewModel(new()),
                 };
+                SelectedMeshSubAttributeIndex = previousSelectedMeshSubAttributeIndex;
             }
         }
 
