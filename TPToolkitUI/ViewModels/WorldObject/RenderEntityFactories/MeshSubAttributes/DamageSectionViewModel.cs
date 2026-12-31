@@ -87,7 +87,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories.MeshSubAttrib
         public ObservableCollection<AdjacentElementViewModel> AdjacentElements { get; } = [];
 
         public ObservableCollection<DestructFxViewModel> DestructFxs { get; }
-        public IList<DestructFxViewModel> SelectedDestructFxs { get; } = [];
+        public ObservableCollection<DestructFxViewModel> SelectedDestructFxs { get; } = [];
 
         public IEnumerable<string> Effects { get => AppSettings.Effects; }
         public IEnumerable<MsbScene> MeshScenes { get => AppSettings.MeshScenes; }

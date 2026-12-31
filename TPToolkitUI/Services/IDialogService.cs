@@ -1,4 +1,5 @@
-﻿using System.Windows.Input;
+﻿using System.Collections.ObjectModel;
+using System.Windows.Input;
 using TPToolkitUI.Enums;
 using TPToolkitUI.ViewModels.MeshScene;
 
@@ -142,6 +143,6 @@ namespace TPToolkitUI.Services
         /// <param name="addCommand">The command to add objects to the collection (optional).</param>
         /// <param name="copyCommand">The command to copy objects from the collection (optional).</param>
         /// <param name="pasteCommand">The command to paste objects in the collection (optional).</param>
-        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, IList<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null);
+        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, ObservableCollection<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null);
     }
 }

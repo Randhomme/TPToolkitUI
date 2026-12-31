@@ -26,7 +26,7 @@ namespace TPToolkitUI.ViewModels.Strings
         public partial bool IsReadOnly { get; set; }
 
         public ObservableCollection<TranslationKeyValuePairViewModel> TranslationKeyValuePairs { get; }
-        public IList<TranslationKeyValuePairViewModel> SelectedTranslationKeyValuePairs { get; } = [];
+        public ObservableCollection<TranslationKeyValuePairViewModel> SelectedTranslationKeyValuePairs { get; } = [];
 
         public GameHeaderStringsViewModel(ICopyPasteService copyPasteService, string gameHeaderFileName)
         {

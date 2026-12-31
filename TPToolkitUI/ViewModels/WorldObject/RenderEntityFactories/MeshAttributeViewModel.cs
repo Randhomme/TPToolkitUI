@@ -34,7 +34,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         }
 
         public ObservableCollection<MeshSubAttributeViewModel> MeshSubAttributes { get; }
-        public IList<MeshSubAttributeViewModel> SelectedMeshSubAttributes { get; } = [];
+        public ObservableCollection<MeshSubAttributeViewModel> SelectedMeshSubAttributes { get; } = [];
 
         public IEnumerable<MsbElement> AvailableMsbElements { get => meshScene.MsbNodes.Concat<MsbElement>(meshScene.MsbMeshes); }
 

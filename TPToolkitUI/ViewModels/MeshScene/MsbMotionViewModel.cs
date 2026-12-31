@@ -24,12 +24,12 @@ namespace TPToolkitUI.ViewModels.MeshScene
         public ObservableCollection<MsbKeyframeViewModel> Channel4 { get; } = [];
         public ObservableCollection<MsbKeyframeViewModel> Channel5 { get; } = [];
         public ObservableCollection<MsbKeyframeViewModel> Channel6 { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel1Keyframes { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel2Keyframes { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel3Keyframes { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel4Keyframes { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel5Keyframes { get; } = [];
-        public IList<MsbKeyframeViewModel> SelectedChannel6Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel1Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel2Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel3Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel4Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel5Keyframes { get; } = [];
+        public ObservableCollection<MsbKeyframeViewModel> SelectedChannel6Keyframes { get; } = [];
 
         public CompositeObservableCollection<MsbElementViewModel> AvailableElements { get; }
 

@@ -53,7 +53,7 @@ namespace TPToolkitUI.ViewModels.WorldObject.RenderEntityFactories
         }
 
         public ObservableCollection<MeshAttributeViewModel> MeshAttributes { get; }
-        public IList<MeshAttributeViewModel> SelectedMeshAttributes { get; } = [];
+        public ObservableCollection<MeshAttributeViewModel> SelectedMeshAttributes { get; } = [];
 
         [Float]
         public string RotationSpeed

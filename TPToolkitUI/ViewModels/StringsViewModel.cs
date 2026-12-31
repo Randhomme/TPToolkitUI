@@ -21,8 +21,8 @@ namespace TPToolkitUI.ViewModels
 
         public ObservableCollection<GameHeaderStringsViewModel> VanillaGameHeaderStrings { get; } = [];
         public ObservableCollection<GameHeaderStringsViewModel> CustomGameHeaderStrings { get; } = [];
-        public IList<GameHeaderStringsViewModel> SelectedVanillaGameHeaderStrings { get; } = [];
-        public IList<GameHeaderStringsViewModel> SelectedCustomGameHeaderStrings { get; } = [];
+        public ObservableCollection<GameHeaderStringsViewModel> SelectedVanillaGameHeaderStrings { get; } = [];
+        public ObservableCollection<GameHeaderStringsViewModel> SelectedCustomGameHeaderStrings { get; } = [];
 
         public StringsViewModel(ICopyPasteService copyPasteService, IDialogService dialogService, AppSettings settings)
         {

@@ -123,7 +123,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private static float DegreesToRadians(double degrees) => (float)(degrees * Math.PI / 180.0);
 
         public ObservableCollection<MsbAttributeViewModel> MsbAttributes { get; } = [];
-        public IList<MsbAttributeViewModel> SelectedMsbAttributes { get; } = [];
+        public ObservableCollection<MsbAttributeViewModel> SelectedMsbAttributes { get; } = [];
 
         public MsbElementViewModel(ICopyPasteService copyPasteService, MsbElement model, IEnumerable<MsbNodeViewModel> nodes, IEnumerable<MsbMeshViewModel> meshes, IEnumerable<MsbBoneViewModel> bones, IEnumerable<MsbAnimationViewModel> animations, CompositeObservableCollection<MsbElementViewModel> parentCollection) : base(nodes, meshes, bones, animations)
         {

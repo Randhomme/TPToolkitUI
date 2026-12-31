@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using TPToolkitUI.Dialogs;
@@ -173,7 +174,7 @@ namespace TPToolkitUI.Services.Implementations
                 return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Error) == MessageBoxResult.Yes;
         }
 
-        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, IList<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null)
+        public void DisplayCollectionEditor<T>(IEnumerable<T> collection, ObservableCollection<T>? selectedItems = null, ICommand? addCommand = null, ICommand? copyCommand = null, ICommand? pasteCommand = null)
         {
             new CollectionEditorDialog(owner) { DataContext = new CollectionEditorViewModel<T>(collection, selectedItems, addCommand, copyCommand, pasteCommand) }.ShowDialog();
         }

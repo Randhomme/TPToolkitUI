@@ -20,7 +20,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
         private readonly HashSet<MsbMotionViewModel> motions = [];
         private bool isActive;
 
-        public IList<MsbMotionViewModel> SelectedMsbMotions { get; } = [];
+        public ObservableCollection<MsbMotionViewModel> SelectedMsbMotions { get; } = [];
 
         [Float]
         public string Duration
