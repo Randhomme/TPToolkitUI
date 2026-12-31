@@ -387,7 +387,7 @@ namespace TPToolkitUI.ViewModels.MeshScene
                 };
                 model.MsbChannel6.Add(copiedMsbKeyframe);
             }
-            return new(copyPasteService, model, AvailableElements);
+            return new(copyPasteService, model, AvailableElements) { MsbElement = this.MsbElement };
         }
     }
 }
